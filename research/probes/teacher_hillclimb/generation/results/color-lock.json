@@ -1,0 +1,301 @@
+{
+  "config": {
+    "lr": 0.005,
+    "steps": 192
+  },
+  "qualified": true,
+  "trace": [
+    {
+      "config": {
+        "lr": 0.00625,
+        "steps": 128
+      },
+      "correct": 4,
+      "counts": {
+        "719000": {
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 11,
+          "dose_low": 0,
+          "excess": 22,
+          "passing": 0,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        "719001": {
+          "by_group": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 3,
+          "dose_low": 0,
+          "excess": 22,
+          "passing": 2,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        "719002": {
+          "by_group": [
+            6,
+            5,
+            6,
+            5
+          ],
+          "dose_high": 2,
+          "dose_low": 0,
+          "excess": 0,
+          "passing": 22,
+          "weak": 0,
+          "working": true,
+          "wrong": []
+        },
+        "719010": {
+          "by_group": [
+            1,
+            2,
+            0,
+            1
+          ],
+          "dose_high": 0,
+          "dose_low": 2,
+          "excess": 20,
+          "passing": 4,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        "719011": {
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 14,
+          "dose_low": 2,
+          "excess": 20,
+          "passing": 0,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        "719012": {
+          "by_group": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "dose_high": 2,
+          "dose_low": 2,
+          "excess": 22,
+          "passing": 1,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        "719020": {
+          "by_group": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 0,
+          "passing": 24,
+          "weak": 0,
+          "working": true,
+          "wrong": []
+        },
+        "719021": {
+          "by_group": [
+            6,
+            5,
+            6,
+            6
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 1,
+          "passing": 23,
+          "weak": 0,
+          "working": true,
+          "wrong": []
+        },
+        "719022": {
+          "by_group": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 0,
+          "passing": 24,
+          "weak": 0,
+          "working": true,
+          "wrong": []
+        }
+      },
+      "qualified": false,
+      "wrong": 0
+    },
+    {
+      "config": {
+        "lr": 0.005,
+        "steps": 192
+      },
+      "correct": 9,
+      "counts": {
+        "719000": {
+          "by_group": [
+            6,
+            5,
+            6,
+            4
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 3,
+          "passing": 21,
+          "weak": 0,
+          "working": true,
+          "wrong": []
+        },
+        "719001": {
+          "by_group": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 0,
+          "passing": 24,
+          "weak": 0,
+          "working": true,
+          "wrong": []
+        },
+        "719002": {
+          "by_group": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 0,
+          "passing": 24,
+          "weak": 0,
+          "working": true,
+          "wrong": []
+        },
+        "719010": {
+          "by_group": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 0,
+          "passing": 24,
+          "weak": 0,
+          "working": true,
+          "wrong": []
+        },
+        "719011": {
+          "by_group": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 0,
+          "passing": 24,
+          "weak": 0,
+          "working": true,
+          "wrong": []
+        },
+        "719012": {
+          "by_group": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 0,
+          "passing": 24,
+          "weak": 0,
+          "working": true,
+          "wrong": []
+        },
+        "719020": {
+          "by_group": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 0,
+          "passing": 24,
+          "weak": 0,
+          "working": true,
+          "wrong": []
+        },
+        "719021": {
+          "by_group": [
+            6,
+            5,
+            6,
+            6
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 1,
+          "passing": 23,
+          "weak": 0,
+          "working": true,
+          "wrong": []
+        },
+        "719022": {
+          "by_group": [
+            6,
+            5,
+            6,
+            6
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 1,
+          "passing": 23,
+          "weak": 0,
+          "working": true,
+          "wrong": []
+        }
+      },
+      "qualified": true,
+      "wrong": 0
+    }
+  ]
+}

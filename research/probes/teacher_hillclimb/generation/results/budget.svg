@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="462" viewBox="0 0 1100 462" role="img" aria-labelledby="title desc">
+<title id="title">Working sliders by render cost at raw strength</title>
+<desc id="desc">Five collection plans evaluated on the same 160 synthetic requests, with a second reading on a subset of 80.</desc>
+<rect width="1100" height="462" rx="12" fill="#f6f8f5"/>
+<g font-family="system-ui, sans-serif" fill="#142728" style="font-variant-numeric: tabular-nums">
+<text x="24" y="43" text-anchor="start" font-size="29" font-weight="700">First fits that work at 1×</text>
+<text x="24" y="73" text-anchor="start" font-size="18" font-weight="480">Each plan starts with 32 neutral scenes and selects up to 16 teachers.</text>
+<text x="24" y="135" text-anchor="start" font-size="18" font-weight="650">Plan and target</text>
+<text x="346" y="135" text-anchor="end" font-size="18" font-weight="650">Renders</text>
+<text x="535" y="106" text-anchor="middle" font-size="18" font-weight="650">Targeted review · 160 draws</text>
+<text x="448" y="135" text-anchor="middle" font-size="18" font-weight="480">Game</text>
+<text x="622" y="135" text-anchor="middle" font-size="18" font-weight="480">Fast</text>
+<text x="894" y="106" text-anchor="middle" font-size="18" font-weight="650">Coarse review · 80 draws</text>
+<text x="807" y="135" text-anchor="middle" font-size="18" font-weight="480">Game</text>
+<text x="981" y="135" text-anchor="middle" font-size="18" font-weight="480">Fast</text>
+<rect x="14" y="150" width="1072" height="48" fill="#ffffff"/>
+<text x="24" y="181" text-anchor="start" font-size="18" font-weight="600">Minimum · direct</text>
+<text x="346" y="181" text-anchor="end" font-size="18" font-weight="480">64.04</text>
+<rect x="368" y="158" width="160" height="32" rx="3" fill="#edf1ef"/>
+<rect x="368" y="158" width="78" height="32" rx="3" fill="#bce6d6"/>
+<text x="514" y="181" text-anchor="end" font-size="18" font-weight="650">78/160</text>
+<rect x="542" y="158" width="160" height="32" rx="3" fill="#edf1ef"/>
+<rect x="542" y="158" width="114" height="32" rx="3" fill="#cde0f9"/>
+<text x="688" y="181" text-anchor="end" font-size="18" font-weight="650">114/160</text>
+<rect x="727" y="158" width="160" height="32" rx="3" fill="#edf1ef"/>
+<rect x="727" y="158" width="50" height="32" rx="3" fill="#bce6d6"/>
+<text x="873" y="181" text-anchor="end" font-size="18" font-weight="650">25/80</text>
+<rect x="901" y="158" width="160" height="32" rx="3" fill="#edf1ef"/>
+<rect x="901" y="158" width="98" height="32" rx="3" fill="#cde0f9"/>
+<text x="1047" y="181" text-anchor="end" font-size="18" font-weight="650">49/80</text>
+<rect x="14" y="200" width="1072" height="48" fill="#ffffff"/>
+<text x="24" y="231" text-anchor="start" font-size="18" font-weight="600">Minimum · median</text>
+<text x="346" y="231" text-anchor="end" font-size="18" font-weight="480">64.04</text>
+<rect x="368" y="208" width="160" height="32" rx="3" fill="#edf1ef"/>
+<rect x="368" y="208" width="108" height="32" rx="3" fill="#bce6d6"/>
+<text x="514" y="231" text-anchor="end" font-size="18" font-weight="650">108/160</text>
+<rect x="542" y="208" width="160" height="32" rx="3" fill="#edf1ef"/>
+<rect x="542" y="208" width="148" height="32" rx="3" fill="#cde0f9"/>
+<text x="688" y="231" text-anchor="end" font-size="18" font-weight="650">148/160</text>
+<rect x="727" y="208" width="160" height="32" rx="3" fill="#edf1ef"/>
+<rect x="727" y="208" width="96" height="32" rx="3" fill="#bce6d6"/>
+<text x="873" y="231" text-anchor="end" font-size="18" font-weight="650">48/80</text>
+<rect x="901" y="208" width="160" height="32" rx="3" fill="#edf1ef"/>
+<rect x="901" y="208" width="142" height="32" rx="3" fill="#cde0f9"/>
+<text x="1047" y="231" text-anchor="end" font-size="18" font-weight="650">71/80</text>
+<rect x="14" y="250" width="1072" height="48" fill="#ffffff"/>
+<text x="24" y="281" text-anchor="start" font-size="18" font-weight="600">Ten retries · median</text>
+<text x="346" y="281" text-anchor="end" font-size="18" font-weight="480">74.00</text>
+<rect x="368" y="258" width="160" height="32" rx="3" fill="#edf1ef"/>
+<rect x="368" y="258" width="136" height="32" rx="3" fill="#bce6d6"/>
+<text x="514" y="281" text-anchor="end" font-size="18" font-weight="650">136/160</text>
+<rect x="542" y="258" width="160" height="32" rx="3" fill="#edf1ef"/>
+<rect x="542" y="258" width="159" height="32" rx="3" fill="#cde0f9"/>
+<text x="688" y="281" text-anchor="end" font-size="18" font-weight="650">159/160</text>
+<rect x="727" y="258" width="160" height="32" rx="3" fill="#edf1ef"/>
+<rect x="727" y="258" width="122" height="32" rx="3" fill="#bce6d6"/>
+<text x="873" y="281" text-anchor="end" font-size="18" font-weight="650">61/80</text>
+<rect x="901" y="258" width="160" height="32" rx="3" fill="#edf1ef"/>
+<rect x="901" y="258" width="158" height="32" rx="3" fill="#cde0f9"/>
+<text x="1047" y="281" text-anchor="end" font-size="18" font-weight="650">79/80</text>
+<rect x="14" y="300" width="1072" height="48" fill="#ffffff"/>
+<text x="24" y="331" text-anchor="start" font-size="18" font-weight="600">Full · direct</text>
+<text x="346" y="331" text-anchor="end" font-size="18" font-weight="480">96.00</text>
+<rect x="368" y="308" width="160" height="32" rx="3" fill="#edf1ef"/>
+<rect x="368" y="308" width="138" height="32" rx="3" fill="#bce6d6"/>
+<text x="514" y="331" text-anchor="end" font-size="18" font-weight="650">138/160</text>
+<rect x="542" y="308" width="160" height="32" rx="3" fill="#edf1ef"/>
+<rect x="542" y="308" width="158" height="32" rx="3" fill="#cde0f9"/>
+<text x="688" y="331" text-anchor="end" font-size="18" font-weight="650">158/160</text>
+<rect x="727" y="308" width="160" height="32" rx="3" fill="#edf1ef"/>
+<rect x="727" y="308" width="114" height="32" rx="3" fill="#bce6d6"/>
+<text x="873" y="331" text-anchor="end" font-size="18" font-weight="650">57/80</text>
+<rect x="901" y="308" width="160" height="32" rx="3" fill="#edf1ef"/>
+<rect x="901" y="308" width="150" height="32" rx="3" fill="#cde0f9"/>
+<text x="1047" y="331" text-anchor="end" font-size="18" font-weight="650">75/80</text>
+<rect x="14" y="350" width="1072" height="48" fill="#ffffff"/>
+<text x="24" y="381" text-anchor="start" font-size="18" font-weight="600">Full · median</text>
+<text x="346" y="381" text-anchor="end" font-size="18" font-weight="480">96.00</text>
+<rect x="368" y="358" width="160" height="32" rx="3" fill="#edf1ef"/>
+<rect x="368" y="358" width="146" height="32" rx="3" fill="#bce6d6"/>
+<text x="514" y="381" text-anchor="end" font-size="18" font-weight="650">146/160</text>
+<rect x="542" y="358" width="160" height="32" rx="3" fill="#edf1ef"/>
+<rect x="542" y="358" width="159" height="32" rx="3" fill="#cde0f9"/>
+<text x="688" y="381" text-anchor="end" font-size="18" font-weight="650">159/160</text>
+<rect x="727" y="358" width="160" height="32" rx="3" fill="#edf1ef"/>
+<rect x="727" y="358" width="136" height="32" rx="3" fill="#bce6d6"/>
+<text x="873" y="381" text-anchor="end" font-size="18" font-weight="650">68/80</text>
+<rect x="901" y="358" width="160" height="32" rx="3" fill="#edf1ef"/>
+<rect x="901" y="358" width="160" height="32" rx="3" fill="#cde0f9"/>
+<text x="1047" y="381" text-anchor="end" font-size="18" font-weight="650">80/80</text>
+<text x="24" y="436" text-anchor="start" font-size="17" font-weight="480">Renders average all 160 draws. Coarse review reuses eight draws per condition and edit.</text>
+</g>
+</svg>

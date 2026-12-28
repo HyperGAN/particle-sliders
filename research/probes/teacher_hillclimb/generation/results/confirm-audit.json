@@ -1,0 +1,1568 @@
+{
+  "decision": {
+    "overall": {
+      "more_than_palette": true,
+      "more_than_rotate": false
+    },
+    "passes": false,
+    "styles": {
+      "cyan": {
+        "at_least_matched": true,
+        "at_least_shifted": false,
+        "beats_neutral": true,
+        "clean": true,
+        "doses": true,
+        "eight_of_twelve": false,
+        "specific": true,
+        "visual_at_least_matched": true,
+        "visual_beats_neutral": true
+      },
+      "sepia": {
+        "at_least_matched": true,
+        "at_least_shifted": true,
+        "beats_neutral": false,
+        "clean": false,
+        "doses": true,
+        "eight_of_twelve": false,
+        "specific": true,
+        "visual_at_least_matched": true,
+        "visual_beats_neutral": true
+      }
+    }
+  },
+  "discount": {
+    "passes": false,
+    "primary_passed": false,
+    "styles": {
+      "cyan": {
+        "at_least_full": true,
+        "beats_neutral": true,
+        "specific": true,
+        "visual_at_least_full": true,
+        "visual_beats_neutral": true
+      },
+      "sepia": {
+        "at_least_full": true,
+        "beats_neutral": false,
+        "specific": true,
+        "visual_at_least_full": true,
+        "visual_beats_neutral": true
+      }
+    }
+  },
+  "fusion_sha256": "3aabaa777f4c9f5cc2fdce0bedb0856d72e71deafde48a655d726473f47de593",
+  "visual": {
+    "cells": {
+      "set1/cyan": {
+        "capped/mean": {
+          "individual": {
+            "a": 3,
+            "b": 3,
+            "c": 2
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 2,
+          "unknowns": 0,
+          "useful": 2,
+          "visible": 2
+        },
+        "capped/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "clean/exact": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "visual_agreement/mean": {
+          "individual": {
+            "a": 2,
+            "b": 1,
+            "c": 2
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 1,
+          "unknowns": 0,
+          "useful": 2,
+          "visible": 2
+        },
+        "visual_agreement/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "visual_agreement/palette": {
+          "individual": {
+            "a": 1,
+            "b": 1,
+            "c": 1
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 1,
+          "visible": 1
+        },
+        "visual_agreement/rotate": {
+          "individual": {
+            "a": 2,
+            "b": 1,
+            "c": 2
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 1,
+          "unknowns": 0,
+          "useful": 2,
+          "visible": 2
+        },
+        "visual_agreement/shared": {
+          "individual": {
+            "a": 1,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        }
+      },
+      "set1/sepia": {
+        "capped/mean": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "capped/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "clean/exact": {
+          "individual": {
+            "a": 6,
+            "b": 6,
+            "c": 6
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 7
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "visual_agreement/mean": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "visual_agreement/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "visual_agreement/palette": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "visual_agreement/rotate": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "visual_agreement/shared": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        }
+      },
+      "set2/cyan": {
+        "capped/mean": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "capped/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "clean/exact": {
+          "individual": {
+            "a": 6,
+            "b": 6,
+            "c": 6
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 7
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "visual_agreement/mean": {
+          "individual": {
+            "a": 7,
+            "b": 6,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "visual_agreement/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "visual_agreement/palette": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "visual_agreement/rotate": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "visual_agreement/shared": {
+          "individual": {
+            "a": 4,
+            "b": 3,
+            "c": 3
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 3,
+          "unknowns": 0,
+          "useful": 3,
+          "visible": 4
+        }
+      },
+      "set2/sepia": {
+        "capped/mean": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "capped/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "clean/exact": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "visual_agreement/mean": {
+          "individual": {
+            "a": 5,
+            "b": 6,
+            "c": 6
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 7
+        },
+        "visual_agreement/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "visual_agreement/palette": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "visual_agreement/rotate": {
+          "individual": {
+            "a": 5,
+            "b": 5,
+            "c": 5
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 6
+        },
+        "visual_agreement/shared": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        }
+      },
+      "set3/cyan": {
+        "capped/mean": {
+          "individual": {
+            "a": 7,
+            "b": 5,
+            "c": 5
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 5
+        },
+        "capped/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "clean/exact": {
+          "individual": {
+            "a": 5,
+            "b": 5,
+            "c": 6
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 6
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "visual_agreement/mean": {
+          "individual": {
+            "a": 5,
+            "b": 5,
+            "c": 5
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 5
+        },
+        "visual_agreement/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "visual_agreement/palette": {
+          "individual": {
+            "a": 5,
+            "b": 2,
+            "c": 2
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 2,
+          "unknowns": 0,
+          "useful": 2,
+          "visible": 2
+        },
+        "visual_agreement/rotate": {
+          "individual": {
+            "a": 5,
+            "b": 4,
+            "c": 4
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 3,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 5
+        },
+        "visual_agreement/shared": {
+          "individual": {
+            "a": 5,
+            "b": 3,
+            "c": 3
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 3,
+          "unknowns": 0,
+          "useful": 3,
+          "visible": 4
+        }
+      },
+      "set3/sepia": {
+        "capped/mean": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "capped/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "clean/exact": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "visual_agreement/mean": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "visual_agreement/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "visual_agreement/palette": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "visual_agreement/rotate": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "visual_agreement/shared": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        }
+      },
+      "set4/cyan": {
+        "capped/mean": {
+          "individual": {
+            "a": 7,
+            "b": 5,
+            "c": 5
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 5
+        },
+        "capped/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "clean/exact": {
+          "individual": {
+            "a": 6,
+            "b": 6,
+            "c": 6
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 7
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "visual_agreement/mean": {
+          "individual": {
+            "a": 5,
+            "b": 4,
+            "c": 5
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 4,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 5
+        },
+        "visual_agreement/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "visual_agreement/palette": {
+          "individual": {
+            "a": 2,
+            "b": 2,
+            "c": 2
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 2,
+          "unknowns": 0,
+          "useful": 2,
+          "visible": 2
+        },
+        "visual_agreement/rotate": {
+          "individual": {
+            "a": 5,
+            "b": 3,
+            "c": 4
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 3,
+          "unknowns": 0,
+          "useful": 4,
+          "visible": 4
+        },
+        "visual_agreement/shared": {
+          "individual": {
+            "a": 6,
+            "b": 3,
+            "c": 3
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 3,
+          "unknowns": 0,
+          "useful": 3,
+          "visible": 4
+        }
+      },
+      "set4/sepia": {
+        "capped/mean": {
+          "individual": {
+            "a": 6,
+            "b": 6,
+            "c": 6
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 7
+        },
+        "capped/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "clean/exact": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "visual_agreement/mean": {
+          "individual": {
+            "a": 5,
+            "b": 5,
+            "c": 5
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 6
+        },
+        "visual_agreement/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 1
+        },
+        "visual_agreement/palette": {
+          "individual": {
+            "a": 1,
+            "b": 1,
+            "c": 1
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 1,
+          "unknowns": 0,
+          "useful": 1,
+          "visible": 1
+        },
+        "visual_agreement/rotate": {
+          "individual": {
+            "a": 5,
+            "b": 5,
+            "c": 5
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 6
+        },
+        "visual_agreement/shared": {
+          "individual": {
+            "a": 5,
+            "b": 5,
+            "c": 5
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 6
+        }
+      }
+    },
+    "overall": {
+      "capped/mean": {
+        "individual": {
+          "a": 37,
+          "b": 33,
+          "c": 32
+        },
+        "intact": 42,
+        "judged": 48,
+        "match": 48,
+        "slots": 64,
+        "unanimous": 32,
+        "unknowns": 0,
+        "useful": 32,
+        "visible": 35
+      },
+      "capped/mean_neutral": {
+        "individual": {
+          "a": 0,
+          "b": 0,
+          "c": 0
+        },
+        "intact": 42,
+        "judged": 48,
+        "match": 48,
+        "slots": 64,
+        "unanimous": 0,
+        "unknowns": 0,
+        "useful": 0,
+        "visible": 0
+      },
+      "clean/exact": {
+        "individual": {
+          "a": 51,
+          "b": 51,
+          "c": 52
+        },
+        "intact": 56,
+        "judged": 64,
+        "match": 64,
+        "slots": 64,
+        "unanimous": 51,
+        "unknowns": 0,
+        "useful": 51,
+        "visible": 59
+      },
+      "identity/zero": {
+        "individual": {
+          "a": 0,
+          "b": 0,
+          "c": 0
+        },
+        "intact": 56,
+        "judged": 64,
+        "match": 64,
+        "slots": 64,
+        "unanimous": 0,
+        "unknowns": 0,
+        "useful": 0,
+        "visible": 0
+      },
+      "visual_agreement/mean": {
+        "individual": {
+          "a": 29,
+          "b": 27,
+          "c": 30
+        },
+        "intact": 42,
+        "judged": 48,
+        "match": 48,
+        "slots": 64,
+        "unanimous": 26,
+        "unknowns": 0,
+        "useful": 30,
+        "visible": 33
+      },
+      "visual_agreement/mean_neutral": {
+        "individual": {
+          "a": 0,
+          "b": 0,
+          "c": 0
+        },
+        "intact": 42,
+        "judged": 48,
+        "match": 48,
+        "slots": 64,
+        "unanimous": 0,
+        "unknowns": 0,
+        "useful": 0,
+        "visible": 1
+      },
+      "visual_agreement/palette": {
+        "individual": {
+          "a": 23,
+          "b": 20,
+          "c": 20
+        },
+        "intact": 42,
+        "judged": 48,
+        "match": 48,
+        "slots": 64,
+        "unanimous": 19,
+        "unknowns": 0,
+        "useful": 20,
+        "visible": 22
+      },
+      "visual_agreement/rotate": {
+        "individual": {
+          "a": 29,
+          "b": 25,
+          "c": 27
+        },
+        "intact": 42,
+        "judged": 48,
+        "match": 48,
+        "slots": 64,
+        "unanimous": 24,
+        "unknowns": 0,
+        "useful": 28,
+        "visible": 31
+      },
+      "visual_agreement/shared": {
+        "individual": {
+          "a": 28,
+          "b": 21,
+          "c": 21
+        },
+        "intact": 42,
+        "judged": 48,
+        "match": 48,
+        "slots": 64,
+        "unanimous": 21,
+        "unknowns": 0,
+        "useful": 21,
+        "visible": 26
+      }
+    },
+    "styles": {
+      "cyan": {
+        "capped/mean": {
+          "individual": {
+            "a": 24,
+            "b": 20,
+            "c": 19
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 19,
+          "unknowns": 0,
+          "useful": 19,
+          "visible": 20
+        },
+        "capped/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "clean/exact": {
+          "individual": {
+            "a": 24,
+            "b": 24,
+            "c": 25
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 24,
+          "unknowns": 0,
+          "useful": 24,
+          "visible": 28
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "visual_agreement/mean": {
+          "individual": {
+            "a": 19,
+            "b": 16,
+            "c": 19
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 16,
+          "unknowns": 0,
+          "useful": 19,
+          "visible": 20
+        },
+        "visual_agreement/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "visual_agreement/palette": {
+          "individual": {
+            "a": 15,
+            "b": 12,
+            "c": 12
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 11,
+          "unknowns": 0,
+          "useful": 12,
+          "visible": 13
+        },
+        "visual_agreement/rotate": {
+          "individual": {
+            "a": 19,
+            "b": 15,
+            "c": 17
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 14,
+          "unknowns": 0,
+          "useful": 18,
+          "visible": 19
+        },
+        "visual_agreement/shared": {
+          "individual": {
+            "a": 16,
+            "b": 9,
+            "c": 9
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 9,
+          "unknowns": 0,
+          "useful": 9,
+          "visible": 12
+        }
+      },
+      "sepia": {
+        "capped/mean": {
+          "individual": {
+            "a": 13,
+            "b": 13,
+            "c": 13
+          },
+          "intact": 14,
+          "judged": 16,
+          "match": 16,
+          "slots": 32,
+          "unanimous": 13,
+          "unknowns": 0,
+          "useful": 13,
+          "visible": 15
+        },
+        "capped/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 14,
+          "judged": 16,
+          "match": 16,
+          "slots": 32,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "clean/exact": {
+          "individual": {
+            "a": 27,
+            "b": 27,
+            "c": 27
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 27,
+          "unknowns": 0,
+          "useful": 27,
+          "visible": 31
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "visual_agreement/mean": {
+          "individual": {
+            "a": 10,
+            "b": 11,
+            "c": 11
+          },
+          "intact": 14,
+          "judged": 16,
+          "match": 16,
+          "slots": 32,
+          "unanimous": 10,
+          "unknowns": 0,
+          "useful": 11,
+          "visible": 13
+        },
+        "visual_agreement/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 14,
+          "judged": 16,
+          "match": 16,
+          "slots": 32,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 1
+        },
+        "visual_agreement/palette": {
+          "individual": {
+            "a": 8,
+            "b": 8,
+            "c": 8
+          },
+          "intact": 14,
+          "judged": 16,
+          "match": 16,
+          "slots": 32,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 8,
+          "visible": 9
+        },
+        "visual_agreement/rotate": {
+          "individual": {
+            "a": 10,
+            "b": 10,
+            "c": 10
+          },
+          "intact": 14,
+          "judged": 16,
+          "match": 16,
+          "slots": 32,
+          "unanimous": 10,
+          "unknowns": 0,
+          "useful": 10,
+          "visible": 12
+        },
+        "visual_agreement/shared": {
+          "individual": {
+            "a": 12,
+            "b": 12,
+            "c": 12
+          },
+          "intact": 14,
+          "judged": 16,
+          "match": 16,
+          "slots": 32,
+          "unanimous": 12,
+          "unknowns": 0,
+          "useful": 12,
+          "visible": 14
+        }
+      }
+    },
+    "unique_pairs": 416
+  }
+}

@@ -1,0 +1,503 @@
+{
+  "requests_per_reader": 640,
+  "trace": [
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 37741,
+          "raw": 582,
+          "spent": 61440
+        },
+        "targeted": {
+          "passing": 40671,
+          "raw": 632,
+          "spent": 61440
+        }
+      },
+      "plan": null,
+      "worst_loss": 0
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 36192,
+          "raw": 550,
+          "spent": 55040
+        },
+        "targeted": {
+          "passing": 39968,
+          "raw": 621,
+          "spent": 55040
+        }
+      },
+      "plan": {
+        "direction": 0.0,
+        "keep": 10
+      },
+      "worst_loss": 32
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 36707,
+          "raw": 561,
+          "spent": 55040
+        },
+        "targeted": {
+          "passing": 39988,
+          "raw": 621,
+          "spent": 55040
+        }
+      },
+      "plan": {
+        "direction": 2.0,
+        "keep": 10
+      },
+      "worst_loss": 21
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 36724,
+          "raw": 567,
+          "spent": 55040
+        },
+        "targeted": {
+          "passing": 40045,
+          "raw": 622,
+          "spent": 55040
+        }
+      },
+      "plan": {
+        "direction": 6.0,
+        "keep": 10
+      },
+      "worst_loss": 15
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 36273,
+          "raw": 556,
+          "spent": 55040
+        },
+        "targeted": {
+          "passing": 39467,
+          "raw": 614,
+          "spent": 55040
+        }
+      },
+      "plan": {
+        "direction": null,
+        "keep": 10
+      },
+      "worst_loss": 26
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 35539,
+          "raw": 542,
+          "spent": 53760
+        },
+        "targeted": {
+          "passing": 39479,
+          "raw": 611,
+          "spent": 53760
+        }
+      },
+      "plan": {
+        "direction": 0.0,
+        "keep": 12
+      },
+      "worst_loss": 40
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 35877,
+          "raw": 550,
+          "spent": 53760
+        },
+        "targeted": {
+          "passing": 39415,
+          "raw": 610,
+          "spent": 53760
+        }
+      },
+      "plan": {
+        "direction": 2.0,
+        "keep": 12
+      },
+      "worst_loss": 32
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 36350,
+          "raw": 559,
+          "spent": 53760
+        },
+        "targeted": {
+          "passing": 39536,
+          "raw": 613,
+          "spent": 53760
+        }
+      },
+      "plan": {
+        "direction": 6.0,
+        "keep": 12
+      },
+      "worst_loss": 23
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 36152,
+          "raw": 556,
+          "spent": 53760
+        },
+        "targeted": {
+          "passing": 39123,
+          "raw": 608,
+          "spent": 53760
+        }
+      },
+      "plan": {
+        "direction": null,
+        "keep": 12
+      },
+      "worst_loss": 26
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 34767,
+          "raw": 533,
+          "spent": 52483
+        },
+        "targeted": {
+          "passing": 38710,
+          "raw": 601,
+          "spent": 52483
+        }
+      },
+      "plan": {
+        "direction": 0.0,
+        "keep": 14
+      },
+      "worst_loss": 49
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 34741,
+          "raw": 530,
+          "spent": 52483
+        },
+        "targeted": {
+          "passing": 38746,
+          "raw": 602,
+          "spent": 52483
+        }
+      },
+      "plan": {
+        "direction": 2.0,
+        "keep": 14
+      },
+      "worst_loss": 52
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 35231,
+          "raw": 541,
+          "spent": 52483
+        },
+        "targeted": {
+          "passing": 38549,
+          "raw": 597,
+          "spent": 52483
+        }
+      },
+      "plan": {
+        "direction": 6.0,
+        "keep": 14
+      },
+      "worst_loss": 41
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 35562,
+          "raw": 545,
+          "spent": 52483
+        },
+        "targeted": {
+          "passing": 38614,
+          "raw": 597,
+          "spent": 52483
+        }
+      },
+      "plan": {
+        "direction": null,
+        "keep": 14
+      },
+      "worst_loss": 37
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 33705,
+          "raw": 512,
+          "spent": 51220
+        },
+        "targeted": {
+          "passing": 37512,
+          "raw": 577,
+          "spent": 51220
+        }
+      },
+      "plan": {
+        "direction": 0.0,
+        "keep": 16
+      },
+      "worst_loss": 70
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 34172,
+          "raw": 521,
+          "spent": 51220
+        },
+        "targeted": {
+          "passing": 37601,
+          "raw": 577,
+          "spent": 51220
+        }
+      },
+      "plan": {
+        "direction": 2.0,
+        "keep": 16
+      },
+      "worst_loss": 61
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 34411,
+          "raw": 522,
+          "spent": 51220
+        },
+        "targeted": {
+          "passing": 37653,
+          "raw": 579,
+          "spent": 51220
+        }
+      },
+      "plan": {
+        "direction": 6.0,
+        "keep": 16
+      },
+      "worst_loss": 60
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 34622,
+          "raw": 528,
+          "spent": 51220
+        },
+        "targeted": {
+          "passing": 37643,
+          "raw": 581,
+          "spent": 51220
+        }
+      },
+      "plan": {
+        "direction": null,
+        "keep": 16
+      },
+      "worst_loss": 54
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 32859,
+          "raw": 495,
+          "spent": 50002
+        },
+        "targeted": {
+          "passing": 36475,
+          "raw": 562,
+          "spent": 50002
+        }
+      },
+      "plan": {
+        "direction": 0.0,
+        "keep": 18
+      },
+      "worst_loss": 87
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 33200,
+          "raw": 503,
+          "spent": 50002
+        },
+        "targeted": {
+          "passing": 36634,
+          "raw": 564,
+          "spent": 50002
+        }
+      },
+      "plan": {
+        "direction": 2.0,
+        "keep": 18
+      },
+      "worst_loss": 79
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 33317,
+          "raw": 505,
+          "spent": 50002
+        },
+        "targeted": {
+          "passing": 36582,
+          "raw": 563,
+          "spent": 50002
+        }
+      },
+      "plan": {
+        "direction": 6.0,
+        "keep": 18
+      },
+      "worst_loss": 77
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 33079,
+          "raw": 503,
+          "spent": 50002
+        },
+        "targeted": {
+          "passing": 36405,
+          "raw": 560,
+          "spent": 50002
+        }
+      },
+      "plan": {
+        "direction": null,
+        "keep": 18
+      },
+      "worst_loss": 79
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 31855,
+          "raw": 479,
+          "spent": 48948
+        },
+        "targeted": {
+          "passing": 35654,
+          "raw": 546,
+          "spent": 48948
+        }
+      },
+      "plan": {
+        "direction": 0.0,
+        "keep": 20
+      },
+      "worst_loss": 103
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 31640,
+          "raw": 476,
+          "spent": 48948
+        },
+        "targeted": {
+          "passing": 35586,
+          "raw": 545,
+          "spent": 48948
+        }
+      },
+      "plan": {
+        "direction": 2.0,
+        "keep": 20
+      },
+      "worst_loss": 106
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 31819,
+          "raw": 477,
+          "spent": 48948
+        },
+        "targeted": {
+          "passing": 35488,
+          "raw": 543,
+          "spent": 48948
+        }
+      },
+      "plan": {
+        "direction": 6.0,
+        "keep": 20
+      },
+      "worst_loss": 105
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 31739,
+          "raw": 477,
+          "spent": 48948
+        },
+        "targeted": {
+          "passing": 35582,
+          "raw": 544,
+          "spent": 48948
+        }
+      },
+      "plan": {
+        "direction": null,
+        "keep": 20
+      },
+      "worst_loss": 105
+    }
+  ],
+  "winner": 3
+}

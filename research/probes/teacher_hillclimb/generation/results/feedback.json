@@ -1,0 +1,614 @@
+{
+  "plan": {
+    "batch": 4,
+    "bonus": 0.0,
+    "decay": 1.0,
+    "pilot": 6,
+    "reward": "clear"
+  },
+  "requests": 192,
+  "steps": [
+    {
+      "batch": 4,
+      "bonus": 0.25,
+      "decay": 1.0,
+      "pilot": 4,
+      "reward": "gain"
+    },
+    {
+      "batch": 4,
+      "bonus": 0.25,
+      "decay": 1.0,
+      "pilot": 4,
+      "reward": "clear"
+    },
+    {
+      "batch": 4,
+      "bonus": 0.25,
+      "decay": 1.0,
+      "pilot": 6,
+      "reward": "clear"
+    },
+    {
+      "batch": 4,
+      "bonus": 0.0,
+      "decay": 1.0,
+      "pilot": 6,
+      "reward": "clear"
+    }
+  ],
+  "trace": [
+    {
+      "passing": 10975,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.25,
+        "decay": 1.0,
+        "pilot": 4,
+        "reward": "gain"
+      },
+      "working": 171
+    },
+    {
+      "passing": 11091,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.25,
+        "decay": 1.0,
+        "pilot": 4,
+        "reward": "mixed"
+      },
+      "working": 170
+    },
+    {
+      "passing": 11299,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.25,
+        "decay": 1.0,
+        "pilot": 4,
+        "reward": "grade"
+      },
+      "working": 176
+    },
+    {
+      "passing": 11473,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.25,
+        "decay": 1.0,
+        "pilot": 4,
+        "reward": "clear"
+      },
+      "working": 178
+    },
+    {
+      "passing": 11086,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.25,
+        "decay": 1.0,
+        "pilot": 2,
+        "reward": "gain"
+      },
+      "working": 171
+    },
+    {
+      "passing": 10638,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.25,
+        "decay": 1.0,
+        "pilot": 6,
+        "reward": "gain"
+      },
+      "working": 163
+    },
+    {
+      "passing": 10679,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.25,
+        "decay": 1.0,
+        "pilot": 8,
+        "reward": "gain"
+      },
+      "working": 164
+    },
+    {
+      "passing": 10768,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.25,
+        "decay": 1.0,
+        "pilot": 12,
+        "reward": "gain"
+      },
+      "working": 166
+    },
+    {
+      "passing": 10782,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.0,
+        "decay": 1.0,
+        "pilot": 4,
+        "reward": "gain"
+      },
+      "working": 167
+    },
+    {
+      "passing": 10781,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.5,
+        "decay": 1.0,
+        "pilot": 4,
+        "reward": "gain"
+      },
+      "working": 167
+    },
+    {
+      "passing": 10851,
+      "plan": {
+        "batch": 4,
+        "bonus": 1.0,
+        "decay": 1.0,
+        "pilot": 4,
+        "reward": "gain"
+      },
+      "working": 168
+    },
+    {
+      "passing": 10796,
+      "plan": {
+        "batch": 4,
+        "bonus": 2.0,
+        "decay": 1.0,
+        "pilot": 4,
+        "reward": "gain"
+      },
+      "working": 167
+    },
+    {
+      "passing": 10909,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.25,
+        "decay": 0.75,
+        "pilot": 4,
+        "reward": "gain"
+      },
+      "working": 167
+    },
+    {
+      "passing": 10885,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.25,
+        "decay": 0.5,
+        "pilot": 4,
+        "reward": "gain"
+      },
+      "working": 170
+    },
+    {
+      "passing": 10912,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.25,
+        "decay": 0.25,
+        "pilot": 4,
+        "reward": "gain"
+      },
+      "working": 165
+    },
+    {
+      "passing": 11204,
+      "plan": {
+        "batch": 2,
+        "bonus": 0.25,
+        "decay": 1.0,
+        "pilot": 4,
+        "reward": "gain"
+      },
+      "working": 174
+    },
+    {
+      "passing": 11090,
+      "plan": {
+        "batch": 6,
+        "bonus": 0.25,
+        "decay": 1.0,
+        "pilot": 4,
+        "reward": "gain"
+      },
+      "working": 170
+    },
+    {
+      "passing": 11139,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.25,
+        "decay": 1.0,
+        "pilot": 2,
+        "reward": "clear"
+      },
+      "working": 173
+    },
+    {
+      "passing": 11549,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.25,
+        "decay": 1.0,
+        "pilot": 6,
+        "reward": "clear"
+      },
+      "working": 179
+    },
+    {
+      "passing": 11425,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.25,
+        "decay": 1.0,
+        "pilot": 8,
+        "reward": "clear"
+      },
+      "working": 175
+    },
+    {
+      "passing": 11334,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.25,
+        "decay": 1.0,
+        "pilot": 12,
+        "reward": "clear"
+      },
+      "working": 176
+    },
+    {
+      "passing": 11315,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.0,
+        "decay": 1.0,
+        "pilot": 4,
+        "reward": "clear"
+      },
+      "working": 176
+    },
+    {
+      "passing": 11430,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.5,
+        "decay": 1.0,
+        "pilot": 4,
+        "reward": "clear"
+      },
+      "working": 177
+    },
+    {
+      "passing": 11478,
+      "plan": {
+        "batch": 4,
+        "bonus": 1.0,
+        "decay": 1.0,
+        "pilot": 4,
+        "reward": "clear"
+      },
+      "working": 178
+    },
+    {
+      "passing": 11358,
+      "plan": {
+        "batch": 4,
+        "bonus": 2.0,
+        "decay": 1.0,
+        "pilot": 4,
+        "reward": "clear"
+      },
+      "working": 176
+    },
+    {
+      "passing": 11397,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.25,
+        "decay": 0.75,
+        "pilot": 4,
+        "reward": "clear"
+      },
+      "working": 175
+    },
+    {
+      "passing": 11522,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.25,
+        "decay": 0.5,
+        "pilot": 4,
+        "reward": "clear"
+      },
+      "working": 179
+    },
+    {
+      "passing": 11465,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.25,
+        "decay": 0.25,
+        "pilot": 4,
+        "reward": "clear"
+      },
+      "working": 178
+    },
+    {
+      "passing": 11272,
+      "plan": {
+        "batch": 2,
+        "bonus": 0.25,
+        "decay": 1.0,
+        "pilot": 4,
+        "reward": "clear"
+      },
+      "working": 176
+    },
+    {
+      "passing": 11501,
+      "plan": {
+        "batch": 6,
+        "bonus": 0.25,
+        "decay": 1.0,
+        "pilot": 4,
+        "reward": "clear"
+      },
+      "working": 177
+    },
+    {
+      "passing": 11118,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.25,
+        "decay": 1.0,
+        "pilot": 6,
+        "reward": "mixed"
+      },
+      "working": 171
+    },
+    {
+      "passing": 11365,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.25,
+        "decay": 1.0,
+        "pilot": 6,
+        "reward": "grade"
+      },
+      "working": 177
+    },
+    {
+      "passing": 11616,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.0,
+        "decay": 1.0,
+        "pilot": 6,
+        "reward": "clear"
+      },
+      "working": 180
+    },
+    {
+      "passing": 11347,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.5,
+        "decay": 1.0,
+        "pilot": 6,
+        "reward": "clear"
+      },
+      "working": 175
+    },
+    {
+      "passing": 11333,
+      "plan": {
+        "batch": 4,
+        "bonus": 1.0,
+        "decay": 1.0,
+        "pilot": 6,
+        "reward": "clear"
+      },
+      "working": 177
+    },
+    {
+      "passing": 11024,
+      "plan": {
+        "batch": 4,
+        "bonus": 2.0,
+        "decay": 1.0,
+        "pilot": 6,
+        "reward": "clear"
+      },
+      "working": 170
+    },
+    {
+      "passing": 11401,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.25,
+        "decay": 0.75,
+        "pilot": 6,
+        "reward": "clear"
+      },
+      "working": 176
+    },
+    {
+      "passing": 11201,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.25,
+        "decay": 0.5,
+        "pilot": 6,
+        "reward": "clear"
+      },
+      "working": 172
+    },
+    {
+      "passing": 11360,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.25,
+        "decay": 0.25,
+        "pilot": 6,
+        "reward": "clear"
+      },
+      "working": 177
+    },
+    {
+      "passing": 11320,
+      "plan": {
+        "batch": 2,
+        "bonus": 0.25,
+        "decay": 1.0,
+        "pilot": 6,
+        "reward": "clear"
+      },
+      "working": 175
+    },
+    {
+      "passing": 11557,
+      "plan": {
+        "batch": 6,
+        "bonus": 0.25,
+        "decay": 1.0,
+        "pilot": 6,
+        "reward": "clear"
+      },
+      "working": 180
+    },
+    {
+      "passing": 10903,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.0,
+        "decay": 1.0,
+        "pilot": 6,
+        "reward": "gain"
+      },
+      "working": 167
+    },
+    {
+      "passing": 11148,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.0,
+        "decay": 1.0,
+        "pilot": 6,
+        "reward": "mixed"
+      },
+      "working": 171
+    },
+    {
+      "passing": 11230,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.0,
+        "decay": 1.0,
+        "pilot": 6,
+        "reward": "grade"
+      },
+      "working": 174
+    },
+    {
+      "passing": 11272,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.0,
+        "decay": 1.0,
+        "pilot": 2,
+        "reward": "clear"
+      },
+      "working": 174
+    },
+    {
+      "passing": 11430,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.0,
+        "decay": 1.0,
+        "pilot": 8,
+        "reward": "clear"
+      },
+      "working": 176
+    },
+    {
+      "passing": 11354,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.0,
+        "decay": 1.0,
+        "pilot": 12,
+        "reward": "clear"
+      },
+      "working": 176
+    },
+    {
+      "passing": 11472,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.0,
+        "decay": 0.75,
+        "pilot": 6,
+        "reward": "clear"
+      },
+      "working": 177
+    },
+    {
+      "passing": 11257,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.0,
+        "decay": 0.5,
+        "pilot": 6,
+        "reward": "clear"
+      },
+      "working": 174
+    },
+    {
+      "passing": 11325,
+      "plan": {
+        "batch": 4,
+        "bonus": 0.0,
+        "decay": 0.25,
+        "pilot": 6,
+        "reward": "clear"
+      },
+      "working": 174
+    },
+    {
+      "passing": 11385,
+      "plan": {
+        "batch": 2,
+        "bonus": 0.0,
+        "decay": 1.0,
+        "pilot": 6,
+        "reward": "clear"
+      },
+      "working": 176
+    },
+    {
+      "passing": 11433,
+      "plan": {
+        "batch": 6,
+        "bonus": 0.0,
+        "decay": 1.0,
+        "pilot": 6,
+        "reward": "clear"
+      },
+      "working": 178
+    }
+  ]
+}

@@ -1,0 +1,429 @@
+{
+  "by_count": [
+    {
+      "by_cell": [
+        [
+          28.0,
+          29.0
+        ],
+        [
+          28.0,
+          24.5
+        ],
+        [
+          24.0,
+          27.0
+        ],
+        [
+          28.0,
+          24.5
+        ],
+        [
+          24.0,
+          29.0
+        ],
+        [
+          28.0,
+          25.0
+        ],
+        [
+          29.0,
+          31.0
+        ],
+        [
+          25.0,
+          20.5
+        ],
+        [
+          29.0,
+          29.0
+        ],
+        [
+          26.0,
+          25.5
+        ]
+      ],
+      "cost": {
+        "checks": 854,
+        "renders": 3588,
+        "short": 0
+      },
+      "qualified": false,
+      "rule": {
+        "count": 4,
+        "multiplier": 0.95,
+        "quantile": 0.875,
+        "shrink": 1,
+        "strongest": 3,
+        "subset": false
+      },
+      "totals": [
+        269.0,
+        265.0
+      ]
+    },
+    {
+      "by_cell": [
+        [
+          31.0,
+          31.0
+        ],
+        [
+          29.0,
+          26.0
+        ],
+        [
+          31.0,
+          31.0
+        ],
+        [
+          32.0,
+          29.0
+        ],
+        [
+          29.0,
+          31.0
+        ],
+        [
+          31.0,
+          28.0
+        ],
+        [
+          30.0,
+          31.0
+        ],
+        [
+          28.0,
+          23.0
+        ],
+        [
+          30.0,
+          31.0
+        ],
+        [
+          31.0,
+          28.5
+        ]
+      ],
+      "cost": {
+        "checks": 863,
+        "renders": 5464,
+        "short": 0
+      },
+      "qualified": false,
+      "rule": {
+        "count": 6,
+        "multiplier": 0.95,
+        "quantile": 0.875,
+        "shrink": 1,
+        "strongest": 3,
+        "subset": false
+      },
+      "totals": [
+        302.0,
+        289.5
+      ]
+    },
+    {
+      "by_cell": [
+        [
+          29.0,
+          31.0
+        ],
+        [
+          30.0,
+          28.0
+        ],
+        [
+          30.0,
+          32.0
+        ],
+        [
+          32.0,
+          30.0
+        ],
+        [
+          26.0,
+          30.5
+        ],
+        [
+          31.0,
+          29.5
+        ],
+        [
+          29.0,
+          31.0
+        ],
+        [
+          30.0,
+          26.5
+        ],
+        [
+          31.0,
+          31.0
+        ],
+        [
+          29.0,
+          28.0
+        ]
+      ],
+      "cost": {
+        "checks": 835,
+        "renders": 7194,
+        "short": 0
+      },
+      "qualified": false,
+      "rule": {
+        "count": 8,
+        "multiplier": 0.9,
+        "quantile": 0.875,
+        "shrink": 1,
+        "strongest": 3,
+        "subset": false
+      },
+      "totals": [
+        297.0,
+        297.5
+      ]
+    },
+    {
+      "by_cell": [
+        [
+          32.0,
+          32.0
+        ],
+        [
+          29.0,
+          26.5
+        ],
+        [
+          32.0,
+          32.0
+        ],
+        [
+          32.0,
+          31.5
+        ],
+        [
+          28.0,
+          31.5
+        ],
+        [
+          32.0,
+          29.5
+        ],
+        [
+          30.0,
+          32.0
+        ],
+        [
+          32.0,
+          29.5
+        ],
+        [
+          31.0,
+          31.0
+        ],
+        [
+          31.0,
+          29.5
+        ]
+      ],
+      "cost": {
+        "checks": 811,
+        "renders": 8980,
+        "short": 0
+      },
+      "qualified": false,
+      "rule": {
+        "count": 10,
+        "multiplier": 0.9,
+        "quantile": 0.875,
+        "shrink": 1,
+        "strongest": 3,
+        "subset": false
+      },
+      "totals": [
+        309.0,
+        305.0
+      ]
+    },
+    {
+      "by_cell": [
+        [
+          30.0,
+          32.0
+        ],
+        [
+          32.0,
+          30.0
+        ],
+        [
+          31.0,
+          32.0
+        ],
+        [
+          32.0,
+          30.5
+        ],
+        [
+          31.0,
+          32.0
+        ],
+        [
+          32.0,
+          30.0
+        ],
+        [
+          31.0,
+          32.0
+        ],
+        [
+          32.0,
+          30.0
+        ],
+        [
+          32.0,
+          32.0
+        ],
+        [
+          32.0,
+          31.5
+        ]
+      ],
+      "cost": {
+        "checks": 804,
+        "renders": 10764,
+        "short": 0
+      },
+      "qualified": true,
+      "rule": {
+        "count": 12,
+        "multiplier": 0.95,
+        "quantile": 0.75,
+        "shrink": 1,
+        "strongest": 6,
+        "subset": false
+      },
+      "totals": [
+        315.0,
+        312.0
+      ]
+    }
+  ],
+  "cells": [
+    [
+      "scarce",
+      "prismatic"
+    ],
+    [
+      "scarce",
+      "cyanotype"
+    ],
+    [
+      "unmasked",
+      "prismatic"
+    ],
+    [
+      "unmasked",
+      "cyanotype"
+    ],
+    [
+      "weak",
+      "prismatic"
+    ],
+    [
+      "weak",
+      "cyanotype"
+    ],
+    [
+      "null",
+      "prismatic"
+    ],
+    [
+      "null",
+      "cyanotype"
+    ],
+    [
+      "reversal",
+      "prismatic"
+    ],
+    [
+      "reversal",
+      "cyanotype"
+    ]
+  ],
+  "comparisons": 1108800,
+  "qualified": true,
+  "reference": {
+    "by_cell": [
+      [
+        31.0,
+        32.0
+      ],
+      [
+        31.0,
+        29.0
+      ],
+      [
+        31.0,
+        32.0
+      ],
+      [
+        32.0,
+        31.0
+      ],
+      [
+        32.0,
+        32.0
+      ],
+      [
+        32.0,
+        30.5
+      ],
+      [
+        32.0,
+        32.0
+      ],
+      [
+        32.0,
+        29.0
+      ],
+      [
+        31.0,
+        32.0
+      ],
+      [
+        31.0,
+        30.0
+      ]
+    ],
+    "cost": {
+      "checks": 776,
+      "renders": 14274,
+      "short": 1
+    },
+    "rule": {
+      "count": 16,
+      "multiplier": 0.95,
+      "quantile": 0.75,
+      "shrink": 0,
+      "strongest": 6,
+      "subset": false
+    },
+    "totals": [
+      315.0,
+      309.5
+    ]
+  },
+  "requests": 320,
+  "table_sha256": "2f0540dc0d456d585247fb6de8198239fd1f69cd2d81f541bb52d6e59e758eae",
+  "winner": {
+    "count": 12,
+    "multiplier": 0.95,
+    "quantile": 0.75,
+    "shrink": 1,
+    "strongest": 6,
+    "subset": false
+  }
+}

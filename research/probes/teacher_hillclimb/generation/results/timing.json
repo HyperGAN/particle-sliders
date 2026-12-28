@@ -1,0 +1,94 @@
+{
+  "matched": {
+    "attempts": 960,
+    "fast": {
+      "cpu_seconds_by_shard": [
+        2.17,
+        2.35,
+        2.28,
+        2.22,
+        2.29,
+        2.31,
+        2.21,
+        2.39,
+        2.36,
+        2.37,
+        2.44,
+        2.37,
+        2.6,
+        2.37,
+        2.31,
+        2.4,
+        2.41,
+        2.37,
+        2.44,
+        2.33
+      ],
+      "total_cpu_seconds": 46.99
+    },
+    "fast_confirmation": {
+      "attempts": 960,
+      "outcomes_sha256": "cfb8842673ab92da59629c0e44e0a527eb2f57aa771ca4f3a5e5943c81285c56"
+    },
+    "stock": {
+      "cpu_seconds_by_shard": [
+        663.79,
+        690.14,
+        676.74,
+        688.61,
+        720.42,
+        713.73,
+        715.08,
+        715.63,
+        691.11,
+        701.44,
+        702.69,
+        655.84,
+        705.54,
+        689.59,
+        636.26,
+        724.89,
+        708.32,
+        708.55,
+        706.79,
+        690.02
+      ],
+      "total_cpu_seconds": 13905.18
+    },
+    "stock_over_fast": 295.92,
+    "work": "20 processes per method. In each process generate the requests, collect the teachers and export the learned parameters. Excludes downstream scoring. Incomplete collections are included in both totals."
+  },
+  "stage_replays": {
+    "ablate": 30.48,
+    "agreement-coarse": 16.21,
+    "agreement-dev": 30.37,
+    "agreement-test": 16.01,
+    "anima-select": 8.51,
+    "breadth-dev": 20.42,
+    "breadth-test": 18.36,
+    "evening": 0.23,
+    "flex-dev": 32.86,
+    "flex-test": 80.01,
+    "prints-dev": 0.26,
+    "replay": 2.17,
+    "rescue_archive-select": 9.5,
+    "rescue_toy-test": 25.77,
+    "retry-dev": 17.54,
+    "retry-test": 18.69,
+    "saving-dev": 28.67,
+    "saving-test": 59.1,
+    "simulate-dev": 16.49,
+    "simulate-test": 13.81,
+    "trim-dev": 44.88,
+    "trim-test": 71.48
+  },
+  "subsequent_fast_runs": {
+    "consensus-dev": 9.46,
+    "consensus-test": 31.75,
+    "middle-dev": 36.61,
+    "middle-test": 100.65,
+    "uncertainty-dev": 42.56,
+    "uncertainty-predict": 10.79
+  },
+  "unit": "User plus system CPU seconds measured with GNU time. Includes process startup. One thread per worker on a shared CPU."
+}

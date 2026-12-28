@@ -1,0 +1,79 @@
+{
+  "actual": [
+    48,
+    156
+  ],
+  "difference_pp": 33.75,
+  "models": {
+    "matched": {
+      "brier": 0.31874186197916665,
+      "by_effect": {
+        "cyanotype": 15.000000000000002,
+        "prismatic": -83.72395833333334
+      },
+      "expected_working": [
+        97.625,
+        315.58333333333337
+      ],
+      "game_minus_estimate": {
+        "difference_pp": -34.362,
+        "interval_pp": [
+          -38.203,
+          -30.703
+        ],
+        "losses": 184,
+        "ties": 3,
+        "wins": 133
+      },
+      "prediction_pp": 68.11197916666666,
+      "within_five_points": false
+    },
+    "raw": {
+      "brier": 0.675,
+      "by_effect": {
+        "cyanotype": 83.125,
+        "prismatic": -15.625
+      },
+      "expected_working": [
+        317.0,
+        317.0
+      ],
+      "game_minus_estimate": {
+        "difference_pp": 33.75,
+        "interval_pp": [
+          29.688,
+          37.812
+        ],
+        "losses": 25,
+        "ties": 162,
+        "wins": 133
+      },
+      "prediction_pp": 0.0,
+      "within_five_points": false
+    },
+    "unmatched": {
+      "brier": 0.265387451171875,
+      "by_effect": {
+        "cyanotype": 23.898437499999996,
+        "prismatic": -76.890625
+      },
+      "expected_working": [
+        98.67499999999994,
+        291.4625000000001
+      ],
+      "game_minus_estimate": {
+        "difference_pp": -26.496,
+        "interval_pp": [
+          -30.582,
+          -22.605
+        ],
+        "losses": 185,
+        "ties": 2,
+        "wins": 133
+      },
+      "prediction_pp": 60.24609374999999,
+      "within_five_points": false
+    }
+  },
+  "passes": false
+}

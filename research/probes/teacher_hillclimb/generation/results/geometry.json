@@ -1,0 +1,2187 @@
+{
+  "development": {
+    "fast": {
+      "cyanotype": {
+        "drawings": 80,
+        "test": 80
+      },
+      "prismatic": {
+        "drawings": 80,
+        "test": 80
+      }
+    },
+    "stock": {
+      "cyanotype": {
+        "drawings": 80,
+        "test": 29
+      },
+      "prismatic": {
+        "drawings": 80,
+        "test": 61
+      }
+    }
+  },
+  "prices": {
+    "contrast": [
+      "agreement",
+      "balanced"
+    ],
+    "fast": {
+      "drawings": {
+        "10": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 75,
+              "balanced": 54,
+              "clean": 80,
+              "common": 58,
+              "full_common": 78,
+              "middle": 77,
+              "minimum": 45
+            },
+            "prismatic": {
+              "agreement": 75,
+              "balanced": 36,
+              "clean": 80,
+              "common": 72,
+              "full_common": 80,
+              "middle": 80,
+              "minimum": 42
+            }
+          },
+          "difference_pp": 37.5,
+          "interval_pp": [
+            30.625,
+            44.375
+          ],
+          "losses": 0,
+          "min_clean_fraction": 1.0,
+          "ties": 100,
+          "wins": 60,
+          "working": {
+            "agreement": 150,
+            "balanced": 90,
+            "clean": 160,
+            "common": 130,
+            "full_common": 158,
+            "middle": 157,
+            "minimum": 87
+          },
+          "worst_cell_pp": 6.25
+        },
+        "15": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 78,
+              "balanced": 68,
+              "clean": 80,
+              "common": 72,
+              "full_common": 79,
+              "middle": 79,
+              "minimum": 62
+            },
+            "prismatic": {
+              "agreement": 80,
+              "balanced": 59,
+              "clean": 80,
+              "common": 76,
+              "full_common": 80,
+              "middle": 80,
+              "minimum": 52
+            }
+          },
+          "difference_pp": 19.375,
+          "interval_pp": [
+            13.75,
+            25.625
+          ],
+          "losses": 0,
+          "min_clean_fraction": 1.0,
+          "ties": 129,
+          "wins": 31,
+          "working": {
+            "agreement": 158,
+            "balanced": 127,
+            "clean": 160,
+            "common": 148,
+            "full_common": 159,
+            "middle": 159,
+            "minimum": 114
+          },
+          "worst_cell_pp": 0.0
+        },
+        "20": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 80,
+              "balanced": 75,
+              "clean": 80,
+              "common": 73,
+              "full_common": 80,
+              "middle": 79,
+              "minimum": 74
+            },
+            "prismatic": {
+              "agreement": 80,
+              "balanced": 72,
+              "clean": 80,
+              "common": 76,
+              "full_common": 80,
+              "middle": 80,
+              "minimum": 64
+            }
+          },
+          "difference_pp": 8.125,
+          "interval_pp": [
+            4.375,
+            12.5
+          ],
+          "losses": 0,
+          "min_clean_fraction": 1.0,
+          "ties": 147,
+          "wins": 13,
+          "working": {
+            "agreement": 160,
+            "balanced": 147,
+            "clean": 160,
+            "common": 149,
+            "full_common": 160,
+            "middle": 159,
+            "minimum": 138
+          },
+          "worst_cell_pp": 0.0
+        },
+        "passes": true,
+        "wrong_1x": 0
+      },
+      "heldout": {
+        "10": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 74,
+              "balanced": 57,
+              "clean": 80,
+              "common": 61,
+              "full_common": 79,
+              "middle": 78,
+              "minimum": 42
+            },
+            "prismatic": {
+              "agreement": 71,
+              "balanced": 15,
+              "clean": 80,
+              "common": 70,
+              "full_common": 80,
+              "middle": 79,
+              "minimum": 27
+            }
+          },
+          "difference_pp": 45.625,
+          "interval_pp": [
+            39.375,
+            52.5
+          ],
+          "losses": 1,
+          "min_clean_fraction": 1.0,
+          "ties": 85,
+          "wins": 74,
+          "working": {
+            "agreement": 145,
+            "balanced": 72,
+            "clean": 160,
+            "common": 131,
+            "full_common": 159,
+            "middle": 157,
+            "minimum": 69
+          },
+          "worst_cell_pp": 0.0
+        },
+        "15": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 78,
+              "balanced": 69,
+              "clean": 80,
+              "common": 70,
+              "full_common": 79,
+              "middle": 79,
+              "minimum": 52
+            },
+            "prismatic": {
+              "agreement": 76,
+              "balanced": 35,
+              "clean": 80,
+              "common": 75,
+              "full_common": 80,
+              "middle": 80,
+              "minimum": 43
+            }
+          },
+          "difference_pp": 31.25,
+          "interval_pp": [
+            25.0,
+            37.5
+          ],
+          "losses": 1,
+          "min_clean_fraction": 1.0,
+          "ties": 108,
+          "wins": 51,
+          "working": {
+            "agreement": 154,
+            "balanced": 104,
+            "clean": 160,
+            "common": 145,
+            "full_common": 159,
+            "middle": 159,
+            "minimum": 95
+          },
+          "worst_cell_pp": 0.0
+        },
+        "20": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 78,
+              "balanced": 70,
+              "clean": 80,
+              "common": 71,
+              "full_common": 79,
+              "middle": 79,
+              "minimum": 52
+            },
+            "prismatic": {
+              "agreement": 79,
+              "balanced": 52,
+              "clean": 80,
+              "common": 75,
+              "full_common": 80,
+              "middle": 80,
+              "minimum": 46
+            }
+          },
+          "difference_pp": 21.875,
+          "interval_pp": [
+            15.625,
+            28.125
+          ],
+          "losses": 1,
+          "min_clean_fraction": 1.0,
+          "ties": 123,
+          "wins": 36,
+          "working": {
+            "agreement": 157,
+            "balanced": 122,
+            "clean": 160,
+            "common": 146,
+            "full_common": 159,
+            "middle": 159,
+            "minimum": 98
+          },
+          "worst_cell_pp": 0.0
+        },
+        "passes": true,
+        "wrong_1x": 0
+      },
+      "test": {
+        "10": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 74,
+              "balanced": 54,
+              "clean": 80,
+              "common": 61,
+              "full_common": 79,
+              "middle": 78,
+              "minimum": 43
+            },
+            "prismatic": {
+              "agreement": 72,
+              "balanced": 19,
+              "clean": 80,
+              "common": 70,
+              "full_common": 80,
+              "middle": 79,
+              "minimum": 31
+            }
+          },
+          "difference_pp": 45.625,
+          "interval_pp": [
+            39.375,
+            52.5
+          ],
+          "losses": 0,
+          "min_clean_fraction": 1.0,
+          "ties": 87,
+          "wins": 73,
+          "working": {
+            "agreement": 146,
+            "balanced": 73,
+            "clean": 160,
+            "common": 131,
+            "full_common": 159,
+            "middle": 157,
+            "minimum": 74
+          },
+          "worst_cell_pp": 6.25
+        },
+        "15": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 79,
+              "balanced": 70,
+              "clean": 80,
+              "common": 73,
+              "full_common": 79,
+              "middle": 79,
+              "minimum": 53
+            },
+            "prismatic": {
+              "agreement": 76,
+              "balanced": 40,
+              "clean": 80,
+              "common": 75,
+              "full_common": 80,
+              "middle": 79,
+              "minimum": 43
+            }
+          },
+          "difference_pp": 28.125,
+          "interval_pp": [
+            21.875,
+            34.375
+          ],
+          "losses": 0,
+          "min_clean_fraction": 1.0,
+          "ties": 115,
+          "wins": 45,
+          "working": {
+            "agreement": 155,
+            "balanced": 110,
+            "clean": 160,
+            "common": 148,
+            "full_common": 159,
+            "middle": 158,
+            "minimum": 96
+          },
+          "worst_cell_pp": 0.0
+        },
+        "20": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 79,
+              "balanced": 72,
+              "clean": 80,
+              "common": 73,
+              "full_common": 79,
+              "middle": 79,
+              "minimum": 58
+            },
+            "prismatic": {
+              "agreement": 80,
+              "balanced": 54,
+              "clean": 80,
+              "common": 75,
+              "full_common": 80,
+              "middle": 79,
+              "minimum": 49
+            }
+          },
+          "difference_pp": 20.625,
+          "interval_pp": [
+            15.0,
+            26.25
+          ],
+          "losses": 0,
+          "min_clean_fraction": 1.0,
+          "ties": 127,
+          "wins": 33,
+          "working": {
+            "agreement": 159,
+            "balanced": 126,
+            "clean": 160,
+            "common": 148,
+            "full_common": 159,
+            "middle": 158,
+            "minimum": 107
+          },
+          "worst_cell_pp": 0.0
+        },
+        "passes": true,
+        "wrong_1x": 0
+      },
+      "transfers": true
+    },
+    "n": 160,
+    "stock": {
+      "drawings": {
+        "10": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 43,
+              "balanced": 11,
+              "clean": 46,
+              "common": 29,
+              "full_common": 37,
+              "middle": 39,
+              "minimum": 21
+            },
+            "prismatic": {
+              "agreement": 27,
+              "balanced": 11,
+              "clean": 79,
+              "common": 15,
+              "full_common": 36,
+              "middle": 26,
+              "minimum": 2
+            }
+          },
+          "difference_pp": 30.0,
+          "interval_pp": [
+            22.5,
+            37.5
+          ],
+          "losses": 5,
+          "min_clean_fraction": 0.5,
+          "ties": 102,
+          "wins": 53,
+          "working": {
+            "agreement": 70,
+            "balanced": 22,
+            "clean": 125,
+            "common": 44,
+            "full_common": 73,
+            "middle": 65,
+            "minimum": 23
+          },
+          "worst_cell_pp": 6.25
+        },
+        "15": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 75,
+              "balanced": 64,
+              "clean": 80,
+              "common": 71,
+              "full_common": 79,
+              "middle": 78,
+              "minimum": 52
+            },
+            "prismatic": {
+              "agreement": 63,
+              "balanced": 30,
+              "clean": 80,
+              "common": 37,
+              "full_common": 67,
+              "middle": 58,
+              "minimum": 26
+            }
+          },
+          "difference_pp": 27.5,
+          "interval_pp": [
+            21.25,
+            33.75
+          ],
+          "losses": 0,
+          "min_clean_fraction": 1.0,
+          "ties": 116,
+          "wins": 44,
+          "working": {
+            "agreement": 138,
+            "balanced": 94,
+            "clean": 160,
+            "common": 108,
+            "full_common": 146,
+            "middle": 136,
+            "minimum": 78
+          },
+          "worst_cell_pp": 0.0
+        },
+        "20": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 80,
+              "balanced": 73,
+              "clean": 80,
+              "common": 75,
+              "full_common": 80,
+              "middle": 79,
+              "minimum": 70
+            },
+            "prismatic": {
+              "agreement": 75,
+              "balanced": 52,
+              "clean": 80,
+              "common": 57,
+              "full_common": 79,
+              "middle": 71,
+              "minimum": 36
+            }
+          },
+          "difference_pp": 18.75,
+          "interval_pp": [
+            12.5,
+            25.0
+          ],
+          "losses": 2,
+          "min_clean_fraction": 1.0,
+          "ties": 126,
+          "wins": 32,
+          "working": {
+            "agreement": 155,
+            "balanced": 125,
+            "clean": 160,
+            "common": 132,
+            "full_common": 159,
+            "middle": 150,
+            "minimum": 106
+          },
+          "worst_cell_pp": 0.0
+        },
+        "passes": true,
+        "wrong_1x": 0
+      },
+      "heldout": {
+        "10": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 6,
+              "balanced": 0,
+              "clean": 0,
+              "common": 3,
+              "full_common": 3,
+              "middle": 5,
+              "minimum": 1
+            },
+            "prismatic": {
+              "agreement": 0,
+              "balanced": 0,
+              "clean": 9,
+              "common": 1,
+              "full_common": 0,
+              "middle": 0,
+              "minimum": 0
+            }
+          },
+          "difference_pp": 3.75,
+          "interval_pp": [
+            1.25,
+            6.25
+          ],
+          "losses": 0,
+          "min_clean_fraction": 0.0,
+          "ties": 154,
+          "wins": 6,
+          "working": {
+            "agreement": 6,
+            "balanced": 0,
+            "clean": 9,
+            "common": 4,
+            "full_common": 3,
+            "middle": 5,
+            "minimum": 1
+          },
+          "worst_cell_pp": 0.0
+        },
+        "15": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 34,
+              "balanced": 14,
+              "clean": 20,
+              "common": 26,
+              "full_common": 32,
+              "middle": 31,
+              "minimum": 20
+            },
+            "prismatic": {
+              "agreement": 16,
+              "balanced": 5,
+              "clean": 47,
+              "common": 9,
+              "full_common": 17,
+              "middle": 11,
+              "minimum": 3
+            }
+          },
+          "difference_pp": 19.375,
+          "interval_pp": [
+            11.875,
+            26.875
+          ],
+          "losses": 8,
+          "min_clean_fraction": 0.125,
+          "ties": 113,
+          "wins": 39,
+          "working": {
+            "agreement": 50,
+            "balanced": 19,
+            "clean": 67,
+            "common": 35,
+            "full_common": 49,
+            "middle": 42,
+            "minimum": 23
+          },
+          "worst_cell_pp": 6.25
+        },
+        "20": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 62,
+              "balanced": 44,
+              "clean": 55,
+              "common": 59,
+              "full_common": 58,
+              "middle": 57,
+              "minimum": 43
+            },
+            "prismatic": {
+              "agreement": 48,
+              "balanced": 24,
+              "clean": 66,
+              "common": 27,
+              "full_common": 48,
+              "middle": 38,
+              "minimum": 17
+            }
+          },
+          "difference_pp": 26.25,
+          "interval_pp": [
+            16.875,
+            35.625
+          ],
+          "losses": 15,
+          "min_clean_fraction": 0.5,
+          "ties": 88,
+          "wins": 57,
+          "working": {
+            "agreement": 110,
+            "balanced": 68,
+            "clean": 121,
+            "common": 86,
+            "full_common": 106,
+            "middle": 95,
+            "minimum": 60
+          },
+          "worst_cell_pp": 6.25
+        },
+        "passes": false,
+        "wrong_1x": 0
+      },
+      "test": {
+        "10": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 6,
+              "balanced": 0,
+              "clean": 1,
+              "common": 4,
+              "full_common": 5,
+              "middle": 6,
+              "minimum": 3
+            },
+            "prismatic": {
+              "agreement": 0,
+              "balanced": 0,
+              "clean": 26,
+              "common": 1,
+              "full_common": 3,
+              "middle": 0,
+              "minimum": 0
+            }
+          },
+          "difference_pp": 3.75,
+          "interval_pp": [
+            1.25,
+            6.25
+          ],
+          "losses": 0,
+          "min_clean_fraction": 0.0,
+          "ties": 154,
+          "wins": 6,
+          "working": {
+            "agreement": 6,
+            "balanced": 0,
+            "clean": 27,
+            "common": 5,
+            "full_common": 8,
+            "middle": 6,
+            "minimum": 3
+          },
+          "worst_cell_pp": 0.0
+        },
+        "15": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 37,
+              "balanced": 15,
+              "clean": 29,
+              "common": 27,
+              "full_common": 34,
+              "middle": 34,
+              "minimum": 22
+            },
+            "prismatic": {
+              "agreement": 29,
+              "balanced": 16,
+              "clean": 61,
+              "common": 14,
+              "full_common": 32,
+              "middle": 22,
+              "minimum": 6
+            }
+          },
+          "difference_pp": 21.875,
+          "interval_pp": [
+            13.125,
+            30.625
+          ],
+          "losses": 13,
+          "min_clean_fraction": 0.1875,
+          "ties": 99,
+          "wins": 48,
+          "working": {
+            "agreement": 66,
+            "balanced": 31,
+            "clean": 90,
+            "common": 41,
+            "full_common": 66,
+            "middle": 56,
+            "minimum": 28
+          },
+          "worst_cell_pp": 6.25
+        },
+        "20": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 64,
+              "balanced": 53,
+              "clean": 57,
+              "common": 63,
+              "full_common": 65,
+              "middle": 61,
+              "minimum": 52
+            },
+            "prismatic": {
+              "agreement": 53,
+              "balanced": 26,
+              "clean": 74,
+              "common": 31,
+              "full_common": 55,
+              "middle": 53,
+              "minimum": 21
+            }
+          },
+          "difference_pp": 23.75,
+          "interval_pp": [
+            14.375,
+            33.125
+          ],
+          "losses": 17,
+          "min_clean_fraction": 0.5625,
+          "ties": 88,
+          "wins": 55,
+          "working": {
+            "agreement": 117,
+            "balanced": 79,
+            "clean": 131,
+            "common": 94,
+            "full_common": 120,
+            "middle": 114,
+            "minimum": 73
+          },
+          "worst_cell_pp": 0.0
+        },
+        "passes": false,
+        "wrong_1x": 0
+      },
+      "transfers": false
+    }
+  },
+  "rank": {
+    "contrast": [
+      "agreement",
+      "balanced"
+    ],
+    "fast": {
+      "drawings": {
+        "10": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 115,
+              "balanced": 85,
+              "breadth": 91,
+              "clean": 120
+            },
+            "prismatic": {
+              "agreement": 110,
+              "balanced": 53,
+              "breadth": 54,
+              "clean": 120
+            }
+          },
+          "difference_pp": 36.25,
+          "interval_pp": [
+            30.417,
+            42.083
+          ],
+          "losses": 0,
+          "min_clean_fraction": 1.0,
+          "ties": 153,
+          "wins": 87,
+          "working": {
+            "agreement": 225,
+            "balanced": 138,
+            "breadth": 145,
+            "clean": 240
+          },
+          "worst_cell_pp": 8.333
+        },
+        "15": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 117,
+              "balanced": 104,
+              "breadth": 115,
+              "clean": 120
+            },
+            "prismatic": {
+              "agreement": 117,
+              "balanced": 88,
+              "breadth": 88,
+              "clean": 120
+            }
+          },
+          "difference_pp": 17.5,
+          "interval_pp": [
+            12.917,
+            22.5
+          ],
+          "losses": 1,
+          "min_clean_fraction": 1.0,
+          "ties": 196,
+          "wins": 43,
+          "working": {
+            "agreement": 234,
+            "balanced": 192,
+            "breadth": 203,
+            "clean": 240
+          },
+          "worst_cell_pp": 0.0
+        },
+        "20": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 119,
+              "balanced": 110,
+              "breadth": 120,
+              "clean": 120
+            },
+            "prismatic": {
+              "agreement": 119,
+              "balanced": 106,
+              "breadth": 111,
+              "clean": 120
+            }
+          },
+          "difference_pp": 9.167,
+          "interval_pp": [
+            5.833,
+            12.917
+          ],
+          "losses": 0,
+          "min_clean_fraction": 1.0,
+          "ties": 218,
+          "wins": 22,
+          "working": {
+            "agreement": 238,
+            "balanced": 216,
+            "breadth": 231,
+            "clean": 240
+          },
+          "worst_cell_pp": 0.0
+        },
+        "passes": true,
+        "wrong_1x": 0
+      },
+      "heldout": {
+        "10": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 116,
+              "balanced": 88,
+              "breadth": 96,
+              "clean": 120
+            },
+            "prismatic": {
+              "agreement": 101,
+              "balanced": 26,
+              "breadth": 26,
+              "clean": 120
+            }
+          },
+          "difference_pp": 42.917,
+          "interval_pp": [
+            37.5,
+            48.333
+          ],
+          "losses": 0,
+          "min_clean_fraction": 1.0,
+          "ties": 137,
+          "wins": 103,
+          "working": {
+            "agreement": 217,
+            "balanced": 114,
+            "breadth": 122,
+            "clean": 240
+          },
+          "worst_cell_pp": 4.167
+        },
+        "15": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 119,
+              "balanced": 108,
+              "breadth": 117,
+              "clean": 120
+            },
+            "prismatic": {
+              "agreement": 110,
+              "balanced": 56,
+              "breadth": 58,
+              "clean": 120
+            }
+          },
+          "difference_pp": 27.083,
+          "interval_pp": [
+            22.083,
+            32.083
+          ],
+          "losses": 0,
+          "min_clean_fraction": 1.0,
+          "ties": 175,
+          "wins": 65,
+          "working": {
+            "agreement": 229,
+            "balanced": 164,
+            "breadth": 175,
+            "clean": 240
+          },
+          "worst_cell_pp": 0.0
+        },
+        "20": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 119,
+              "balanced": 110,
+              "breadth": 117,
+              "clean": 120
+            },
+            "prismatic": {
+              "agreement": 116,
+              "balanced": 79,
+              "breadth": 77,
+              "clean": 120
+            }
+          },
+          "difference_pp": 19.167,
+          "interval_pp": [
+            14.583,
+            23.75
+          ],
+          "losses": 0,
+          "min_clean_fraction": 1.0,
+          "ties": 194,
+          "wins": 46,
+          "working": {
+            "agreement": 235,
+            "balanced": 189,
+            "breadth": 194,
+            "clean": 240
+          },
+          "worst_cell_pp": 0.0
+        },
+        "passes": true,
+        "wrong_1x": 0
+      },
+      "test": {
+        "10": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 116,
+              "balanced": 87,
+              "breadth": 92,
+              "clean": 120
+            },
+            "prismatic": {
+              "agreement": 104,
+              "balanced": 29,
+              "breadth": 32,
+              "clean": 120
+            }
+          },
+          "difference_pp": 43.333,
+          "interval_pp": [
+            37.917,
+            48.75
+          ],
+          "losses": 0,
+          "min_clean_fraction": 1.0,
+          "ties": 136,
+          "wins": 104,
+          "working": {
+            "agreement": 220,
+            "balanced": 116,
+            "breadth": 124,
+            "clean": 240
+          },
+          "worst_cell_pp": 4.167
+        },
+        "15": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 119,
+              "balanced": 108,
+              "breadth": 117,
+              "clean": 120
+            },
+            "prismatic": {
+              "agreement": 110,
+              "balanced": 60,
+              "breadth": 65,
+              "clean": 120
+            }
+          },
+          "difference_pp": 25.417,
+          "interval_pp": [
+            20.417,
+            30.417
+          ],
+          "losses": 0,
+          "min_clean_fraction": 1.0,
+          "ties": 179,
+          "wins": 61,
+          "working": {
+            "agreement": 229,
+            "balanced": 168,
+            "breadth": 182,
+            "clean": 240
+          },
+          "worst_cell_pp": 0.0
+        },
+        "20": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 119,
+              "balanced": 111,
+              "breadth": 118,
+              "clean": 120
+            },
+            "prismatic": {
+              "agreement": 116,
+              "balanced": 84,
+              "breadth": 82,
+              "clean": 120
+            }
+          },
+          "difference_pp": 16.667,
+          "interval_pp": [
+            12.5,
+            21.25
+          ],
+          "losses": 0,
+          "min_clean_fraction": 1.0,
+          "ties": 200,
+          "wins": 40,
+          "working": {
+            "agreement": 235,
+            "balanced": 195,
+            "breadth": 200,
+            "clean": 240
+          },
+          "worst_cell_pp": 0.0
+        },
+        "passes": true,
+        "wrong_1x": 0
+      },
+      "transfers": true
+    },
+    "n": 240,
+    "stock": {
+      "drawings": {
+        "10": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 63,
+              "balanced": 23,
+              "breadth": 13,
+              "clean": 81
+            },
+            "prismatic": {
+              "agreement": 31,
+              "balanced": 12,
+              "breadth": 12,
+              "clean": 119
+            }
+          },
+          "difference_pp": 24.583,
+          "interval_pp": [
+            18.333,
+            31.25
+          ],
+          "losses": 13,
+          "min_clean_fraction": 0.5833333333333334,
+          "ties": 155,
+          "wins": 72,
+          "working": {
+            "agreement": 94,
+            "balanced": 35,
+            "breadth": 25,
+            "clean": 200
+          },
+          "worst_cell_pp": 4.167
+        },
+        "15": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 115,
+              "balanced": 98,
+              "breadth": 106,
+              "clean": 120
+            },
+            "prismatic": {
+              "agreement": 87,
+              "balanced": 49,
+              "breadth": 51,
+              "clean": 120
+            }
+          },
+          "difference_pp": 22.917,
+          "interval_pp": [
+            17.917,
+            27.917
+          ],
+          "losses": 1,
+          "min_clean_fraction": 1.0,
+          "ties": 183,
+          "wins": 56,
+          "working": {
+            "agreement": 202,
+            "balanced": 147,
+            "breadth": 157,
+            "clean": 240
+          },
+          "worst_cell_pp": -4.167
+        },
+        "20": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 120,
+              "balanced": 111,
+              "breadth": 120,
+              "clean": 120
+            },
+            "prismatic": {
+              "agreement": 110,
+              "balanced": 75,
+              "breadth": 79,
+              "clean": 120
+            }
+          },
+          "difference_pp": 18.333,
+          "interval_pp": [
+            13.75,
+            22.917
+          ],
+          "losses": 1,
+          "min_clean_fraction": 1.0,
+          "ties": 194,
+          "wins": 45,
+          "working": {
+            "agreement": 230,
+            "balanced": 186,
+            "breadth": 199,
+            "clean": 240
+          },
+          "worst_cell_pp": 0.0
+        },
+        "passes": true,
+        "wrong_1x": 0
+      },
+      "heldout": {
+        "10": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 7,
+              "balanced": 2,
+              "breadth": 2,
+              "clean": 4
+            },
+            "prismatic": {
+              "agreement": 0,
+              "balanced": 0,
+              "breadth": 0,
+              "clean": 16
+            }
+          },
+          "difference_pp": 2.083,
+          "interval_pp": [
+            -0.0,
+            4.583
+          ],
+          "losses": 2,
+          "min_clean_fraction": 0.0,
+          "ties": 231,
+          "wins": 7,
+          "working": {
+            "agreement": 7,
+            "balanced": 2,
+            "breadth": 2,
+            "clean": 20
+          },
+          "worst_cell_pp": -4.167
+        },
+        "15": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 57,
+              "balanced": 18,
+              "breadth": 35,
+              "clean": 41
+            },
+            "prismatic": {
+              "agreement": 15,
+              "balanced": 9,
+              "breadth": 6,
+              "clean": 59
+            }
+          },
+          "difference_pp": 18.75,
+          "interval_pp": [
+            12.49,
+            25.0
+          ],
+          "losses": 16,
+          "min_clean_fraction": 0.20833333333333334,
+          "ties": 163,
+          "wins": 61,
+          "working": {
+            "agreement": 72,
+            "balanced": 27,
+            "breadth": 41,
+            "clean": 100
+          },
+          "worst_cell_pp": -8.333
+        },
+        "20": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 95,
+              "balanced": 63,
+              "breadth": 75,
+              "clean": 82
+            },
+            "prismatic": {
+              "agreement": 55,
+              "balanced": 23,
+              "breadth": 26,
+              "clean": 98
+            }
+          },
+          "difference_pp": 26.667,
+          "interval_pp": [
+            19.167,
+            33.75
+          ],
+          "losses": 16,
+          "min_clean_fraction": 0.5833333333333334,
+          "ties": 144,
+          "wins": 80,
+          "working": {
+            "agreement": 150,
+            "balanced": 86,
+            "breadth": 101,
+            "clean": 180
+          },
+          "worst_cell_pp": 8.333
+        },
+        "passes": false,
+        "wrong_1x": 0
+      },
+      "test": {
+        "10": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 8,
+              "balanced": 2,
+              "breadth": 2,
+              "clean": 5
+            },
+            "prismatic": {
+              "agreement": 0,
+              "balanced": 1,
+              "breadth": 1,
+              "clean": 27
+            }
+          },
+          "difference_pp": 2.083,
+          "interval_pp": [
+            -0.417,
+            4.583
+          ],
+          "losses": 3,
+          "min_clean_fraction": 0.0,
+          "ties": 229,
+          "wins": 8,
+          "working": {
+            "agreement": 8,
+            "balanced": 3,
+            "breadth": 3,
+            "clean": 32
+          },
+          "worst_cell_pp": -4.167
+        },
+        "15": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 64,
+              "balanced": 23,
+              "breadth": 40,
+              "clean": 46
+            },
+            "prismatic": {
+              "agreement": 32,
+              "balanced": 13,
+              "breadth": 12,
+              "clean": 90
+            }
+          },
+          "difference_pp": 25.0,
+          "interval_pp": [
+            17.917,
+            32.083
+          ],
+          "losses": 18,
+          "min_clean_fraction": 0.25,
+          "ties": 144,
+          "wins": 78,
+          "working": {
+            "agreement": 96,
+            "balanced": 36,
+            "breadth": 52,
+            "clean": 136
+          },
+          "worst_cell_pp": 0.0
+        },
+        "20": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 98,
+              "balanced": 74,
+              "breadth": 80,
+              "clean": 91
+            },
+            "prismatic": {
+              "agreement": 77,
+              "balanced": 36,
+              "breadth": 35,
+              "clean": 110
+            }
+          },
+          "difference_pp": 27.083,
+          "interval_pp": [
+            20.0,
+            34.167
+          ],
+          "losses": 17,
+          "min_clean_fraction": 0.6666666666666666,
+          "ties": 141,
+          "wins": 82,
+          "working": {
+            "agreement": 175,
+            "balanced": 110,
+            "breadth": 115,
+            "clean": 201
+          },
+          "worst_cell_pp": 0.0
+        },
+        "passes": false,
+        "wrong_1x": 0
+      },
+      "transfers": false
+    }
+  },
+  "strength": {
+    "contrast": [
+      "upper",
+      "middle"
+    ],
+    "fast": {
+      "drawings": {
+        "10": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 152,
+              "clean": 160,
+              "full_common": 158,
+              "full_upper": 156,
+              "middle": 150,
+              "minimum_upper": 97,
+              "upper": 144
+            },
+            "prismatic": {
+              "agreement": 146,
+              "clean": 160,
+              "full_common": 160,
+              "full_upper": 160,
+              "middle": 158,
+              "minimum_upper": 138,
+              "upper": 155
+            }
+          },
+          "difference_pp": -2.812,
+          "interval_pp": [
+            -5.0,
+            -0.938
+          ],
+          "losses": 10,
+          "min_clean_fraction": 1.0,
+          "ties": 309,
+          "wins": 1,
+          "working": {
+            "agreement": 298,
+            "clean": 320,
+            "full_common": 318,
+            "full_upper": 316,
+            "middle": 308,
+            "minimum_upper": 235,
+            "upper": 299
+          },
+          "worst_cell_pp": -9.375
+        },
+        "15": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 158,
+              "clean": 160,
+              "full_common": 160,
+              "full_upper": 160,
+              "middle": 157,
+              "minimum_upper": 123,
+              "upper": 157
+            },
+            "prismatic": {
+              "agreement": 154,
+              "clean": 160,
+              "full_common": 160,
+              "full_upper": 160,
+              "middle": 159,
+              "minimum_upper": 154,
+              "upper": 160
+            }
+          },
+          "difference_pp": 0.312,
+          "interval_pp": [
+            -0.625,
+            1.25
+          ],
+          "losses": 1,
+          "min_clean_fraction": 1.0,
+          "ties": 317,
+          "wins": 2,
+          "working": {
+            "agreement": 312,
+            "clean": 320,
+            "full_common": 320,
+            "full_upper": 320,
+            "middle": 316,
+            "minimum_upper": 277,
+            "upper": 317
+          },
+          "worst_cell_pp": -3.125
+        },
+        "20": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 160,
+              "clean": 160,
+              "full_common": 160,
+              "full_upper": 160,
+              "middle": 158,
+              "minimum_upper": 141,
+              "upper": 158
+            },
+            "prismatic": {
+              "agreement": 158,
+              "clean": 160,
+              "full_common": 160,
+              "full_upper": 160,
+              "middle": 159,
+              "minimum_upper": 154,
+              "upper": 160
+            }
+          },
+          "difference_pp": 0.312,
+          "interval_pp": [
+            -0.625,
+            1.25
+          ],
+          "losses": 1,
+          "min_clean_fraction": 1.0,
+          "ties": 317,
+          "wins": 2,
+          "working": {
+            "agreement": 318,
+            "clean": 320,
+            "full_common": 320,
+            "full_upper": 320,
+            "middle": 317,
+            "minimum_upper": 295,
+            "upper": 318
+          },
+          "worst_cell_pp": -3.125
+        },
+        "passes": false,
+        "wrong_1x": 0
+      },
+      "heldout": {
+        "10": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 150,
+              "clean": 160,
+              "full_common": 158,
+              "full_upper": 155,
+              "middle": 147,
+              "minimum_upper": 101,
+              "upper": 147
+            },
+            "prismatic": {
+              "agreement": 135,
+              "clean": 160,
+              "full_common": 160,
+              "full_upper": 156,
+              "middle": 157,
+              "minimum_upper": 118,
+              "upper": 149
+            }
+          },
+          "difference_pp": -2.5,
+          "interval_pp": [
+            -5.0,
+            -0.312
+          ],
+          "losses": 12,
+          "min_clean_fraction": 1.0,
+          "ties": 304,
+          "wins": 4,
+          "working": {
+            "agreement": 285,
+            "clean": 320,
+            "full_common": 318,
+            "full_upper": 311,
+            "middle": 304,
+            "minimum_upper": 219,
+            "upper": 296
+          },
+          "worst_cell_pp": -9.375
+        },
+        "15": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 153,
+              "clean": 160,
+              "full_common": 159,
+              "full_upper": 160,
+              "middle": 151,
+              "minimum_upper": 135,
+              "upper": 157
+            },
+            "prismatic": {
+              "agreement": 148,
+              "clean": 160,
+              "full_common": 160,
+              "full_upper": 160,
+              "middle": 159,
+              "minimum_upper": 152,
+              "upper": 159
+            }
+          },
+          "difference_pp": 1.875,
+          "interval_pp": [
+            0.312,
+            3.75
+          ],
+          "losses": 1,
+          "min_clean_fraction": 1.0,
+          "ties": 312,
+          "wins": 7,
+          "working": {
+            "agreement": 301,
+            "clean": 320,
+            "full_common": 319,
+            "full_upper": 320,
+            "middle": 310,
+            "minimum_upper": 287,
+            "upper": 316
+          },
+          "worst_cell_pp": 0.0
+        },
+        "20": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 153,
+              "clean": 160,
+              "full_common": 159,
+              "full_upper": 160,
+              "middle": 151,
+              "minimum_upper": 145,
+              "upper": 160
+            },
+            "prismatic": {
+              "agreement": 153,
+              "clean": 160,
+              "full_common": 160,
+              "full_upper": 160,
+              "middle": 159,
+              "minimum_upper": 154,
+              "upper": 160
+            }
+          },
+          "difference_pp": 3.125,
+          "interval_pp": [
+            1.25,
+            5.0
+          ],
+          "losses": 0,
+          "min_clean_fraction": 1.0,
+          "ties": 310,
+          "wins": 10,
+          "working": {
+            "agreement": 306,
+            "clean": 320,
+            "full_common": 319,
+            "full_upper": 320,
+            "middle": 310,
+            "minimum_upper": 299,
+            "upper": 320
+          },
+          "worst_cell_pp": 0.0
+        },
+        "passes": false,
+        "wrong_1x": 0
+      },
+      "test": {
+        "10": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 149,
+              "clean": 160,
+              "full_common": 158,
+              "full_upper": 156,
+              "middle": 149,
+              "minimum_upper": 98,
+              "upper": 146
+            },
+            "prismatic": {
+              "agreement": 135,
+              "clean": 160,
+              "full_common": 160,
+              "full_upper": 158,
+              "middle": 157,
+              "minimum_upper": 123,
+              "upper": 151
+            }
+          },
+          "difference_pp": -2.812,
+          "interval_pp": [
+            -5.312,
+            -0.625
+          ],
+          "losses": 12,
+          "min_clean_fraction": 1.0,
+          "ties": 305,
+          "wins": 3,
+          "working": {
+            "agreement": 284,
+            "clean": 320,
+            "full_common": 318,
+            "full_upper": 314,
+            "middle": 306,
+            "minimum_upper": 221,
+            "upper": 297
+          },
+          "worst_cell_pp": -6.25
+        },
+        "15": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 156,
+              "clean": 160,
+              "full_common": 159,
+              "full_upper": 160,
+              "middle": 153,
+              "minimum_upper": 135,
+              "upper": 157
+            },
+            "prismatic": {
+              "agreement": 150,
+              "clean": 160,
+              "full_common": 160,
+              "full_upper": 160,
+              "middle": 159,
+              "minimum_upper": 153,
+              "upper": 160
+            }
+          },
+          "difference_pp": 1.562,
+          "interval_pp": [
+            0.312,
+            3.125
+          ],
+          "losses": 0,
+          "min_clean_fraction": 1.0,
+          "ties": 315,
+          "wins": 5,
+          "working": {
+            "agreement": 306,
+            "clean": 320,
+            "full_common": 319,
+            "full_upper": 320,
+            "middle": 312,
+            "minimum_upper": 288,
+            "upper": 317
+          },
+          "worst_cell_pp": 0.0
+        },
+        "20": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 156,
+              "clean": 160,
+              "full_common": 159,
+              "full_upper": 160,
+              "middle": 153,
+              "minimum_upper": 145,
+              "upper": 160
+            },
+            "prismatic": {
+              "agreement": 154,
+              "clean": 160,
+              "full_common": 160,
+              "full_upper": 160,
+              "middle": 159,
+              "minimum_upper": 154,
+              "upper": 160
+            }
+          },
+          "difference_pp": 2.5,
+          "interval_pp": [
+            0.938,
+            4.375
+          ],
+          "losses": 0,
+          "min_clean_fraction": 1.0,
+          "ties": 312,
+          "wins": 8,
+          "working": {
+            "agreement": 310,
+            "clean": 320,
+            "full_common": 319,
+            "full_upper": 320,
+            "middle": 312,
+            "minimum_upper": 299,
+            "upper": 320
+          },
+          "worst_cell_pp": 0.0
+        },
+        "passes": false,
+        "wrong_1x": 0
+      },
+      "transfers": false
+    },
+    "n": 320,
+    "stock": {
+      "drawings": {
+        "10": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 74,
+              "clean": 101,
+              "full_common": 67,
+              "full_upper": 13,
+              "middle": 64,
+              "minimum_upper": 8,
+              "upper": 13
+            },
+            "prismatic": {
+              "agreement": 56,
+              "clean": 160,
+              "full_common": 75,
+              "full_upper": 42,
+              "middle": 43,
+              "minimum_upper": 46,
+              "upper": 55
+            }
+          },
+          "difference_pp": -12.188,
+          "interval_pp": [
+            -18.75,
+            -5.625
+          ],
+          "losses": 88,
+          "min_clean_fraction": 0.5625,
+          "ties": 183,
+          "wins": 49,
+          "working": {
+            "agreement": 130,
+            "clean": 261,
+            "full_common": 142,
+            "full_upper": 55,
+            "middle": 107,
+            "minimum_upper": 54,
+            "upper": 68
+          },
+          "worst_cell_pp": -46.875
+        },
+        "15": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 157,
+              "clean": 160,
+              "full_common": 160,
+              "full_upper": 151,
+              "middle": 154,
+              "minimum_upper": 109,
+              "upper": 149
+            },
+            "prismatic": {
+              "agreement": 114,
+              "clean": 160,
+              "full_common": 130,
+              "full_upper": 140,
+              "middle": 107,
+              "minimum_upper": 118,
+              "upper": 139
+            }
+          },
+          "difference_pp": 8.438,
+          "interval_pp": [
+            3.75,
+            13.125
+          ],
+          "losses": 21,
+          "min_clean_fraction": 1.0,
+          "ties": 251,
+          "wins": 48,
+          "working": {
+            "agreement": 271,
+            "clean": 320,
+            "full_common": 290,
+            "full_upper": 291,
+            "middle": 261,
+            "minimum_upper": 227,
+            "upper": 288
+          },
+          "worst_cell_pp": -12.5
+        },
+        "20": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 160,
+              "clean": 160,
+              "full_common": 160,
+              "full_upper": 160,
+              "middle": 158,
+              "minimum_upper": 143,
+              "upper": 158
+            },
+            "prismatic": {
+              "agreement": 143,
+              "clean": 160,
+              "full_common": 152,
+              "full_upper": 160,
+              "middle": 143,
+              "minimum_upper": 148,
+              "upper": 159
+            }
+          },
+          "difference_pp": 5.0,
+          "interval_pp": [
+            2.812,
+            7.5
+          ],
+          "losses": 1,
+          "min_clean_fraction": 1.0,
+          "ties": 302,
+          "wins": 17,
+          "working": {
+            "agreement": 303,
+            "clean": 320,
+            "full_common": 312,
+            "full_upper": 320,
+            "middle": 301,
+            "minimum_upper": 291,
+            "upper": 317
+          },
+          "worst_cell_pp": -3.125
+        },
+        "passes": false,
+        "wrong_1x": 0
+      },
+      "heldout": {
+        "10": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 6,
+              "clean": 4,
+              "full_common": 3,
+              "full_upper": 0,
+              "middle": 5,
+              "minimum_upper": 0,
+              "upper": 1
+            },
+            "prismatic": {
+              "agreement": 0,
+              "clean": 19,
+              "full_common": 1,
+              "full_upper": 1,
+              "middle": 0,
+              "minimum_upper": 0,
+              "upper": 0
+            }
+          },
+          "difference_pp": -1.25,
+          "interval_pp": [
+            -2.812,
+            0.0
+          ],
+          "losses": 5,
+          "min_clean_fraction": 0.0,
+          "ties": 314,
+          "wins": 1,
+          "working": {
+            "agreement": 6,
+            "clean": 23,
+            "full_common": 4,
+            "full_upper": 1,
+            "middle": 5,
+            "minimum_upper": 0,
+            "upper": 1
+          },
+          "worst_cell_pp": -6.25
+        },
+        "15": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 52,
+              "clean": 56,
+              "full_common": 51,
+              "full_upper": 16,
+              "middle": 56,
+              "minimum_upper": 15,
+              "upper": 23
+            },
+            "prismatic": {
+              "agreement": 29,
+              "clean": 92,
+              "full_common": 36,
+              "full_upper": 10,
+              "middle": 27,
+              "minimum_upper": 19,
+              "upper": 25
+            }
+          },
+          "difference_pp": -10.938,
+          "interval_pp": [
+            -16.25,
+            -5.625
+          ],
+          "losses": 59,
+          "min_clean_fraction": 0.25,
+          "ties": 237,
+          "wins": 24,
+          "working": {
+            "agreement": 81,
+            "clean": 148,
+            "full_common": 87,
+            "full_upper": 26,
+            "middle": 83,
+            "minimum_upper": 34,
+            "upper": 48
+          },
+          "worst_cell_pp": -34.375
+        },
+        "20": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 120,
+              "clean": 115,
+              "full_common": 108,
+              "full_upper": 55,
+              "middle": 110,
+              "minimum_upper": 63,
+              "upper": 68
+            },
+            "prismatic": {
+              "agreement": 77,
+              "clean": 140,
+              "full_common": 84,
+              "full_upper": 49,
+              "middle": 72,
+              "minimum_upper": 62,
+              "upper": 66
+            }
+          },
+          "difference_pp": -15.0,
+          "interval_pp": [
+            -21.562,
+            -8.438
+          ],
+          "losses": 89,
+          "min_clean_fraction": 0.625,
+          "ties": 190,
+          "wins": 41,
+          "working": {
+            "agreement": 197,
+            "clean": 255,
+            "full_common": 192,
+            "full_upper": 104,
+            "middle": 182,
+            "minimum_upper": 125,
+            "upper": 134
+          },
+          "worst_cell_pp": -34.375
+        },
+        "passes": false,
+        "wrong_1x": 0
+      },
+      "test": {
+        "10": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 5,
+              "clean": 6,
+              "full_common": 4,
+              "full_upper": 0,
+              "middle": 5,
+              "minimum_upper": 0,
+              "upper": 1
+            },
+            "prismatic": {
+              "agreement": 1,
+              "clean": 38,
+              "full_common": 2,
+              "full_upper": 1,
+              "middle": 1,
+              "minimum_upper": 0,
+              "upper": 0
+            }
+          },
+          "difference_pp": -1.562,
+          "interval_pp": [
+            -3.125,
+            0.0
+          ],
+          "losses": 6,
+          "min_clean_fraction": 0.0,
+          "ties": 313,
+          "wins": 1,
+          "working": {
+            "agreement": 6,
+            "clean": 44,
+            "full_common": 6,
+            "full_upper": 1,
+            "middle": 6,
+            "minimum_upper": 0,
+            "upper": 1
+          },
+          "worst_cell_pp": -6.25
+        },
+        "15": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 64,
+              "clean": 67,
+              "full_common": 59,
+              "full_upper": 18,
+              "middle": 63,
+              "minimum_upper": 20,
+              "upper": 25
+            },
+            "prismatic": {
+              "agreement": 51,
+              "clean": 132,
+              "full_common": 59,
+              "full_upper": 22,
+              "middle": 44,
+              "minimum_upper": 29,
+              "upper": 43
+            }
+          },
+          "difference_pp": -12.188,
+          "interval_pp": [
+            -18.125,
+            -6.25
+          ],
+          "losses": 72,
+          "min_clean_fraction": 0.3125,
+          "ties": 215,
+          "wins": 33,
+          "working": {
+            "agreement": 115,
+            "clean": 199,
+            "full_common": 118,
+            "full_upper": 40,
+            "middle": 107,
+            "minimum_upper": 49,
+            "upper": 68
+          },
+          "worst_cell_pp": -31.25
+        },
+        "20": {
+          "by_effect": {
+            "cyanotype": {
+              "agreement": 125,
+              "clean": 122,
+              "full_common": 113,
+              "full_upper": 65,
+              "middle": 123,
+              "minimum_upper": 70,
+              "upper": 77
+            },
+            "prismatic": {
+              "agreement": 98,
+              "clean": 150,
+              "full_common": 113,
+              "full_upper": 82,
+              "middle": 92,
+              "minimum_upper": 90,
+              "upper": 96
+            }
+          },
+          "difference_pp": -13.125,
+          "interval_pp": [
+            -19.688,
+            -6.562
+          ],
+          "losses": 90,
+          "min_clean_fraction": 0.71875,
+          "ties": 182,
+          "wins": 48,
+          "working": {
+            "agreement": 223,
+            "clean": 272,
+            "full_common": 226,
+            "full_upper": 147,
+            "middle": 215,
+            "minimum_upper": 160,
+            "upper": 173
+          },
+          "worst_cell_pp": -37.5
+        },
+        "passes": false,
+        "wrong_1x": 0
+      },
+      "transfers": false
+    }
+  }
+}

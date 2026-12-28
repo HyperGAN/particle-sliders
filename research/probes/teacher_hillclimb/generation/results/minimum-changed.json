@@ -1,0 +1,184 @@
+{
+  "drawings": {
+    "differences": {
+      "effects": {
+        "cyanotype": {
+          "difference_pp": 0.0,
+          "interval_pp": [
+            -1.875,
+            1.875
+          ],
+          "losses": 1,
+          "ties": 158,
+          "wins": 1
+        },
+        "prismatic": {
+          "difference_pp": -2.5,
+          "interval_pp": [
+            -5.0,
+            -0.625
+          ],
+          "losses": 4,
+          "ties": 156,
+          "wins": 0
+        }
+      },
+      "gain": false,
+      "metrics": {
+        "drawings": {
+          "difference_pp": -0.938,
+          "interval_pp": [
+            -2.5,
+            0.625
+          ],
+          "loss_upper_pp": 3.8994678111953176,
+          "losses": 5,
+          "ties": 313,
+          "wins": 2,
+          "worst_cell_pp": -12.5
+        },
+        "joint": {
+          "difference_pp": -1.25,
+          "interval_pp": [
+            -2.812,
+            0.0
+          ],
+          "loss_upper_pp": 3.8994678111953176,
+          "losses": 5,
+          "ties": 314,
+          "wins": 1,
+          "worst_cell_pp": -12.5
+        },
+        "photos": {
+          "difference_pp": -0.938,
+          "interval_pp": [
+            -2.5,
+            0.625
+          ],
+          "loss_upper_pp": 3.8994678111953176,
+          "losses": 5,
+          "ties": 313,
+          "wins": 2,
+          "worst_cell_pp": -12.5
+        },
+        "wrong": {
+          "difference_pp": 0.0,
+          "interval_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "ties": 320,
+          "wins": 0,
+          "worst_cell_pp": 0.0
+        }
+      },
+      "preserved": false
+    },
+    "fits": 344,
+    "known_failures": 0,
+    "requests": 320,
+    "unchanged": 148
+  },
+  "location": {
+    "differences": {
+      "effects": {
+        "background": {
+          "difference_pp": 2.5,
+          "interval_pp": [
+            0.0,
+            7.5
+          ],
+          "losses": 0,
+          "ties": 39,
+          "wins": 1
+        },
+        "displaced": {
+          "difference_pp": -7.5,
+          "interval_pp": [
+            -17.5,
+            0.0
+          ],
+          "losses": 3,
+          "ties": 37,
+          "wins": 0
+        },
+        "interior": {
+          "difference_pp": 2.5,
+          "interval_pp": [
+            -5.0,
+            12.5
+          ],
+          "losses": 1,
+          "ties": 37,
+          "wins": 2
+        },
+        "rim": {
+          "difference_pp": 0.0,
+          "interval_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "ties": 40,
+          "wins": 0
+        }
+      },
+      "gain": false,
+      "metrics": {
+        "drawings": {
+          "difference_pp": -0.625,
+          "interval_pp": [
+            -3.75,
+            2.5
+          ],
+          "loss_upper_pp": 6.7648749442572225,
+          "losses": 4,
+          "ties": 153,
+          "wins": 3,
+          "worst_cell_pp": -10.0
+        },
+        "joint": {
+          "difference_pp": -0.625,
+          "interval_pp": [
+            -3.75,
+            2.5
+          ],
+          "loss_upper_pp": 6.7648749442572225,
+          "losses": 4,
+          "ties": 153,
+          "wins": 3,
+          "worst_cell_pp": -10.0
+        },
+        "photos": {
+          "difference_pp": -0.625,
+          "interval_pp": [
+            -4.375,
+            3.125
+          ],
+          "loss_upper_pp": 7.705992495362518,
+          "losses": 5,
+          "ties": 151,
+          "wins": 4,
+          "worst_cell_pp": -20.0
+        },
+        "wrong": {
+          "difference_pp": -1.25,
+          "interval_pp": [
+            -3.75,
+            1.25
+          ],
+          "losses": 3,
+          "ties": 156,
+          "wins": 1,
+          "worst_cell_pp": 0.0
+        }
+      },
+      "preserved": false
+    },
+    "fits": 278,
+    "known_failures": 0,
+    "requests": 160,
+    "unchanged": 21
+  }
+}

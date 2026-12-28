@@ -1,0 +1,90 @@
+{
+  "orders": 512,
+  "pools": {
+    "cyanotype": {
+      "renders": 165,
+      "three": {
+        "filled": 512,
+        "mean_checks": 50.0,
+        "mean_clear": 1.0,
+        "mean_slots": 16.0,
+        "mean_starts": 45.0
+      },
+      "two": {
+        "filled": 485,
+        "mean_checks": 41.51953125,
+        "mean_clear": 0.6796875,
+        "mean_slots": 15.927734375,
+        "mean_starts": 59.0
+      }
+    },
+    "gravity": {
+      "renders": 118,
+      "three": {
+        "filled": 0,
+        "mean_checks": 34.30859375,
+        "mean_clear": 5.0,
+        "mean_slots": 12.654296875,
+        "mean_starts": 44.0
+      },
+      "two": {
+        "filled": 146,
+        "mean_checks": 33.142578125,
+        "mean_clear": 5.619140625,
+        "mean_slots": 14.45703125,
+        "mean_starts": 57.0
+      }
+    },
+    "iris": {
+      "renders": 174,
+      "three": {
+        "filled": 512,
+        "mean_checks": 58.0,
+        "mean_clear": 3.0,
+        "mean_slots": 16.0,
+        "mean_starts": 45.0
+      },
+      "two": {
+        "filled": 512,
+        "mean_checks": 64.939453125,
+        "mean_clear": 3.017578125,
+        "mean_slots": 16.0,
+        "mean_starts": 59.0
+      }
+    },
+    "prismatic": {
+      "renders": 107,
+      "three": {
+        "filled": 0,
+        "mean_checks": 32.0,
+        "mean_clear": 1.0,
+        "mean_slots": 13.0,
+        "mean_starts": 32.0
+      },
+      "two": {
+        "filled": 59,
+        "mean_checks": 29.712890625,
+        "mean_clear": 1.697265625,
+        "mean_slots": 13.626953125,
+        "mean_starts": 41.0
+      }
+    },
+    "sunlight": {
+      "renders": 169,
+      "three": {
+        "filled": 512,
+        "mean_checks": 93.0,
+        "mean_clear": 8.0,
+        "mean_slots": 16.0,
+        "mean_starts": 46.0
+      },
+      "two": {
+        "filled": 512,
+        "mean_checks": 94.07421875,
+        "mean_clear": 7.71484375,
+        "mean_slots": 16.0,
+        "mean_starts": 61.0
+      }
+    }
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "blocks": {
+    "first": {
+      "balanced": {
+        "baseline": {
+          "complete": 1,
+          "credited_useful": 13,
+          "disagreement": 8,
+          "individual": {
+            "a": 9,
+            "b": 13,
+            "c": 11
+          },
+          "opportunities": 18,
+          "positives": 72,
+          "renders": 96,
+          "selected": 16,
+          "short": 0,
+          "slots": 16,
+          "starts": 24,
+          "unknowns": 0,
+          "useful": 13
+        },
+        "credited_delta": 0,
+        "delta": 0,
+        "fallback": {
+          "complete": 1,
+          "credited_useful": 13,
+          "disagreement": 8,
+          "individual": {
+            "a": 9,
+            "b": 13,
+            "c": 11
+          },
+          "opportunities": 18,
+          "positives": 72,
+          "renders": 96,
+          "selected": 16,
+          "short": 0,
+          "slots": 16,
+          "starts": 24,
+          "unknowns": 0,
+          "useful": 13
+        },
+        "gained": 0,
+        "lost": 0,
+        "rescued": 0
+      },
+      "wide": {
+        "baseline": {
+          "complete": 1,
+          "credited_useful": 14,
+          "disagreement": 8,
+          "individual": {
+            "a": 10,
+            "b": 13,
+            "c": 11
+          },
+          "opportunities": 21,
+          "positives": 64,
+          "renders": 96,
+          "selected": 16,
+          "short": 0,
+          "slots": 16,
+          "starts": 32,
+          "unknowns": 0,
+          "useful": 14
+        },
+        "credited_delta": 0,
+        "delta": 0,
+        "fallback": {
+          "complete": 1,
+          "credited_useful": 14,
+          "disagreement": 8,
+          "individual": {
+            "a": 10,
+            "b": 13,
+            "c": 11
+          },
+          "opportunities": 21,
+          "positives": 64,
+          "renders": 96,
+          "selected": 16,
+          "short": 0,
+          "slots": 16,
+          "starts": 32,
+          "unknowns": 0,
+          "useful": 14
+        },
+        "gained": 0,
+        "lost": 0,
+        "rescued": 0
+      }
+    },
+    "second": {
+      "balanced": {
+        "baseline": {
+          "complete": 1,
+          "credited_useful": 12,
+          "disagreement": 6,
+          "individual": {
+            "a": 10,
+            "b": 13,
+            "c": 13
+          },
+          "opportunities": 15,
+          "positives": 72,
+          "renders": 96,
+          "selected": 16,
+          "short": 0,
+          "slots": 16,
+          "starts": 24,
+          "unknowns": 0,
+          "useful": 12
+        },
+        "credited_delta": 0,
+        "delta": 0,
+        "fallback": {
+          "complete": 1,
+          "credited_useful": 12,
+          "disagreement": 6,
+          "individual": {
+            "a": 10,
+            "b": 13,
+            "c": 13
+          },
+          "opportunities": 15,
+          "positives": 72,
+          "renders": 96,
+          "selected": 16,
+          "short": 0,
+          "slots": 16,
+          "starts": 24,
+          "unknowns": 0,
+          "useful": 12
+        },
+        "gained": 0,
+        "lost": 0,
+        "rescued": 0
+      },
+      "wide": {
+        "baseline": {
+          "complete": 1,
+          "credited_useful": 12,
+          "disagreement": 6,
+          "individual": {
+            "a": 11,
+            "b": 12,
+            "c": 13
+          },
+          "opportunities": 19,
+          "positives": 64,
+          "renders": 96,
+          "selected": 16,
+          "short": 0,
+          "slots": 16,
+          "starts": 32,
+          "unknowns": 0,
+          "useful": 12
+        },
+        "credited_delta": 0,
+        "delta": 0,
+        "fallback": {
+          "complete": 1,
+          "credited_useful": 12,
+          "disagreement": 6,
+          "individual": {
+            "a": 11,
+            "b": 12,
+            "c": 13
+          },
+          "opportunities": 19,
+          "positives": 64,
+          "renders": 96,
+          "selected": 16,
+          "short": 0,
+          "slots": 16,
+          "starts": 32,
+          "unknowns": 0,
+          "useful": 12
+        },
+        "gained": 0,
+        "lost": 0,
+        "rescued": 0
+      }
+    }
+  },
+  "overall": {
+    "balanced": {
+      "baseline": {
+        "complete": 2,
+        "credited_useful": 25,
+        "disagreement": 14,
+        "individual": {
+          "a": 19,
+          "b": 26,
+          "c": 24
+        },
+        "opportunities": 33,
+        "positives": 144,
+        "renders": 192,
+        "selected": 32,
+        "short": 0,
+        "slots": 32,
+        "starts": 48,
+        "unknowns": 0,
+        "useful": 25
+      },
+      "credited_delta": 0,
+      "delta": 0,
+      "fallback": {
+        "complete": 2,
+        "credited_useful": 25,
+        "disagreement": 14,
+        "individual": {
+          "a": 19,
+          "b": 26,
+          "c": 24
+        },
+        "opportunities": 33,
+        "positives": 144,
+        "renders": 192,
+        "selected": 32,
+        "short": 0,
+        "slots": 32,
+        "starts": 48,
+        "unknowns": 0,
+        "useful": 25
+      },
+      "gained": 0,
+      "lost": 0,
+      "rescued": 0
+    },
+    "wide": {
+      "baseline": {
+        "complete": 2,
+        "credited_useful": 26,
+        "disagreement": 14,
+        "individual": {
+          "a": 21,
+          "b": 25,
+          "c": 24
+        },
+        "opportunities": 40,
+        "positives": 128,
+        "renders": 192,
+        "selected": 32,
+        "short": 0,
+        "slots": 32,
+        "starts": 64,
+        "unknowns": 0,
+        "useful": 26
+      },
+      "credited_delta": 0,
+      "delta": 0,
+      "fallback": {
+        "complete": 2,
+        "credited_useful": 26,
+        "disagreement": 14,
+        "individual": {
+          "a": 21,
+          "b": 25,
+          "c": 24
+        },
+        "opportunities": 40,
+        "positives": 128,
+        "renders": 192,
+        "selected": 32,
+        "short": 0,
+        "slots": 32,
+        "starts": 64,
+        "unknowns": 0,
+        "useful": 26
+      },
+      "gained": 0,
+      "lost": 0,
+      "rescued": 0
+    }
+  }
+}

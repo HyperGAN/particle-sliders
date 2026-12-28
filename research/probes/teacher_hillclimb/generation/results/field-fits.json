@@ -1,0 +1,717 @@
+{
+  "first-cyan-after": {
+    "chosen": 2.0,
+    "proof": {
+      "export": {
+        "config": {
+          "alphas": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "basis": "qr_normalized",
+          "damp_candidates": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "folds": 4,
+          "max_branch_op": 1.0,
+          "max_rms": 0.5,
+          "min_cv_improvement": 0.02,
+          "min_gain_ratio": 0.95,
+          "min_scale": 1e-08,
+          "objective": "paired",
+          "ridges": [
+            0.1,
+            1.0,
+            10.0,
+            100.0
+          ]
+        },
+        "policy": "paired-up-v2",
+        "reason": "identity",
+        "report": {
+          "alpha": 0.0,
+          "basis": "qr_normalized",
+          "branch_clamped_count": 1,
+          "cv_relative_mse": 0.10663273085390841,
+          "damp_scale": 0.0,
+          "fallback": "identity",
+          "global_trust_multiplier": 1.0,
+          "max_branch_op_step": 0.0,
+          "num_examples": 24,
+          "num_groups": 12,
+          "num_sites": 1,
+          "objective": "paired",
+          "ridge": 0.1,
+          "rms_step": 0.0,
+          "validation_gain_ratio": 1.0,
+          "validation_orth_ratio": 1.0
+        },
+        "schema": "particle-sliders-weight-export-v1",
+        "sha256": "7275bdae8bd7291690849804657e3fd23b37d8c709750f2c95a0d461fa740bfd",
+        "status": "identity",
+        "validation_examples": 8,
+        "validation_groups": 4
+      },
+      "menu": "8c98c7378ab089cd5b258353786fe503cf7c42c5744544aa4687ecad3bb6f284",
+      "raw": "7275bdae8bd7291690849804657e3fd23b37d8c709750f2c95a0d461fa740bfd",
+      "teachers": "463cebb6510c46a77f5249bef9da0d5b79061b3e734b9b68f4c04884424b7b51"
+    }
+  },
+  "first-cyan-before": {
+    "chosen": 2.0,
+    "proof": {
+      "export": {
+        "config": {
+          "alphas": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "basis": "qr_normalized",
+          "damp_candidates": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "folds": 4,
+          "max_branch_op": 1.0,
+          "max_rms": 0.5,
+          "min_cv_improvement": 0.02,
+          "min_gain_ratio": 0.95,
+          "min_scale": 1e-08,
+          "objective": "paired",
+          "ridges": [
+            0.1,
+            1.0,
+            10.0,
+            100.0
+          ]
+        },
+        "policy": "paired-up-v2",
+        "reason": "identity",
+        "report": {
+          "alpha": 0.0,
+          "basis": "qr_normalized",
+          "branch_clamped_count": 1,
+          "cv_relative_mse": 0.10852642171684716,
+          "damp_scale": 0.0,
+          "fallback": "identity",
+          "global_trust_multiplier": 1.0,
+          "max_branch_op_step": 0.0,
+          "num_examples": 24,
+          "num_groups": 12,
+          "num_sites": 1,
+          "objective": "paired",
+          "ridge": 0.1,
+          "rms_step": 0.0,
+          "validation_gain_ratio": 1.0,
+          "validation_orth_ratio": 1.0
+        },
+        "schema": "particle-sliders-weight-export-v1",
+        "sha256": "af4feea467d427426b36867c67d265aa496196038f552fef2f85da1fb0ac7e7b",
+        "status": "identity",
+        "validation_examples": 8,
+        "validation_groups": 4
+      },
+      "menu": "8c98c7378ab089cd5b258353786fe503cf7c42c5744544aa4687ecad3bb6f284",
+      "raw": "af4feea467d427426b36867c67d265aa496196038f552fef2f85da1fb0ac7e7b",
+      "teachers": "d9ebde150cb7fb70188c0fab1c86a5ec9669f24e49f5adfef664d2875a426440"
+    }
+  },
+  "first-sepia-before": {
+    "chosen": 2.0,
+    "proof": {
+      "export": {
+        "config": {
+          "alphas": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "basis": "qr_normalized",
+          "damp_candidates": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "folds": 4,
+          "max_branch_op": 1.0,
+          "max_rms": 0.5,
+          "min_cv_improvement": 0.02,
+          "min_gain_ratio": 0.95,
+          "min_scale": 1e-08,
+          "objective": "paired",
+          "ridges": [
+            0.1,
+            1.0,
+            10.0,
+            100.0
+          ]
+        },
+        "policy": "paired-up-v2",
+        "reason": "identity",
+        "report": {
+          "alpha": 0.0,
+          "basis": "qr_normalized",
+          "branch_clamped_count": 1,
+          "cv_relative_mse": 0.1079489521493278,
+          "damp_scale": 0.0,
+          "fallback": "identity",
+          "global_trust_multiplier": 1.0,
+          "max_branch_op_step": 0.0,
+          "num_examples": 24,
+          "num_groups": 12,
+          "num_sites": 1,
+          "objective": "paired",
+          "ridge": 0.1,
+          "rms_step": 0.0,
+          "validation_gain_ratio": 1.0,
+          "validation_orth_ratio": 1.0
+        },
+        "schema": "particle-sliders-weight-export-v1",
+        "sha256": "f36514447de755b1bd5fb16858827fd7de9d3136d040fb49d380b35f5ca74069",
+        "status": "identity",
+        "validation_examples": 8,
+        "validation_groups": 4
+      },
+      "menu": "8c98c7378ab089cd5b258353786fe503cf7c42c5744544aa4687ecad3bb6f284",
+      "raw": "f36514447de755b1bd5fb16858827fd7de9d3136d040fb49d380b35f5ca74069",
+      "teachers": "05dc3fa8eef35fa07812f3c13e55d9045bb8b86cf6ce9548d2a9758d734bfd99"
+    }
+  },
+  "first-silver-after": {
+    "chosen": 1.0,
+    "proof": {
+      "export": {
+        "config": {
+          "alphas": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "basis": "qr_normalized",
+          "damp_candidates": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "folds": 4,
+          "max_branch_op": 1.0,
+          "max_rms": 0.5,
+          "min_cv_improvement": 0.02,
+          "min_gain_ratio": 0.95,
+          "min_scale": 1e-08,
+          "objective": "paired",
+          "ridges": [
+            0.1,
+            1.0,
+            10.0,
+            100.0
+          ]
+        },
+        "policy": "paired-up-v2",
+        "reason": "identity",
+        "report": {
+          "alpha": 0.0,
+          "basis": "qr_normalized",
+          "branch_clamped_count": 1,
+          "cv_relative_mse": 0.0605348200051285,
+          "damp_scale": 0.0,
+          "fallback": "identity",
+          "global_trust_multiplier": 1.0,
+          "max_branch_op_step": 0.0,
+          "num_examples": 24,
+          "num_groups": 12,
+          "num_sites": 1,
+          "objective": "paired",
+          "ridge": 0.1,
+          "rms_step": 0.0,
+          "validation_gain_ratio": 1.0,
+          "validation_orth_ratio": 1.0
+        },
+        "schema": "particle-sliders-weight-export-v1",
+        "sha256": "ffc0e86b6accc427055138345e52c86a84d3d7bca66b811d49cd98a637664b0e",
+        "status": "identity",
+        "validation_examples": 8,
+        "validation_groups": 4
+      },
+      "menu": "8c98c7378ab089cd5b258353786fe503cf7c42c5744544aa4687ecad3bb6f284",
+      "raw": "ffc0e86b6accc427055138345e52c86a84d3d7bca66b811d49cd98a637664b0e",
+      "teachers": "a83fa324fed358008c7b8de2e9d15f08bff5c6e57528b234de3009473a20ef74"
+    }
+  },
+  "first-silver-before": {
+    "chosen": 1.0,
+    "proof": {
+      "export": {
+        "config": {
+          "alphas": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "basis": "qr_normalized",
+          "damp_candidates": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "folds": 4,
+          "max_branch_op": 1.0,
+          "max_rms": 0.5,
+          "min_cv_improvement": 0.02,
+          "min_gain_ratio": 0.95,
+          "min_scale": 1e-08,
+          "objective": "paired",
+          "ridges": [
+            0.1,
+            1.0,
+            10.0,
+            100.0
+          ]
+        },
+        "policy": "paired-up-v2",
+        "reason": "identity",
+        "report": {
+          "alpha": 0.0,
+          "basis": "qr_normalized",
+          "branch_clamped_count": 1,
+          "cv_relative_mse": 0.08186956952623445,
+          "damp_scale": 0.0,
+          "fallback": "identity",
+          "global_trust_multiplier": 1.0,
+          "max_branch_op_step": 0.0,
+          "num_examples": 24,
+          "num_groups": 12,
+          "num_sites": 1,
+          "objective": "paired",
+          "ridge": 0.1,
+          "rms_step": 0.0,
+          "validation_gain_ratio": 1.0,
+          "validation_orth_ratio": 1.0
+        },
+        "schema": "particle-sliders-weight-export-v1",
+        "sha256": "abf0862f9506c5ec70449cf9ef504b8152fcea5754d8ac0cab84be296daf6a33",
+        "status": "identity",
+        "validation_examples": 8,
+        "validation_groups": 4
+      },
+      "menu": "8c98c7378ab089cd5b258353786fe503cf7c42c5744544aa4687ecad3bb6f284",
+      "raw": "abf0862f9506c5ec70449cf9ef504b8152fcea5754d8ac0cab84be296daf6a33",
+      "teachers": "f28bd8963001d4ce7c386eb014f2d4074bc4b4e9c144bd688a2761c78cd9c2ea"
+    }
+  },
+  "second-cyan-after": {
+    "chosen": 2.0,
+    "proof": {
+      "export": {
+        "config": {
+          "alphas": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "basis": "qr_normalized",
+          "damp_candidates": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "folds": 4,
+          "max_branch_op": 1.0,
+          "max_rms": 0.5,
+          "min_cv_improvement": 0.02,
+          "min_gain_ratio": 0.95,
+          "min_scale": 1e-08,
+          "objective": "paired",
+          "ridges": [
+            0.1,
+            1.0,
+            10.0,
+            100.0
+          ]
+        },
+        "policy": "paired-up-v2",
+        "reason": "identity",
+        "report": {
+          "alpha": 0.0,
+          "basis": "qr_normalized",
+          "branch_clamped_count": 1,
+          "cv_relative_mse": 0.09986963832537728,
+          "damp_scale": 0.0,
+          "fallback": "identity",
+          "global_trust_multiplier": 1.0,
+          "max_branch_op_step": 0.0,
+          "num_examples": 24,
+          "num_groups": 12,
+          "num_sites": 1,
+          "objective": "paired",
+          "ridge": 0.1,
+          "rms_step": 0.0,
+          "validation_gain_ratio": 1.0,
+          "validation_orth_ratio": 1.0
+        },
+        "schema": "particle-sliders-weight-export-v1",
+        "sha256": "bf72716f662a0245854cf806446561307a0952d487f7ed899d8d9a6f6cbba8c4",
+        "status": "identity",
+        "validation_examples": 8,
+        "validation_groups": 4
+      },
+      "menu": "8c98c7378ab089cd5b258353786fe503cf7c42c5744544aa4687ecad3bb6f284",
+      "raw": "bf72716f662a0245854cf806446561307a0952d487f7ed899d8d9a6f6cbba8c4",
+      "teachers": "d024fc28f6ae99a076f2f5caca1a837ae0f3cb95a07c9591254bb97512cd9739"
+    }
+  },
+  "second-cyan-before": {
+    "chosen": 2.0,
+    "proof": {
+      "export": {
+        "config": {
+          "alphas": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "basis": "qr_normalized",
+          "damp_candidates": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "folds": 4,
+          "max_branch_op": 1.0,
+          "max_rms": 0.5,
+          "min_cv_improvement": 0.02,
+          "min_gain_ratio": 0.95,
+          "min_scale": 1e-08,
+          "objective": "paired",
+          "ridges": [
+            0.1,
+            1.0,
+            10.0,
+            100.0
+          ]
+        },
+        "policy": "paired-up-v2",
+        "reason": "identity",
+        "report": {
+          "alpha": 0.0,
+          "basis": "qr_normalized",
+          "branch_clamped_count": 1,
+          "cv_relative_mse": 0.11384902030653232,
+          "damp_scale": 0.0,
+          "fallback": "identity",
+          "global_trust_multiplier": 1.0,
+          "max_branch_op_step": 0.0,
+          "num_examples": 24,
+          "num_groups": 12,
+          "num_sites": 1,
+          "objective": "paired",
+          "ridge": 0.1,
+          "rms_step": 0.0,
+          "validation_gain_ratio": 1.0,
+          "validation_orth_ratio": 1.0
+        },
+        "schema": "particle-sliders-weight-export-v1",
+        "sha256": "779958c4dcb1838d46afe160eb6949264d244e7a40eb1c080435c5b6c1bf795f",
+        "status": "identity",
+        "validation_examples": 8,
+        "validation_groups": 4
+      },
+      "menu": "8c98c7378ab089cd5b258353786fe503cf7c42c5744544aa4687ecad3bb6f284",
+      "raw": "779958c4dcb1838d46afe160eb6949264d244e7a40eb1c080435c5b6c1bf795f",
+      "teachers": "2b5ffc775c8c4d12cba5a0c52beb709614ba0df2291a94b0e1971d3c100325e6"
+    }
+  },
+  "second-sepia-after": {
+    "chosen": 2.0,
+    "proof": {
+      "export": {
+        "config": {
+          "alphas": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "basis": "qr_normalized",
+          "damp_candidates": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "folds": 4,
+          "max_branch_op": 1.0,
+          "max_rms": 0.5,
+          "min_cv_improvement": 0.02,
+          "min_gain_ratio": 0.95,
+          "min_scale": 1e-08,
+          "objective": "paired",
+          "ridges": [
+            0.1,
+            1.0,
+            10.0,
+            100.0
+          ]
+        },
+        "policy": "paired-up-v2",
+        "reason": "identity",
+        "report": {
+          "alpha": 0.0,
+          "basis": "qr_normalized",
+          "branch_clamped_count": 1,
+          "cv_relative_mse": 0.10333241078205513,
+          "damp_scale": 0.0,
+          "fallback": "identity",
+          "global_trust_multiplier": 1.0,
+          "max_branch_op_step": 0.0,
+          "num_examples": 24,
+          "num_groups": 12,
+          "num_sites": 1,
+          "objective": "paired",
+          "ridge": 0.1,
+          "rms_step": 0.0,
+          "validation_gain_ratio": 1.0,
+          "validation_orth_ratio": 1.0
+        },
+        "schema": "particle-sliders-weight-export-v1",
+        "sha256": "4d58a92b10b8853a603923f423efb1c02019620af67c220b32ee24f81909d8cb",
+        "status": "identity",
+        "validation_examples": 8,
+        "validation_groups": 4
+      },
+      "menu": "8c98c7378ab089cd5b258353786fe503cf7c42c5744544aa4687ecad3bb6f284",
+      "raw": "4d58a92b10b8853a603923f423efb1c02019620af67c220b32ee24f81909d8cb",
+      "teachers": "4cc38eaa48cbca3b93a629414b1ff1e0ece35182b7b1a1da8c5ab13d6d5dc634"
+    }
+  },
+  "second-sepia-before": {
+    "chosen": 2.0,
+    "proof": {
+      "export": {
+        "config": {
+          "alphas": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "basis": "qr_normalized",
+          "damp_candidates": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "folds": 4,
+          "max_branch_op": 1.0,
+          "max_rms": 0.5,
+          "min_cv_improvement": 0.02,
+          "min_gain_ratio": 0.95,
+          "min_scale": 1e-08,
+          "objective": "paired",
+          "ridges": [
+            0.1,
+            1.0,
+            10.0,
+            100.0
+          ]
+        },
+        "policy": "paired-up-v2",
+        "reason": "identity",
+        "report": {
+          "alpha": 0.0,
+          "basis": "qr_normalized",
+          "branch_clamped_count": 1,
+          "cv_relative_mse": 0.10471963122311045,
+          "damp_scale": 0.0,
+          "fallback": "identity",
+          "global_trust_multiplier": 1.0,
+          "max_branch_op_step": 0.0,
+          "num_examples": 24,
+          "num_groups": 12,
+          "num_sites": 1,
+          "objective": "paired",
+          "ridge": 0.1,
+          "rms_step": 0.0,
+          "validation_gain_ratio": 1.0,
+          "validation_orth_ratio": 1.0
+        },
+        "schema": "particle-sliders-weight-export-v1",
+        "sha256": "627c0e1943957b908bd39d2fee30778d8e3d6e45c658b2534ced4f545fc7dbab",
+        "status": "identity",
+        "validation_examples": 8,
+        "validation_groups": 4
+      },
+      "menu": "8c98c7378ab089cd5b258353786fe503cf7c42c5744544aa4687ecad3bb6f284",
+      "raw": "627c0e1943957b908bd39d2fee30778d8e3d6e45c658b2534ced4f545fc7dbab",
+      "teachers": "e1c035cee6e0cacd0ca6704ee0533813cd2038e903f5b1e36346af04c95f1a56"
+    }
+  },
+  "second-silver-after": {
+    "chosen": 1.0,
+    "proof": {
+      "export": {
+        "config": {
+          "alphas": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "basis": "qr_normalized",
+          "damp_candidates": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "folds": 4,
+          "max_branch_op": 1.0,
+          "max_rms": 0.5,
+          "min_cv_improvement": 0.02,
+          "min_gain_ratio": 0.95,
+          "min_scale": 1e-08,
+          "objective": "paired",
+          "ridges": [
+            0.1,
+            1.0,
+            10.0,
+            100.0
+          ]
+        },
+        "policy": "paired-up-v2",
+        "reason": "identity",
+        "report": {
+          "alpha": 0.0,
+          "basis": "qr_normalized",
+          "branch_clamped_count": 1,
+          "cv_relative_mse": 0.06582771545124935,
+          "damp_scale": 0.0,
+          "fallback": "identity",
+          "global_trust_multiplier": 1.0,
+          "max_branch_op_step": 0.0,
+          "num_examples": 24,
+          "num_groups": 12,
+          "num_sites": 1,
+          "objective": "paired",
+          "ridge": 0.1,
+          "rms_step": 0.0,
+          "validation_gain_ratio": 1.0,
+          "validation_orth_ratio": 1.0
+        },
+        "schema": "particle-sliders-weight-export-v1",
+        "sha256": "a540d4be6c71d3470b3ec283bf1c33e48cfb6f53e15fa81541fbe920236a588f",
+        "status": "identity",
+        "validation_examples": 8,
+        "validation_groups": 4
+      },
+      "menu": "8c98c7378ab089cd5b258353786fe503cf7c42c5744544aa4687ecad3bb6f284",
+      "raw": "a540d4be6c71d3470b3ec283bf1c33e48cfb6f53e15fa81541fbe920236a588f",
+      "teachers": "507bfcb53b9b27bd15a631b9595706ebc5b15135335b3ac2e35dfb9d0d1ad2ad"
+    }
+  },
+  "second-silver-before": {
+    "chosen": 1.0,
+    "proof": {
+      "export": {
+        "config": {
+          "alphas": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "basis": "qr_normalized",
+          "damp_candidates": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "folds": 4,
+          "max_branch_op": 1.0,
+          "max_rms": 0.5,
+          "min_cv_improvement": 0.02,
+          "min_gain_ratio": 0.95,
+          "min_scale": 1e-08,
+          "objective": "paired",
+          "ridges": [
+            0.1,
+            1.0,
+            10.0,
+            100.0
+          ]
+        },
+        "policy": "paired-up-v2",
+        "reason": "identity",
+        "report": {
+          "alpha": 0.0,
+          "basis": "qr_normalized",
+          "branch_clamped_count": 1,
+          "cv_relative_mse": 0.10838865639866202,
+          "damp_scale": 0.0,
+          "fallback": "identity",
+          "global_trust_multiplier": 1.0,
+          "max_branch_op_step": 0.0,
+          "num_examples": 24,
+          "num_groups": 12,
+          "num_sites": 1,
+          "objective": "paired",
+          "ridge": 0.1,
+          "rms_step": 0.0,
+          "validation_gain_ratio": 1.0,
+          "validation_orth_ratio": 1.0
+        },
+        "schema": "particle-sliders-weight-export-v1",
+        "sha256": "222235d88e0ff746a1b0f7e9539c8eff1ca88193ee505ddff015821fe153d0c5",
+        "status": "identity",
+        "validation_examples": 8,
+        "validation_groups": 4
+      },
+      "menu": "8c98c7378ab089cd5b258353786fe503cf7c42c5744544aa4687ecad3bb6f284",
+      "raw": "222235d88e0ff746a1b0f7e9539c8eff1ca88193ee505ddff015821fe153d0c5",
+      "teachers": "0b73f56fdb10385cd93f350c3e15589d01d5c9b3861a56c1803aae9c6c6b5aef"
+    }
+  }
+}

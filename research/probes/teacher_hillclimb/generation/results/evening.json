@@ -1,0 +1,354 @@
+{
+  "counts": {
+    "attempted": {
+      "options": 486,
+      "prompts": 24,
+      "starts": 162
+    },
+    "eligible": {
+      "options": 27,
+      "prompts": 16,
+      "starts": 16
+    },
+    "kept": {
+      "options": 16,
+      "prompts": 16,
+      "starts": 16
+    },
+    "measured": {
+      "options": 129,
+      "prompts": 22,
+      "starts": 43
+    },
+    "valid": {
+      "options": 41,
+      "prompts": 18,
+      "starts": 22
+    }
+  },
+  "eligible": {
+    "distinct_useful_prompts": 14,
+    "majority": {
+      "effect": {
+        "gained": 0,
+        "lost": 0,
+        "original": 16,
+        "revised": 16
+      },
+      "intact": {
+        "gained": 0,
+        "lost": 0,
+        "original": 16,
+        "revised": 16
+      },
+      "match": {
+        "gained": 0,
+        "lost": 0,
+        "original": 14,
+        "revised": 14
+      },
+      "useful": {
+        "gained": 0,
+        "lost": 0,
+        "original": 14,
+        "revised": 14
+      }
+    },
+    "max_useful": 14,
+    "readers": {
+      "d": {
+        "gained": 0,
+        "lost": 0,
+        "original": 15,
+        "revised": 15
+      },
+      "e": {
+        "gained": 0,
+        "lost": 0,
+        "original": 13,
+        "revised": 13
+      },
+      "f": {
+        "gained": 0,
+        "lost": 0,
+        "original": 14,
+        "revised": 14
+      }
+    },
+    "readings_with_unknowns": 0,
+    "swaps": 0,
+    "unanimous_useful": {
+      "gained": 0,
+      "lost": 0,
+      "original": 13,
+      "revised": 13
+    }
+  },
+  "original": [
+    [
+      7,
+      1
+    ],
+    [
+      16,
+      1
+    ],
+    [
+      17,
+      2
+    ],
+    [
+      22,
+      2
+    ],
+    [
+      28,
+      2
+    ],
+    [
+      42,
+      2
+    ],
+    [
+      43,
+      3
+    ],
+    [
+      49,
+      1
+    ],
+    [
+      53,
+      2
+    ],
+    [
+      65,
+      3
+    ],
+    [
+      82,
+      2
+    ],
+    [
+      86,
+      2
+    ],
+    [
+      106,
+      2
+    ],
+    [
+      108,
+      3
+    ],
+    [
+      141,
+      2
+    ],
+    [
+      157,
+      2
+    ]
+  ],
+  "paired_sha256": "4b2b0cb85cb93be1b1d0d2b04b055e24d237fc1885191d93dbe46013f8f82e3d",
+  "reader_sha256": "880dbb3aba1c2e214f764e245914dfd6b9aecdb544984df6900838a1af4beabc",
+  "revised": {
+    "eligible": [
+      [
+        7,
+        1
+      ],
+      [
+        16,
+        1
+      ],
+      [
+        17,
+        2
+      ],
+      [
+        22,
+        2
+      ],
+      [
+        28,
+        2
+      ],
+      [
+        42,
+        2
+      ],
+      [
+        43,
+        3
+      ],
+      [
+        49,
+        1
+      ],
+      [
+        53,
+        2
+      ],
+      [
+        65,
+        3
+      ],
+      [
+        82,
+        2
+      ],
+      [
+        86,
+        2
+      ],
+      [
+        106,
+        2
+      ],
+      [
+        108,
+        3
+      ],
+      [
+        141,
+        2
+      ],
+      [
+        157,
+        2
+      ]
+    ],
+    "valid": [
+      [
+        7,
+        1
+      ],
+      [
+        16,
+        1
+      ],
+      [
+        17,
+        2
+      ],
+      [
+        22,
+        2
+      ],
+      [
+        28,
+        2
+      ],
+      [
+        42,
+        2
+      ],
+      [
+        43,
+        2
+      ],
+      [
+        49,
+        1
+      ],
+      [
+        53,
+        2
+      ],
+      [
+        65,
+        3
+      ],
+      [
+        82,
+        2
+      ],
+      [
+        86,
+        2
+      ],
+      [
+        106,
+        2
+      ],
+      [
+        108,
+        3
+      ],
+      [
+        141,
+        2
+      ],
+      [
+        157,
+        2
+      ]
+    ]
+  },
+  "source": {
+    "options_sha256": "97838dbde58f2e3570ec7684480f726564b25747c30b781d34dad5dfc4aee99e",
+    "qualification": "https://github.com/HyperGAN/anima-particle-sliders/blob/31f8d4ac993908b3b15f7f8aea5d1243abf300ab/docs/vibe-regime/soft-evening-light-qualification.json",
+    "qualification_sha256": "cb39736d99b6b8fd651b5ae3f97019c3bc544f088ed095e0ab6e1361f7812c20",
+    "spec_sha256": "9430c9c1fa2ffd6f810d83b838e4eb9704633043e0b1c823861e666292396237",
+    "teachers_sha256": "d5ae8bc4d016a6f1fbe27c0035a76079bfc1826944e337c67ea03c3e4b10cb1a"
+  },
+  "valid": {
+    "distinct_useful_prompts": 15,
+    "majority": {
+      "effect": {
+        "gained": 1,
+        "lost": 1,
+        "original": 16,
+        "revised": 16
+      },
+      "intact": {
+        "gained": 1,
+        "lost": 1,
+        "original": 16,
+        "revised": 16
+      },
+      "match": {
+        "gained": 1,
+        "lost": 1,
+        "original": 14,
+        "revised": 14
+      },
+      "useful": {
+        "gained": 1,
+        "lost": 1,
+        "original": 14,
+        "revised": 14
+      }
+    },
+    "max_useful": 15,
+    "readers": {
+      "d": {
+        "gained": 1,
+        "lost": 1,
+        "original": 15,
+        "revised": 15
+      },
+      "e": {
+        "gained": 1,
+        "lost": 1,
+        "original": 13,
+        "revised": 13
+      },
+      "f": {
+        "gained": 1,
+        "lost": 1,
+        "original": 14,
+        "revised": 14
+      }
+    },
+    "readings_with_unknowns": 0,
+    "swaps": 1,
+    "unanimous_useful": {
+      "gained": 1,
+      "lost": 1,
+      "original": 13,
+      "revised": 13
+    }
+  }
+}

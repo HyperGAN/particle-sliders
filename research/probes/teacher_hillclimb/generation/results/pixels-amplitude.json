@@ -1,0 +1,311 @@
+{
+  "changes": [
+    [
+      "scarce",
+      "prismatic",
+      860002,
+      "upper",
+      31,
+      63
+    ],
+    [
+      "scarce",
+      "prismatic",
+      860020,
+      "full_upper",
+      10,
+      58
+    ],
+    [
+      "unmasked",
+      "prismatic",
+      862011,
+      "minimum_upper",
+      30,
+      63
+    ],
+    [
+      "unmasked",
+      "prismatic",
+      862024,
+      "full_upper",
+      45,
+      59
+    ],
+    [
+      "unmasked",
+      "prismatic",
+      862024,
+      "upper",
+      44,
+      62
+    ],
+    [
+      "unmasked",
+      "prismatic",
+      862027,
+      "full_common",
+      23,
+      60
+    ],
+    [
+      "unmasked",
+      "cyanotype",
+      863002,
+      "coarse_upper",
+      54,
+      52
+    ],
+    [
+      "unmasked",
+      "cyanotype",
+      863008,
+      "middle",
+      52,
+      55
+    ],
+    [
+      "unmasked",
+      "cyanotype",
+      863010,
+      "full_upper",
+      52,
+      53
+    ],
+    [
+      "weak",
+      "prismatic",
+      864001,
+      "full_upper",
+      41,
+      64
+    ],
+    [
+      "weak",
+      "prismatic",
+      864017,
+      "full_upper",
+      48,
+      60
+    ],
+    [
+      "weak",
+      "prismatic",
+      864029,
+      "full_common",
+      36,
+      64
+    ],
+    [
+      "weak",
+      "prismatic",
+      864029,
+      "upper",
+      41,
+      52
+    ],
+    [
+      "weak",
+      "cyanotype",
+      865002,
+      "minimum_upper",
+      53,
+      55
+    ],
+    [
+      "weak",
+      "cyanotype",
+      865009,
+      "upper",
+      56,
+      55
+    ],
+    [
+      "null",
+      "prismatic",
+      866007,
+      "full_upper",
+      51,
+      52
+    ],
+    [
+      "null",
+      "prismatic",
+      866011,
+      "upper",
+      35,
+      54
+    ],
+    [
+      "null",
+      "prismatic",
+      866019,
+      "full_upper",
+      38,
+      53
+    ],
+    [
+      "null",
+      "cyanotype",
+      867020,
+      "upper",
+      52,
+      54
+    ],
+    [
+      "reversal",
+      "prismatic",
+      868009,
+      "full_upper",
+      37,
+      61
+    ],
+    [
+      "reversal",
+      "prismatic",
+      868031,
+      "full_upper",
+      24,
+      60
+    ],
+    [
+      "reversal",
+      "prismatic",
+      868031,
+      "upper",
+      3,
+      52
+    ],
+    [
+      "reversal",
+      "cyanotype",
+      869006,
+      "coarse_agreement",
+      55,
+      51
+    ]
+  ],
+  "counts": {
+    "agreement": {
+      "attempts": 320,
+      "complete": 320,
+      "different_scenes": 22,
+      "displayed": 271,
+      "gained": 0,
+      "lost": 0,
+      "raw": 271,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "clean": {
+      "attempts": 320,
+      "complete": 320,
+      "different_scenes": 0,
+      "displayed": 320,
+      "gained": 0,
+      "lost": 0,
+      "raw": 320,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "coarse_agreement": {
+      "attempts": 80,
+      "complete": 80,
+      "different_scenes": 9,
+      "displayed": 54,
+      "gained": 0,
+      "lost": 1,
+      "raw": 55,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "coarse_full_common": {
+      "attempts": 80,
+      "complete": 80,
+      "different_scenes": 4,
+      "displayed": 63,
+      "gained": 0,
+      "lost": 0,
+      "raw": 63,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "coarse_middle": {
+      "attempts": 80,
+      "complete": 80,
+      "different_scenes": 13,
+      "displayed": 58,
+      "gained": 0,
+      "lost": 0,
+      "raw": 58,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "coarse_upper": {
+      "attempts": 80,
+      "complete": 80,
+      "different_scenes": 13,
+      "displayed": 65,
+      "gained": 0,
+      "lost": 1,
+      "raw": 66,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "full_common": {
+      "attempts": 320,
+      "complete": 320,
+      "different_scenes": 80,
+      "displayed": 292,
+      "gained": 2,
+      "lost": 0,
+      "raw": 290,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "full_upper": {
+      "attempts": 320,
+      "complete": 320,
+      "different_scenes": 288,
+      "displayed": 300,
+      "gained": 9,
+      "lost": 0,
+      "raw": 291,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "middle": {
+      "attempts": 320,
+      "complete": 320,
+      "different_scenes": 47,
+      "displayed": 262,
+      "gained": 1,
+      "lost": 0,
+      "raw": 261,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "minimum_upper": {
+      "attempts": 320,
+      "complete": 320,
+      "different_scenes": 148,
+      "displayed": 229,
+      "gained": 2,
+      "lost": 0,
+      "raw": 227,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "upper": {
+      "attempts": 320,
+      "complete": 320,
+      "different_scenes": 406,
+      "displayed": 293,
+      "gained": 6,
+      "lost": 1,
+      "raw": 288,
+      "wrong": 0,
+      "wrong_displayed": 0
+    }
+  }
+}

@@ -1,0 +1,530 @@
+{
+  "fast": {
+    "all": {
+      "clean": {
+        "calibrated": 6,
+        "continuous": 6,
+        "other": 0,
+        "passing": 384,
+        "requests": 6,
+        "unfilled": 0,
+        "visible": 6
+      },
+      "direct": {
+        "after": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 6,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "before": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 6,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "paired": {
+          "both_complete": 6,
+          "losses": 0,
+          "ties": 6,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        }
+      },
+      "palette": {
+        "after": {
+          "calibrated": 4,
+          "continuous": 3,
+          "other": 0,
+          "passing": 288,
+          "requests": 6,
+          "unfilled": 0,
+          "visible": 3
+        },
+        "before": {
+          "calibrated": 4,
+          "continuous": 3,
+          "other": 0,
+          "passing": 288,
+          "requests": 6,
+          "unfilled": 0,
+          "visible": 3
+        },
+        "paired": {
+          "both_complete": 6,
+          "losses": 0,
+          "ties": 6,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        }
+      }
+    },
+    "styles": {
+      "cyan": {
+        "clean": {
+          "calibrated": 2,
+          "continuous": 2,
+          "other": 0,
+          "passing": 128,
+          "requests": 2,
+          "unfilled": 0,
+          "visible": 2
+        },
+        "direct": {
+          "after": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "before": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "paired": {
+            "both_complete": 2,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0,
+            "wins_minus_losses_if_both_complete": 0
+          }
+        },
+        "palette": {
+          "after": {
+            "calibrated": 1,
+            "continuous": 0,
+            "other": 0,
+            "passing": 70,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "before": {
+            "calibrated": 1,
+            "continuous": 0,
+            "other": 0,
+            "passing": 70,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "paired": {
+            "both_complete": 2,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0,
+            "wins_minus_losses_if_both_complete": 0
+          }
+        }
+      },
+      "sepia": {
+        "clean": {
+          "calibrated": 2,
+          "continuous": 2,
+          "other": 0,
+          "passing": 128,
+          "requests": 2,
+          "unfilled": 0,
+          "visible": 2
+        },
+        "direct": {
+          "after": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "before": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "paired": {
+            "both_complete": 2,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0,
+            "wins_minus_losses_if_both_complete": 0
+          }
+        },
+        "palette": {
+          "after": {
+            "calibrated": 1,
+            "continuous": 1,
+            "other": 0,
+            "passing": 94,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 1
+          },
+          "before": {
+            "calibrated": 1,
+            "continuous": 1,
+            "other": 0,
+            "passing": 94,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 1
+          },
+          "paired": {
+            "both_complete": 2,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0,
+            "wins_minus_losses_if_both_complete": 0
+          }
+        }
+      },
+      "silver": {
+        "clean": {
+          "calibrated": 2,
+          "continuous": 2,
+          "other": 0,
+          "passing": 128,
+          "requests": 2,
+          "unfilled": 0,
+          "visible": 2
+        },
+        "direct": {
+          "after": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "before": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "paired": {
+            "both_complete": 2,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0,
+            "wins_minus_losses_if_both_complete": 0
+          }
+        },
+        "palette": {
+          "after": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 124,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "before": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 124,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "paired": {
+            "both_complete": 2,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0,
+            "wins_minus_losses_if_both_complete": 0
+          }
+        }
+      }
+    }
+  },
+  "stock": {
+    "all": {
+      "clean": {
+        "calibrated": 18,
+        "continuous": 18,
+        "other": 0,
+        "passing": 1100,
+        "requests": 18,
+        "unfilled": 0,
+        "visible": 17
+      },
+      "direct": {
+        "after": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 18,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "before": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 18,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "paired": {
+          "both_complete": 18,
+          "losses": 0,
+          "ties": 18,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        }
+      },
+      "palette": {
+        "after": {
+          "calibrated": 8,
+          "continuous": 4,
+          "other": 0,
+          "passing": 581,
+          "requests": 18,
+          "unfilled": 0,
+          "visible": 3
+        },
+        "before": {
+          "calibrated": 7,
+          "continuous": 6,
+          "other": 0,
+          "passing": 591,
+          "requests": 18,
+          "unfilled": 0,
+          "visible": 5
+        },
+        "paired": {
+          "both_complete": 18,
+          "losses": 2,
+          "ties": 16,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": -2
+        }
+      }
+    },
+    "styles": {
+      "cyan": {
+        "clean": {
+          "calibrated": 6,
+          "continuous": 6,
+          "other": 0,
+          "passing": 372,
+          "requests": 6,
+          "unfilled": 0,
+          "visible": 6
+        },
+        "direct": {
+          "after": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "before": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "paired": {
+            "both_complete": 6,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0,
+            "wins_minus_losses_if_both_complete": 0
+          }
+        },
+        "palette": {
+          "after": {
+            "calibrated": 3,
+            "continuous": 1,
+            "other": 0,
+            "passing": 250,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 1
+          },
+          "before": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 253,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "paired": {
+            "both_complete": 6,
+            "losses": 1,
+            "ties": 5,
+            "wins": 0,
+            "wins_minus_losses_if_both_complete": -1
+          }
+        }
+      },
+      "sepia": {
+        "clean": {
+          "calibrated": 6,
+          "continuous": 6,
+          "other": 0,
+          "passing": 376,
+          "requests": 6,
+          "unfilled": 0,
+          "visible": 6
+        },
+        "direct": {
+          "after": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "before": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "paired": {
+            "both_complete": 6,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0,
+            "wins_minus_losses_if_both_complete": 0
+          }
+        },
+        "palette": {
+          "after": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 27,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "before": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 30,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "paired": {
+            "both_complete": 6,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0,
+            "wins_minus_losses_if_both_complete": 0
+          }
+        }
+      },
+      "silver": {
+        "clean": {
+          "calibrated": 6,
+          "continuous": 6,
+          "other": 0,
+          "passing": 352,
+          "requests": 6,
+          "unfilled": 0,
+          "visible": 5
+        },
+        "direct": {
+          "after": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "before": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "paired": {
+            "both_complete": 6,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0,
+            "wins_minus_losses_if_both_complete": 0
+          }
+        },
+        "palette": {
+          "after": {
+            "calibrated": 5,
+            "continuous": 3,
+            "other": 0,
+            "passing": 304,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "before": {
+            "calibrated": 5,
+            "continuous": 4,
+            "other": 0,
+            "passing": 308,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 3
+          },
+          "paired": {
+            "both_complete": 6,
+            "losses": 1,
+            "ties": 5,
+            "wins": 0,
+            "wins_minus_losses_if_both_complete": -1
+          }
+        }
+      }
+    }
+  }
+}

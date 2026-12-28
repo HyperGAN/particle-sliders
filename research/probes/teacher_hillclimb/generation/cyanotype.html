@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:">
+<title>Moonprint · A cyanotype from six examples</title>
+<style>
+:root{--paper:#f8f7f1;--blue:#123f69;--sky:#e4edf3;--ink:#102b42;--muted:#476073;--line:#c6d2d4;accent-color:var(--blue)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:24px clamp(14px,3vw,36px) 40px}
+h1,h2,p,figure{margin:0}
+header,.group,.between,.tools,label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between,header{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:12px}
+header b{font-size:18px;letter-spacing:-.02em}
+.logo{display:inline-block;background:linear-gradient(105deg,#163f79 29%,transparent 29% 36%,#4276a2 36% 64%,transparent 64% 71%,#88aec9 71%);width:32px;height:20px;vertical-align:-3px;margin-right:10px;transform:skew(-12deg)}
+h1{font:normal clamp(33px,4.5vw,54px)/1.15 Georgia,serif;margin:21px 0 8px;letter-spacing:-.035em}
+h2{font-size:20px;letter-spacing:-.025em}
+p,small{color:var(--muted)}
+small,.small{font-size:14px}
+.lead{max-width:80ch}
+button,select{border:1px solid #aebfc7;background:transparent;color:inherit;border-radius:7px;cursor:pointer;font:inherit;font-weight:540;padding:7px 11px}
+button:hover,select:hover{background:var(--sky)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #1a7ac6;outline-offset:2px}
+button[disabled]{opacity:.5;cursor:default}
+.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.primary:hover{background:#1b527e}
+.studio{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(382px,1fr);gap:clamp(20px,3vw,36px);margin:25px 0 18px}
+.tools{justify-content:space-between;min-height:39px;margin-bottom:12px}
+.tools span{font-size:15px;font-weight:620}
+#stage{position:relative;background:#d3dadb;line-height:0;overflow:hidden;border-radius:12px;--split:29%;user-select:none}
+canvas{display:block;width:100%;max-height:62vh;object-fit:contain}
+#left{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#drag{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;appearance:none;background:none}
+#stage:focus-within{outline:3px solid #0077bd;outline-offset:3px}
+#line{position:absolute;top:0;left:var(--split);width:2px;height:100%;background:white;pointer-events:none;box-shadow:0 0 5px #15243b66}
+#line:after{content:"‹  ›";position:absolute;left:1px;top:49%;transform:translate(-50%,-50%);color:var(--blue);width:37px;height:37px;background:white;border-radius:50%;text-align:center;line-height:34px;font-size:23px;font-weight:700;box-shadow:0 1px 7px #04173155}
+.legend{font-size:14px;border-radius:6px;position:absolute;background:#092239e6;color:white;padding:5px 10px;line-height:1.4;top:11px;pointer-events:none}
+#before{left:11px}#after{right:11px}
+.adjust{margin:13px 0;display:grid;grid-template-columns:auto 1fr auto;align-items:center;font-weight:620;gap:13px}
+#power{width:100%;margin:0}
+output,td{font-variant-numeric:tabular-nums}
+.caption{font-size:14px;margin-top:10px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:9px 7px}
+td:not(:first-child),th:not(:first-child){text-align:right}
+th{font-size:13px;color:var(--muted);padding-top:0}
+tbody tr{cursor:pointer}
+td label{cursor:pointer;gap:8px;display:flex;flex-wrap:nowrap}
+td input{margin:0;flex-shrink:0}
+tr.active{background:var(--sky);font-weight:680;color:var(--blue)}
+tbody tr:hover{background:#dfe8e8}
+.strip{display:flex;margin-top:8px;height:12px;gap:1px;border-radius:3px;overflow:hidden}
+.strip i{flex:1}
+#detail{padding:13px 0;font-size:15px;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+footer h2{font-size:18px;margin-bottom:4px}
+footer p{font-size:15px;max-width:67ch}
+@media(max-width:890px){.studio,footer{grid-template-columns:1fr}.studio{max-width:680px;margin:20px auto}footer{gap:18px}.legend{font-size:12px;padding:4px 7px}header{font-size:14px}}
+@media(max-width:450px){td,th{padding:9px 4px}table,.group,select,button{font-size:14px}th{font-size:12px}.tools{align-items:center}.tools span{font-size:14px}main{padding-top:15px}}
+</style>
+<main>
+<header><b><i class="logo"></i>Particle Sliders</b><small>Moonprint &nbsp; / &nbsp; Offline comparison</small></header>
+<h1>What shade counts as a cyanotype?</h1>
+<p class="lead">Six examples from Anima taught a stronger blue than the reference. Compare the two fits or try the filters on a picture of your own.</p>
+<div class="studio">
+<section>
+<div class="tools">
+<label for="compare">Left <select id="compare"></select></label>
+<button id="reset" type="button">Reset view</button>
+</div>
+<figure>
+<div id="stage">
+<canvas id="right" width="780" height="520" aria-label="Selected color filter on the sample"></canvas>
+<canvas id="left" width="780" height="520" aria-label="Comparison image"></canvas>
+<span id="before" class="legend"></span><span id="after" class="legend"></span><span id="line"></span>
+<input id="drag" type="range" min="0" max="100" value="29" aria-label="Width of left image in percent">
+</div>
+<figcaption class="caption">Drag across the image to compare. Both sides use the same strength. Original stays unchanged.</figcaption>
+</figure>
+<div class="adjust"><label for="power">Strength</label><input type="range" id="power" min="0" max="200" value="100"><output for="power" id="amount">1.00×</output></div>
+<div class="between"><div class="group">
+<button type="button" id="load">Open image</button><input type="file" hidden id="file" accept="image/jpeg,image/png,image/webp">
+<button type="button" id="sample">Use sample</button></div>
+<button type="button" id="save" class="primary" disabled>Save PNG</button>
+</div>
+<p class="caption" id="status" role="status">The sample uses a generated test pattern. Images stay in this tab.</p>
+</section>
+<section>
+<div class="tools"><h2>Right filter</h2>
+<select id="bank" aria-label="Show measured results on"><option value="anima">Anima</option><option value="heldout">SD-Turbo</option></select></div>
+<table aria-label="Results at fixed strength one">
+<thead><tr><th>Method</th><th>Matched</th><th>Useful</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<p class="caption">Counts out of 64 at 1× on the selected test set. These stay fixed as you change the preview.</p>
+<div id="strip" class="strip" aria-hidden="true"></div>
+<p id="detail" aria-live="polite"></p>
+</section>
+</div>
+<footer>
+<div><h2>What did the tests measure?</h2><p>Matched counts images close to the chosen reference in strength and color. Useful counts images where at least two of three AI readers saw a clear print, an intact picture and the same shot. The readers came from one model family. They did not see method names.</p></div>
+<div><h2>What changes in the picture?</h2><p>A single RGB map recolors each pixel. The game and least squares used the same six approved examples and the same 16 training images. Game rows show the first seed. These filters run after generation and cannot add detail or change the composition.</p></div>
+</footer>
+</main>
+<script>
+"use strict";
+const measured=/*MEASURED*/null;
+const byId=id=>document.getElementById(id);
+const labels={
+ fast_approved:"Six · least squares", approved:"Six · game", all:"All 16 · game", shared:"Shared palette", exact:"Reference · game", neutral:"Six neutrals", identity:"Original"
+};
+const methods=Object.keys(labels);
+const power=byId("power"), mode=byId("compare"), bank=byId("bank");
+const drag=byId("drag"), statusLine=byId("status"), save=byId("save");
+let method="fast_approved", source, loadNumber=0, frame;
+const methodsTable=byId("rows");
+for(const key of methods){
+  mode.add(new Option(labels[key],key));
+  const row=methodsTable.insertRow();
+  const label=document.createElement("label");
+  const radio=document.createElement("input");
+  radio.type="radio"; radio.name="choose"; radio.value=key;
+  label.append(radio,labels[key]); row.insertCell().append(label);
+  row.insertCell(); row.insertCell();
+  row.onclick=event=>{if(event.target.tagName==="TD") radio.click()};
+  radio.onchange=()=>{method=key; score(); queue()};
+}
+function score(){
+  const result=measured.scores[bank.value];
+  for(const [i,key] of methods.entries()){
+    const row=methodsTable.rows[i], match=result.reference[key]?.passing;
+    row.cells[1].textContent=match??"—";
+    row.cells[2].textContent=result.methods[key].majority;
+    row.classList.toggle("active",key===method);
+    row.querySelector("input").checked=key===method;
+  }
+  const m=result.methods[method];
+  const other=result.majority_disagreements;
+  let note=labels[method]+"  ·  Individual readers counted "+m.readers.join(", ")+" useful images. ";
+  note+="All three agreed on "+(m.vote_counts[0]+m.vote_counts[3])+" judgments. ";
+  if(["approved","fast_approved"].includes(method)) note+="The two six-example fits differed on "+other+" of 64 majority decisions.";
+  if(method==="exact" && bank.value==="anima") note+="An earlier panel judged "+result.repeat.exact.first.majority+" of the same 64 images useful.";
+  byId("detail").textContent=note;
+}
+function change(r,g,b,w,a,k){
+  const value=[r,g,b][k]+a*(r*w[k]+g*w[3+k]+b*w[6+k]+w[9+k]);
+  return Math.fround(Math.fround(value)*255);
+}
+function pixels(input,key,a){
+  const out=new Uint8ClampedArray(input);
+  if(a===0 || key==="identity")return out;
+  const w=measured.filters[key];
+  for(let i=0;i<input.length;i+=4){
+    const r=input[i]/255,g=input[i+1]/255,b=input[i+2]/255;
+    for(let k=0;k<3;k++) out[i+k]=change(r,g,b,w,a,k);
+  }
+  return out;
+}
+function view(canvas,key,a){
+  const image=new ImageData(pixels(source.data,key,a),source.width,source.height);
+  const ctx=canvas.getContext("2d");
+  ctx.putImageData(image,0,0);
+  canvas.setAttribute("aria-label",labels[key]+" at "+a+" times");
+}
+function show(){
+  frame=0;
+  if(!source)return;
+  const a=Number(power.value)/100;
+  byId("amount").textContent=a.toFixed(2)+"×";
+  view(byId("left"),mode.value,a);
+  view(byId("right"),method,a);
+  byId("before").textContent=labels[mode.value];
+  byId("after").textContent=labels[method];
+  split();
+  const strip=byId("strip"); strip.replaceChildren();
+  for(let c=0;c<=255;c+=15){
+    const rgb=pixels([c,c,c,255],method,a);
+    const tile=document.createElement("i");
+    tile.style.background="rgb("+rgb.slice(0,3).join(",")+")";
+    strip.append(tile);
+  }
+}
+function split(){
+  const v=Number(drag.value);
+  byId("stage").style.setProperty("--split",v+"%");
+  const width=byId("stage").clientWidth;
+  for(const [id,share] of [["before",v],["after",100-v]]){
+    const label=byId(id);
+    label.style.visibility=share*width/100<label.offsetWidth+16?"hidden":"visible";
+  }
+}
+function queue(){if(!frame) frame=requestAnimationFrame(show)}
+function reset(){
+  power.value=100;mode.value="identity";method="fast_approved";drag.value=29;
+  score();split();queue();
+}
+drag.oninput=split; power.oninput=mode.onchange=queue;bank.onchange=score;
+window.addEventListener("resize",split);
+byId("reset").onclick=reset;
+const file=byId("file");
+byId("load").onclick=()=>file.click();
+file.onchange=()=>{
+  const selected=file.files[0];file.value="";
+  if(!selected)return;
+  if(!["image/jpeg","image/png","image/webp"].includes(selected.type)){
+    statusLine.textContent="Choose a PNG, JPEG or WebP image.";return;
+  }
+  openImage(selected);
+};
+async function openImage(selected){
+  const ticket=++loadNumber;
+  const url=selected?URL.createObjectURL(selected):measured.image;
+  const img=new Image();
+  save.disabled=true;
+  try{
+    img.src=url;await img.decode();
+    if(ticket!==loadNumber)return;
+    const factor=Math.min(1,2048/Math.max(img.naturalWidth,img.naturalHeight));
+    const w=Math.max(1,Math.round(factor*img.naturalWidth)), h=Math.max(1,Math.round(factor*img.naturalHeight));
+    const tmp=document.createElement("canvas");
+    tmp.width=w;tmp.height=h;
+    const ctx=tmp.getContext("2d");
+    ctx.drawImage(img,0,0,w,h);
+    source=ctx.getImageData(0,0,w,h);
+    for(const canvas of [byId("left"),byId("right")]){canvas.width=w;canvas.height=h}
+    statusLine.textContent=(selected?(factor<1?"Resized for preview and export":"Local image"):"Generated test pattern")+" · "+w+" × "+h+" px. Images stay in this tab. Save PNG exports the right filter on the full frame.";
+    queue();
+  }catch{
+    if(ticket===loadNumber)statusLine.textContent="This image could not be opened. Try a PNG, JPEG or WebP image.";
+  }finally{
+    if(selected)URL.revokeObjectURL(url);
+    if(ticket===loadNumber)save.disabled=!source;
+  }
+}
+byId("sample").onclick=()=>openImage(null);
+save.onclick=()=>{
+  show();
+  const filename="moonprint-"+method+"-"+power.value+".png";
+  byId("right").toBlob(blob=>{
+    if(!blob)return;
+    const target=document.createElement("a");
+    target.href=URL.createObjectURL(blob);target.download=filename;target.click();
+    setTimeout(()=>URL.revokeObjectURL(target.href),30000);
+  },"image/png");
+};
+if(measured){reset();openImage(null)}else{
+  statusLine.textContent="Open the file in the results folder to load the measured filters.";
+  for(const field of document.querySelectorAll("input,button,select"))field.disabled=true;
+}
+</script>
+</html>

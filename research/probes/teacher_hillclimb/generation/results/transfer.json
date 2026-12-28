@@ -1,0 +1,1731 @@
+{
+  "controls": {
+    "0.0": {
+      "by_group": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "dose_high": 0,
+      "dose_low": 64,
+      "excess": 0,
+      "passing": 0,
+      "weak": 0,
+      "working": false
+    },
+    "0.5": {
+      "by_group": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "dose_high": 0,
+      "dose_low": 64,
+      "excess": 0,
+      "passing": 0,
+      "weak": 0,
+      "working": false
+    },
+    "1.0": {
+      "by_group": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "dose_high": 0,
+      "dose_low": 0,
+      "excess": 0,
+      "passing": 64,
+      "weak": 0,
+      "working": true
+    },
+    "2.0": {
+      "by_group": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "dose_high": 64,
+      "dose_low": 0,
+      "excess": 28,
+      "passing": 0,
+      "weak": 0,
+      "working": false
+    }
+  },
+  "decision": {
+    "checks": {
+      "exact": false,
+      "identity": true,
+      "reference": true,
+      "specific": true,
+      "visible": false,
+      "visible_gain": false,
+      "working_gain": false,
+      "works": false
+    },
+    "passes": false
+  },
+  "fits": {
+    "approved": {
+      "by_block": {
+        "set1": 0,
+        "set2": 0,
+        "set3": 0,
+        "set4": 0
+      },
+      "fits": [
+        {
+          "block": "set1",
+          "by_group": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "dose_high": 36,
+          "dose_low": 0,
+          "excess": 63,
+          "missing": false,
+          "passing": 1,
+          "seed": 890010,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set1",
+          "by_group": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "dose_high": 37,
+          "dose_low": 0,
+          "excess": 63,
+          "missing": false,
+          "passing": 1,
+          "seed": 890011,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set1",
+          "by_group": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "dose_high": 37,
+          "dose_low": 0,
+          "excess": 63,
+          "missing": false,
+          "passing": 1,
+          "seed": 890012,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set2",
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 38,
+          "dose_low": 0,
+          "excess": 64,
+          "missing": false,
+          "passing": 0,
+          "seed": 891010,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set2",
+          "by_group": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "dose_high": 37,
+          "dose_low": 0,
+          "excess": 63,
+          "missing": false,
+          "passing": 1,
+          "seed": 891011,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set2",
+          "by_group": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "dose_high": 36,
+          "dose_low": 0,
+          "excess": 63,
+          "missing": false,
+          "passing": 1,
+          "seed": 891012,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set3",
+          "by_group": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "dose_high": 35,
+          "dose_low": 0,
+          "excess": 63,
+          "missing": false,
+          "passing": 1,
+          "seed": 892010,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set3",
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 35,
+          "dose_low": 0,
+          "excess": 64,
+          "missing": false,
+          "passing": 0,
+          "seed": 892011,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set3",
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 35,
+          "dose_low": 0,
+          "excess": 64,
+          "missing": false,
+          "passing": 0,
+          "seed": 892012,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set4",
+          "by_group": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "dose_high": 35,
+          "dose_low": 0,
+          "excess": 63,
+          "missing": false,
+          "passing": 1,
+          "seed": 893010,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set4",
+          "by_group": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "dose_high": 35,
+          "dose_low": 0,
+          "excess": 63,
+          "missing": false,
+          "passing": 1,
+          "seed": 893011,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set4",
+          "by_group": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "dose_high": 36,
+          "dose_low": 0,
+          "excess": 63,
+          "missing": false,
+          "passing": 1,
+          "seed": 893012,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        }
+      ],
+      "other": 0,
+      "passing": 9,
+      "working": 0
+    },
+    "archive": {
+      "by_block": {
+        "set1": 0,
+        "set2": 0,
+        "set3": 0,
+        "set4": 0
+      },
+      "fits": [
+        {
+          "block": "set1",
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 27,
+          "dose_low": 0,
+          "excess": 64,
+          "missing": false,
+          "passing": 0,
+          "seed": 890010,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set1",
+          "by_group": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "dose_high": 26,
+          "dose_low": 0,
+          "excess": 63,
+          "missing": false,
+          "passing": 1,
+          "seed": 890011,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set1",
+          "by_group": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "dose_high": 32,
+          "dose_low": 0,
+          "excess": 63,
+          "missing": false,
+          "passing": 1,
+          "seed": 890012,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set2",
+          "by_group": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "dose_high": 30,
+          "dose_low": 0,
+          "excess": 63,
+          "missing": false,
+          "passing": 1,
+          "seed": 891010,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set2",
+          "by_group": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "dose_high": 33,
+          "dose_low": 0,
+          "excess": 63,
+          "missing": false,
+          "passing": 1,
+          "seed": 891011,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set2",
+          "by_group": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "dose_high": 32,
+          "dose_low": 0,
+          "excess": 63,
+          "missing": false,
+          "passing": 1,
+          "seed": 891012,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set3",
+          "by_group": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "dose_high": 26,
+          "dose_low": 0,
+          "excess": 63,
+          "missing": false,
+          "passing": 1,
+          "seed": 892010,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set3",
+          "by_group": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "dose_high": 29,
+          "dose_low": 0,
+          "excess": 63,
+          "missing": false,
+          "passing": 1,
+          "seed": 892011,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set3",
+          "by_group": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "dose_high": 28,
+          "dose_low": 0,
+          "excess": 63,
+          "missing": false,
+          "passing": 1,
+          "seed": 892012,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set4",
+          "by_group": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "dose_high": 28,
+          "dose_low": 0,
+          "excess": 63,
+          "missing": false,
+          "passing": 1,
+          "seed": 893010,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set4",
+          "by_group": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "dose_high": 26,
+          "dose_low": 0,
+          "excess": 63,
+          "missing": false,
+          "passing": 1,
+          "seed": 893011,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set4",
+          "by_group": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "dose_high": 25,
+          "dose_low": 0,
+          "excess": 63,
+          "missing": false,
+          "passing": 1,
+          "seed": 893012,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        }
+      ],
+      "other": 0,
+      "passing": 11,
+      "working": 0
+    },
+    "chart_exact": {
+      "by_block": {
+        "set1": 1,
+        "set2": 1,
+        "set3": 2,
+        "set4": 2
+      },
+      "fits": [
+        {
+          "block": "set1",
+          "by_group": [
+            9,
+            10,
+            8,
+            8
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 29,
+          "missing": false,
+          "passing": 35,
+          "seed": 890010,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set1",
+          "by_group": [
+            16,
+            16,
+            16,
+            15
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 1,
+          "missing": false,
+          "passing": 63,
+          "seed": 890011,
+          "weak": 0,
+          "working": true,
+          "wrong": []
+        },
+        {
+          "block": "set1",
+          "by_group": [
+            12,
+            10,
+            9,
+            11
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 22,
+          "missing": false,
+          "passing": 42,
+          "seed": 890012,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set2",
+          "by_group": [
+            14,
+            13,
+            12,
+            14
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 11,
+          "missing": false,
+          "passing": 53,
+          "seed": 891010,
+          "weak": 0,
+          "working": true,
+          "wrong": []
+        },
+        {
+          "block": "set2",
+          "by_group": [
+            10,
+            12,
+            15,
+            12
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 15,
+          "missing": false,
+          "passing": 49,
+          "seed": 891011,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set2",
+          "by_group": [
+            15,
+            11,
+            10,
+            12
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 16,
+          "missing": false,
+          "passing": 48,
+          "seed": 891012,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set3",
+          "by_group": [
+            14,
+            16,
+            15,
+            15
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 4,
+          "missing": false,
+          "passing": 60,
+          "seed": 892010,
+          "weak": 0,
+          "working": true,
+          "wrong": []
+        },
+        {
+          "block": "set3",
+          "by_group": [
+            12,
+            12,
+            11,
+            13
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 16,
+          "missing": false,
+          "passing": 48,
+          "seed": 892011,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set3",
+          "by_group": [
+            12,
+            13,
+            14,
+            14
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 11,
+          "missing": false,
+          "passing": 53,
+          "seed": 892012,
+          "weak": 0,
+          "working": true,
+          "wrong": []
+        },
+        {
+          "block": "set4",
+          "by_group": [
+            9,
+            9,
+            9,
+            11
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 26,
+          "missing": false,
+          "passing": 38,
+          "seed": 893010,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set4",
+          "by_group": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 0,
+          "missing": false,
+          "passing": 64,
+          "seed": 893011,
+          "weak": 0,
+          "working": true,
+          "wrong": []
+        },
+        {
+          "block": "set4",
+          "by_group": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 0,
+          "missing": false,
+          "passing": 64,
+          "seed": 893012,
+          "weak": 0,
+          "working": true,
+          "wrong": []
+        }
+      ],
+      "other": 0,
+      "passing": 617,
+      "working": 6
+    },
+    "direct": {
+      "by_block": {
+        "set1": 0,
+        "set2": 0,
+        "set3": 1,
+        "set4": 0
+      },
+      "fits": [
+        {
+          "block": "set1",
+          "by_group": [
+            11,
+            10,
+            5,
+            8
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 30,
+          "missing": false,
+          "passing": 34,
+          "seed": null,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set2",
+          "by_group": [
+            3,
+            6,
+            3,
+            1
+          ],
+          "dose_high": 1,
+          "dose_low": 0,
+          "excess": 51,
+          "missing": false,
+          "passing": 13,
+          "seed": null,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set3",
+          "by_group": [
+            15,
+            13,
+            15,
+            13
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 8,
+          "missing": false,
+          "passing": 56,
+          "seed": null,
+          "weak": 0,
+          "working": true,
+          "wrong": []
+        },
+        {
+          "block": "set4",
+          "by_group": [
+            11,
+            10,
+            8,
+            7
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 28,
+          "missing": false,
+          "passing": 36,
+          "seed": null,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        }
+      ],
+      "other": 0,
+      "passing": 139,
+      "working": 1
+    },
+    "first16": {
+      "by_block": {
+        "set1": 0,
+        "set2": 0,
+        "set3": 0,
+        "set4": 0
+      },
+      "fits": [
+        {
+          "block": "set1",
+          "by_group": [
+            0,
+            5,
+            4,
+            3
+          ],
+          "dose_high": 0,
+          "dose_low": 30,
+          "excess": 48,
+          "missing": false,
+          "passing": 12,
+          "seed": 890010,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set1",
+          "by_group": [
+            1,
+            5,
+            4,
+            2
+          ],
+          "dose_high": 0,
+          "dose_low": 33,
+          "excess": 48,
+          "missing": false,
+          "passing": 12,
+          "seed": 890011,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set1",
+          "by_group": [
+            1,
+            6,
+            4,
+            3
+          ],
+          "dose_high": 0,
+          "dose_low": 30,
+          "excess": 46,
+          "missing": false,
+          "passing": 14,
+          "seed": 890012,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set2",
+          "by_group": [
+            3,
+            6,
+            2,
+            2
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 51,
+          "missing": false,
+          "passing": 13,
+          "seed": 891010,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set2",
+          "by_group": [
+            2,
+            2,
+            2,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 58,
+          "missing": false,
+          "passing": 6,
+          "seed": 891011,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set2",
+          "by_group": [
+            5,
+            7,
+            4,
+            4
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 44,
+          "missing": false,
+          "passing": 20,
+          "seed": 891012,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set3",
+          "by_group": [
+            10,
+            12,
+            8,
+            9
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 25,
+          "missing": false,
+          "passing": 39,
+          "seed": 892010,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set3",
+          "by_group": [
+            10,
+            11,
+            8,
+            8
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 27,
+          "missing": false,
+          "passing": 37,
+          "seed": 892011,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set3",
+          "by_group": [
+            8,
+            11,
+            5,
+            6
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 34,
+          "missing": false,
+          "passing": 30,
+          "seed": 892012,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set4",
+          "by_group": [
+            4,
+            4,
+            3,
+            1
+          ],
+          "dose_high": 0,
+          "dose_low": 6,
+          "excess": 52,
+          "missing": false,
+          "passing": 12,
+          "seed": 893010,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set4",
+          "by_group": [
+            3,
+            4,
+            3,
+            1
+          ],
+          "dose_high": 0,
+          "dose_low": 10,
+          "excess": 53,
+          "missing": false,
+          "passing": 11,
+          "seed": 893011,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set4",
+          "by_group": [
+            4,
+            4,
+            3,
+            1
+          ],
+          "dose_high": 0,
+          "dose_low": 7,
+          "excess": 52,
+          "missing": false,
+          "passing": 12,
+          "seed": 893012,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        }
+      ],
+      "other": 0,
+      "passing": 218,
+      "working": 0
+    },
+    "neutral": {
+      "by_block": {
+        "set1": 0,
+        "set2": 0,
+        "set3": 0,
+        "set4": 0
+      },
+      "fits": [
+        {
+          "block": "set1",
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 62,
+          "excess": 64,
+          "missing": false,
+          "passing": 0,
+          "seed": 890010,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set1",
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 62,
+          "excess": 64,
+          "missing": false,
+          "passing": 0,
+          "seed": 890011,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set1",
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 62,
+          "excess": 64,
+          "missing": false,
+          "passing": 0,
+          "seed": 890012,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set2",
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 63,
+          "excess": 64,
+          "missing": false,
+          "passing": 0,
+          "seed": 891010,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set2",
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 62,
+          "excess": 64,
+          "missing": false,
+          "passing": 0,
+          "seed": 891011,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set2",
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 63,
+          "excess": 64,
+          "missing": false,
+          "passing": 0,
+          "seed": 891012,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set3",
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 62,
+          "excess": 64,
+          "missing": false,
+          "passing": 0,
+          "seed": 892010,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set3",
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 63,
+          "excess": 64,
+          "missing": false,
+          "passing": 0,
+          "seed": 892011,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set3",
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 62,
+          "excess": 64,
+          "missing": false,
+          "passing": 0,
+          "seed": 892012,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set4",
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 63,
+          "excess": 64,
+          "missing": false,
+          "passing": 0,
+          "seed": 893010,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set4",
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 63,
+          "excess": 64,
+          "missing": false,
+          "passing": 0,
+          "seed": 893011,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set4",
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 63,
+          "excess": 64,
+          "missing": false,
+          "passing": 0,
+          "seed": 893012,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        }
+      ],
+      "other": 0,
+      "passing": 0,
+      "working": 0
+    },
+    "suffix": {
+      "by_block": {
+        "set1": 0,
+        "set2": 0,
+        "set3": 2,
+        "set4": 0
+      },
+      "fits": [
+        {
+          "block": "set1",
+          "by_group": [
+            6,
+            8,
+            3,
+            2
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 45,
+          "missing": false,
+          "passing": 19,
+          "seed": 890010,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set1",
+          "by_group": [
+            5,
+            8,
+            3,
+            2
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 46,
+          "missing": false,
+          "passing": 18,
+          "seed": 890011,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set1",
+          "by_group": [
+            14,
+            9,
+            8,
+            10
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 23,
+          "missing": false,
+          "passing": 41,
+          "seed": 890012,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set2",
+          "by_group": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "dose_high": 8,
+          "dose_low": 0,
+          "excess": 59,
+          "missing": false,
+          "passing": 4,
+          "seed": 891010,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set2",
+          "by_group": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "dose_high": 12,
+          "dose_low": 0,
+          "excess": 62,
+          "missing": false,
+          "passing": 2,
+          "seed": 891011,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set2",
+          "by_group": [
+            2,
+            2,
+            2,
+            0
+          ],
+          "dose_high": 4,
+          "dose_low": 0,
+          "excess": 57,
+          "missing": false,
+          "passing": 6,
+          "seed": 891012,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set3",
+          "by_group": [
+            15,
+            12,
+            10,
+            11
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 16,
+          "missing": false,
+          "passing": 48,
+          "seed": 892010,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set3",
+          "by_group": [
+            15,
+            13,
+            14,
+            12
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 10,
+          "missing": false,
+          "passing": 54,
+          "seed": 892011,
+          "weak": 0,
+          "working": true,
+          "wrong": []
+        },
+        {
+          "block": "set3",
+          "by_group": [
+            15,
+            13,
+            14,
+            12
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 10,
+          "missing": false,
+          "passing": 54,
+          "seed": 892012,
+          "weak": 0,
+          "working": true,
+          "wrong": []
+        },
+        {
+          "block": "set4",
+          "by_group": [
+            0,
+            0,
+            2,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 62,
+          "missing": false,
+          "passing": 2,
+          "seed": 893010,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set4",
+          "by_group": [
+            2,
+            4,
+            3,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 55,
+          "missing": false,
+          "passing": 9,
+          "seed": 893011,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        },
+        {
+          "block": "set4",
+          "by_group": [
+            2,
+            6,
+            3,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 53,
+          "missing": false,
+          "passing": 11,
+          "seed": 893012,
+          "weak": 0,
+          "working": false,
+          "wrong": []
+        }
+      ],
+      "other": 0,
+      "passing": 268,
+      "working": 2
+    }
+  },
+  "visual": {
+    "counts": {
+      "approved": {
+        "by_block": [
+          15,
+          16,
+          16,
+          16
+        ],
+        "by_group": [
+          15,
+          16,
+          16,
+          16
+        ],
+        "intact": 63,
+        "match": 64,
+        "missing": 0,
+        "passing": 63,
+        "suffix_losses": 16,
+        "suffix_wins": 0,
+        "unknown": 0,
+        "useful": 63,
+        "visible": 64,
+        "working": true
+      },
+      "archive": {
+        "by_block": [
+          13,
+          14,
+          16,
+          13
+        ],
+        "by_group": [
+          13,
+          16,
+          13,
+          14
+        ],
+        "intact": 63,
+        "match": 64,
+        "missing": 0,
+        "passing": 56,
+        "suffix_losses": 10,
+        "suffix_wins": 1,
+        "unknown": 0,
+        "useful": 56,
+        "visible": 57,
+        "working": true
+      },
+      "chart_exact": {
+        "by_block": [
+          11,
+          12,
+          15,
+          12
+        ],
+        "by_group": [
+          12,
+          14,
+          12,
+          12
+        ],
+        "intact": 63,
+        "match": 64,
+        "missing": 0,
+        "passing": 50,
+        "suffix_losses": 6,
+        "suffix_wins": 3,
+        "unknown": 0,
+        "useful": 50,
+        "visible": 51,
+        "working": false
+      },
+      "direct": {
+        "by_block": [
+          12,
+          16,
+          7,
+          13
+        ],
+        "by_group": [
+          12,
+          13,
+          10,
+          13
+        ],
+        "intact": 63,
+        "match": 64,
+        "missing": 0,
+        "passing": 48,
+        "suffix_losses": 6,
+        "suffix_wins": 5,
+        "unknown": 0,
+        "useful": 48,
+        "visible": 49,
+        "working": false
+      },
+      "first16": {
+        "by_block": [
+          0,
+          13,
+          8,
+          0
+        ],
+        "by_group": [
+          6,
+          7,
+          3,
+          5
+        ],
+        "intact": 63,
+        "match": 64,
+        "missing": 0,
+        "passing": 21,
+        "suffix_losses": 1,
+        "suffix_wins": 27,
+        "unknown": 0,
+        "useful": 21,
+        "visible": 21,
+        "working": false
+      },
+      "identity": {
+        "by_block": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "intact": 63,
+        "match": 64,
+        "missing": 0,
+        "passing": 0,
+        "suffix_losses": 0,
+        "suffix_wins": 47,
+        "unknown": 0,
+        "useful": 0,
+        "visible": 0,
+        "working": false
+      },
+      "neutral": {
+        "by_block": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "intact": 63,
+        "match": 64,
+        "missing": 0,
+        "passing": 0,
+        "suffix_losses": 0,
+        "suffix_wins": 47,
+        "unknown": 0,
+        "useful": 0,
+        "visible": 0,
+        "working": false
+      },
+      "suffix": {
+        "by_block": [
+          11,
+          14,
+          9,
+          13
+        ],
+        "by_group": [
+          10,
+          15,
+          11,
+          11
+        ],
+        "intact": 63,
+        "match": 64,
+        "missing": 0,
+        "passing": 47,
+        "suffix_losses": 0,
+        "suffix_wins": 0,
+        "unknown": 0,
+        "useful": 47,
+        "visible": 48,
+        "working": false
+      }
+    },
+    "distinct_pairs": 512
+  }
+}

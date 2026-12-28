@@ -1,0 +1,914 @@
+{
+  "coarse": {
+    "cells": {
+      "null/cyanotype": {
+        "full": {
+          "calibrated": 240,
+          "incomplete": 2,
+          "raw": 225,
+          "spent": 24576
+        },
+        "no_direction": {
+          "calibrated": 228,
+          "incomplete": 2,
+          "raw": 206,
+          "spent": 22016
+        },
+        "random": {
+          "calibrated": 226,
+          "incomplete": 2,
+          "raw": 207,
+          "spent": 22016
+        },
+        "skip": {
+          "calibrated": 230,
+          "incomplete": 2,
+          "raw": 217,
+          "spent": 22016
+        },
+        "threshold": {
+          "calibrated": 237,
+          "incomplete": 2,
+          "raw": 220,
+          "spent": 22551
+        }
+      },
+      "null/prismatic": {
+        "full": {
+          "calibrated": 227,
+          "incomplete": 1,
+          "raw": 220,
+          "spent": 24576
+        },
+        "no_direction": {
+          "calibrated": 210,
+          "incomplete": 1,
+          "raw": 200,
+          "spent": 22016
+        },
+        "random": {
+          "calibrated": 202,
+          "incomplete": 1,
+          "raw": 192,
+          "spent": 22016
+        },
+        "skip": {
+          "calibrated": 217,
+          "incomplete": 1,
+          "raw": 208,
+          "spent": 22016
+        },
+        "threshold": {
+          "calibrated": 219,
+          "incomplete": 1,
+          "raw": 216,
+          "spent": 22734
+        }
+      },
+      "reversal/cyanotype": {
+        "full": {
+          "calibrated": 243,
+          "incomplete": 0,
+          "raw": 226,
+          "spent": 24576
+        },
+        "no_direction": {
+          "calibrated": 238,
+          "incomplete": 0,
+          "raw": 211,
+          "spent": 22016
+        },
+        "random": {
+          "calibrated": 229,
+          "incomplete": 0,
+          "raw": 201,
+          "spent": 22016
+        },
+        "skip": {
+          "calibrated": 237,
+          "incomplete": 0,
+          "raw": 216,
+          "spent": 22016
+        },
+        "threshold": {
+          "calibrated": 241,
+          "incomplete": 0,
+          "raw": 217,
+          "spent": 22535
+        }
+      },
+      "reversal/prismatic": {
+        "full": {
+          "calibrated": 227,
+          "incomplete": 1,
+          "raw": 225,
+          "spent": 24576
+        },
+        "no_direction": {
+          "calibrated": 211,
+          "incomplete": 1,
+          "raw": 204,
+          "spent": 22016
+        },
+        "random": {
+          "calibrated": 211,
+          "incomplete": 1,
+          "raw": 197,
+          "spent": 22016
+        },
+        "skip": {
+          "calibrated": 227,
+          "incomplete": 1,
+          "raw": 222,
+          "spent": 22016
+        },
+        "threshold": {
+          "calibrated": 226,
+          "incomplete": 1,
+          "raw": 221,
+          "spent": 22615
+        }
+      },
+      "scarce/cyanotype": {
+        "full": {
+          "calibrated": 244,
+          "incomplete": 0,
+          "raw": 219,
+          "spent": 24576
+        },
+        "no_direction": {
+          "calibrated": 235,
+          "incomplete": 0,
+          "raw": 210,
+          "spent": 22016
+        },
+        "random": {
+          "calibrated": 227,
+          "incomplete": 0,
+          "raw": 202,
+          "spent": 22016
+        },
+        "skip": {
+          "calibrated": 235,
+          "incomplete": 0,
+          "raw": 217,
+          "spent": 22016
+        },
+        "threshold": {
+          "calibrated": 239,
+          "incomplete": 0,
+          "raw": 217,
+          "spent": 22634
+        }
+      },
+      "scarce/prismatic": {
+        "full": {
+          "calibrated": 232,
+          "incomplete": 0,
+          "raw": 226,
+          "spent": 24576
+        },
+        "no_direction": {
+          "calibrated": 213,
+          "incomplete": 0,
+          "raw": 210,
+          "spent": 22016
+        },
+        "random": {
+          "calibrated": 203,
+          "incomplete": 0,
+          "raw": 191,
+          "spent": 22016
+        },
+        "skip": {
+          "calibrated": 229,
+          "incomplete": 0,
+          "raw": 225,
+          "spent": 22016
+        },
+        "threshold": {
+          "calibrated": 225,
+          "incomplete": 0,
+          "raw": 221,
+          "spent": 22648
+        }
+      },
+      "unmasked/cyanotype": {
+        "full": {
+          "calibrated": 256,
+          "incomplete": 0,
+          "raw": 255,
+          "spent": 24576
+        },
+        "no_direction": {
+          "calibrated": 254,
+          "incomplete": 0,
+          "raw": 253,
+          "spent": 22016
+        },
+        "random": {
+          "calibrated": 254,
+          "incomplete": 0,
+          "raw": 250,
+          "spent": 22016
+        },
+        "skip": {
+          "calibrated": 255,
+          "incomplete": 0,
+          "raw": 253,
+          "spent": 22016
+        },
+        "threshold": {
+          "calibrated": 255,
+          "incomplete": 0,
+          "raw": 252,
+          "spent": 21499
+        }
+      },
+      "unmasked/prismatic": {
+        "full": {
+          "calibrated": 246,
+          "incomplete": 0,
+          "raw": 240,
+          "spent": 24576
+        },
+        "no_direction": {
+          "calibrated": 243,
+          "incomplete": 0,
+          "raw": 234,
+          "spent": 22016
+        },
+        "random": {
+          "calibrated": 245,
+          "incomplete": 0,
+          "raw": 239,
+          "spent": 22016
+        },
+        "skip": {
+          "calibrated": 245,
+          "incomplete": 0,
+          "raw": 241,
+          "spent": 22016
+        },
+        "threshold": {
+          "calibrated": 246,
+          "incomplete": 0,
+          "raw": 243,
+          "spent": 21847
+        }
+      },
+      "weak/cyanotype": {
+        "full": {
+          "calibrated": 246,
+          "incomplete": 0,
+          "raw": 219,
+          "spent": 24576
+        },
+        "no_direction": {
+          "calibrated": 235,
+          "incomplete": 0,
+          "raw": 210,
+          "spent": 22016
+        },
+        "random": {
+          "calibrated": 232,
+          "incomplete": 0,
+          "raw": 211,
+          "spent": 22016
+        },
+        "skip": {
+          "calibrated": 234,
+          "incomplete": 0,
+          "raw": 217,
+          "spent": 22016
+        },
+        "threshold": {
+          "calibrated": 241,
+          "incomplete": 0,
+          "raw": 219,
+          "spent": 22478
+        }
+      },
+      "weak/prismatic": {
+        "full": {
+          "calibrated": 225,
+          "incomplete": 1,
+          "raw": 214,
+          "spent": 24576
+        },
+        "no_direction": {
+          "calibrated": 204,
+          "incomplete": 1,
+          "raw": 194,
+          "spent": 22016
+        },
+        "random": {
+          "calibrated": 205,
+          "incomplete": 1,
+          "raw": 197,
+          "spent": 22016
+        },
+        "skip": {
+          "calibrated": 213,
+          "incomplete": 1,
+          "raw": 208,
+          "spent": 22016
+        },
+        "threshold": {
+          "calibrated": 219,
+          "incomplete": 1,
+          "raw": 210,
+          "spent": 22693
+        }
+      }
+    },
+    "cost_mean": 86.0,
+    "direction_gain": true,
+    "gate": false,
+    "paired": {
+      "difference_pp": -1.758,
+      "interval_pp": [
+        -2.734,
+        -0.82
+      ],
+      "losses": 102,
+      "ties": 2401,
+      "wins": 57
+    },
+    "saving_pct": 10.4167,
+    "skip_vs": {
+      "full": {
+        "calibrated": {
+          "difference_pp": -2.5,
+          "interval_pp": [
+            -3.359,
+            -1.68
+          ],
+          "losses": 93,
+          "ties": 2438,
+          "wins": 29
+        },
+        "raw": {
+          "difference_pp": -1.758,
+          "interval_pp": [
+            -2.734,
+            -0.82
+          ],
+          "losses": 102,
+          "ties": 2401,
+          "wins": 57
+        }
+      },
+      "no_direction": {
+        "calibrated": {
+          "difference_pp": 1.992,
+          "interval_pp": [
+            1.289,
+            2.734
+          ],
+          "losses": 22,
+          "ties": 2465,
+          "wins": 73
+        },
+        "raw": {
+          "difference_pp": 3.594,
+          "interval_pp": [
+            2.734,
+            4.492
+          ],
+          "losses": 24,
+          "ties": 2420,
+          "wins": 116
+        }
+      },
+      "random": {
+        "calibrated": {
+          "difference_pp": 3.438,
+          "interval_pp": [
+            2.461,
+            4.414
+          ],
+          "losses": 42,
+          "ties": 2388,
+          "wins": 130
+        },
+        "raw": {
+          "difference_pp": 5.352,
+          "interval_pp": [
+            4.219,
+            6.523
+          ],
+          "losses": 53,
+          "ties": 2317,
+          "wins": 190
+        }
+      },
+      "threshold": {
+        "calibrated": {
+          "difference_pp": -1.016,
+          "interval_pp": [
+            -1.797,
+            -0.234
+          ],
+          "losses": 67,
+          "ties": 2452,
+          "wins": 41
+        },
+        "raw": {
+          "difference_pp": -0.469,
+          "interval_pp": [
+            -1.445,
+            0.47
+          ],
+          "losses": 86,
+          "ties": 2400,
+          "wins": 74
+        }
+      }
+    },
+    "totals": {
+      "full": {
+        "calibrated": 2386,
+        "raw": 2269,
+        "spent": 245760
+      },
+      "no_direction": {
+        "calibrated": 2271,
+        "raw": 2132,
+        "spent": 220160
+      },
+      "random": {
+        "calibrated": 2234,
+        "raw": 2087,
+        "spent": 220160
+      },
+      "skip": {
+        "calibrated": 2322,
+        "raw": 2224,
+        "spent": 220160
+      },
+      "threshold": {
+        "calibrated": 2348,
+        "raw": 2236,
+        "spent": 224234
+      }
+    },
+    "worst_cell_pp": -4.688
+  },
+  "targeted": {
+    "cells": {
+      "null/cyanotype": {
+        "full": {
+          "calibrated": 253,
+          "incomplete": 2,
+          "raw": 250,
+          "spent": 24576
+        },
+        "no_direction": {
+          "calibrated": 248,
+          "incomplete": 2,
+          "raw": 243,
+          "spent": 22016
+        },
+        "random": {
+          "calibrated": 247,
+          "incomplete": 2,
+          "raw": 239,
+          "spent": 22016
+        },
+        "skip": {
+          "calibrated": 246,
+          "incomplete": 2,
+          "raw": 243,
+          "spent": 22016
+        },
+        "threshold": {
+          "calibrated": 252,
+          "incomplete": 2,
+          "raw": 247,
+          "spent": 22756
+        }
+      },
+      "null/prismatic": {
+        "full": {
+          "calibrated": 251,
+          "incomplete": 1,
+          "raw": 249,
+          "spent": 24576
+        },
+        "no_direction": {
+          "calibrated": 248,
+          "incomplete": 1,
+          "raw": 245,
+          "spent": 22016
+        },
+        "random": {
+          "calibrated": 239,
+          "incomplete": 1,
+          "raw": 235,
+          "spent": 22016
+        },
+        "skip": {
+          "calibrated": 248,
+          "incomplete": 1,
+          "raw": 245,
+          "spent": 22016
+        },
+        "threshold": {
+          "calibrated": 251,
+          "incomplete": 1,
+          "raw": 249,
+          "spent": 22869
+        }
+      },
+      "reversal/cyanotype": {
+        "full": {
+          "calibrated": 254,
+          "incomplete": 0,
+          "raw": 254,
+          "spent": 24576
+        },
+        "no_direction": {
+          "calibrated": 252,
+          "incomplete": 0,
+          "raw": 250,
+          "spent": 22016
+        },
+        "random": {
+          "calibrated": 249,
+          "incomplete": 0,
+          "raw": 244,
+          "spent": 22016
+        },
+        "skip": {
+          "calibrated": 252,
+          "incomplete": 0,
+          "raw": 250,
+          "spent": 22016
+        },
+        "threshold": {
+          "calibrated": 253,
+          "incomplete": 0,
+          "raw": 252,
+          "spent": 22811
+        }
+      },
+      "reversal/prismatic": {
+        "full": {
+          "calibrated": 252,
+          "incomplete": 1,
+          "raw": 251,
+          "spent": 24576
+        },
+        "no_direction": {
+          "calibrated": 249,
+          "incomplete": 1,
+          "raw": 249,
+          "spent": 22016
+        },
+        "random": {
+          "calibrated": 241,
+          "incomplete": 1,
+          "raw": 235,
+          "spent": 22016
+        },
+        "skip": {
+          "calibrated": 250,
+          "incomplete": 1,
+          "raw": 250,
+          "spent": 22016
+        },
+        "threshold": {
+          "calibrated": 252,
+          "incomplete": 1,
+          "raw": 251,
+          "spent": 22799
+        }
+      },
+      "scarce/cyanotype": {
+        "full": {
+          "calibrated": 254,
+          "incomplete": 0,
+          "raw": 250,
+          "spent": 24576
+        },
+        "no_direction": {
+          "calibrated": 250,
+          "incomplete": 0,
+          "raw": 249,
+          "spent": 22016
+        },
+        "random": {
+          "calibrated": 248,
+          "incomplete": 0,
+          "raw": 237,
+          "spent": 22016
+        },
+        "skip": {
+          "calibrated": 250,
+          "incomplete": 0,
+          "raw": 247,
+          "spent": 22016
+        },
+        "threshold": {
+          "calibrated": 254,
+          "incomplete": 0,
+          "raw": 250,
+          "spent": 22844
+        }
+      },
+      "scarce/prismatic": {
+        "full": {
+          "calibrated": 251,
+          "incomplete": 0,
+          "raw": 250,
+          "spent": 24576
+        },
+        "no_direction": {
+          "calibrated": 249,
+          "incomplete": 0,
+          "raw": 248,
+          "spent": 22016
+        },
+        "random": {
+          "calibrated": 235,
+          "incomplete": 0,
+          "raw": 231,
+          "spent": 22016
+        },
+        "skip": {
+          "calibrated": 249,
+          "incomplete": 0,
+          "raw": 248,
+          "spent": 22016
+        },
+        "threshold": {
+          "calibrated": 251,
+          "incomplete": 0,
+          "raw": 250,
+          "spent": 22811
+        }
+      },
+      "unmasked/cyanotype": {
+        "full": {
+          "calibrated": 256,
+          "incomplete": 0,
+          "raw": 256,
+          "spent": 24576
+        },
+        "no_direction": {
+          "calibrated": 256,
+          "incomplete": 0,
+          "raw": 256,
+          "spent": 22016
+        },
+        "random": {
+          "calibrated": 256,
+          "incomplete": 0,
+          "raw": 256,
+          "spent": 22016
+        },
+        "skip": {
+          "calibrated": 256,
+          "incomplete": 0,
+          "raw": 256,
+          "spent": 22016
+        },
+        "threshold": {
+          "calibrated": 256,
+          "incomplete": 0,
+          "raw": 256,
+          "spent": 21794
+        }
+      },
+      "unmasked/prismatic": {
+        "full": {
+          "calibrated": 256,
+          "incomplete": 0,
+          "raw": 256,
+          "spent": 24576
+        },
+        "no_direction": {
+          "calibrated": 256,
+          "incomplete": 0,
+          "raw": 256,
+          "spent": 22016
+        },
+        "random": {
+          "calibrated": 255,
+          "incomplete": 0,
+          "raw": 255,
+          "spent": 22016
+        },
+        "skip": {
+          "calibrated": 256,
+          "incomplete": 0,
+          "raw": 256,
+          "spent": 22016
+        },
+        "threshold": {
+          "calibrated": 256,
+          "incomplete": 0,
+          "raw": 256,
+          "spent": 22102
+        }
+      },
+      "weak/cyanotype": {
+        "full": {
+          "calibrated": 254,
+          "incomplete": 0,
+          "raw": 252,
+          "spent": 24576
+        },
+        "no_direction": {
+          "calibrated": 254,
+          "incomplete": 0,
+          "raw": 252,
+          "spent": 22016
+        },
+        "random": {
+          "calibrated": 249,
+          "incomplete": 0,
+          "raw": 244,
+          "spent": 22016
+        },
+        "skip": {
+          "calibrated": 254,
+          "incomplete": 0,
+          "raw": 252,
+          "spent": 22016
+        },
+        "threshold": {
+          "calibrated": 254,
+          "incomplete": 0,
+          "raw": 249,
+          "spent": 22701
+        }
+      },
+      "weak/prismatic": {
+        "full": {
+          "calibrated": 247,
+          "incomplete": 1,
+          "raw": 247,
+          "spent": 24576
+        },
+        "no_direction": {
+          "calibrated": 241,
+          "incomplete": 1,
+          "raw": 240,
+          "spent": 22016
+        },
+        "random": {
+          "calibrated": 230,
+          "incomplete": 1,
+          "raw": 225,
+          "spent": 22016
+        },
+        "skip": {
+          "calibrated": 240,
+          "incomplete": 1,
+          "raw": 240,
+          "spent": 22016
+        },
+        "threshold": {
+          "calibrated": 247,
+          "incomplete": 1,
+          "raw": 247,
+          "spent": 22838
+        }
+      }
+    },
+    "cost_mean": 86.0,
+    "direction_gain": false,
+    "gate": true,
+    "paired": {
+      "difference_pp": -1.094,
+      "interval_pp": [
+        -1.562,
+        -0.703
+      ],
+      "losses": 30,
+      "ties": 2528,
+      "wins": 2
+    },
+    "saving_pct": 10.4167,
+    "skip_vs": {
+      "full": {
+        "calibrated": {
+          "difference_pp": -1.055,
+          "interval_pp": [
+            -1.445,
+            -0.664
+          ],
+          "losses": 27,
+          "ties": 2533,
+          "wins": 0
+        },
+        "raw": {
+          "difference_pp": -1.094,
+          "interval_pp": [
+            -1.562,
+            -0.703
+          ],
+          "losses": 30,
+          "ties": 2528,
+          "wins": 2
+        }
+      },
+      "no_direction": {
+        "calibrated": {
+          "difference_pp": -0.078,
+          "interval_pp": [
+            -0.312,
+            0.156
+          ],
+          "losses": 6,
+          "ties": 2550,
+          "wins": 4
+        },
+        "raw": {
+          "difference_pp": -0.039,
+          "interval_pp": [
+            -0.352,
+            0.273
+          ],
+          "losses": 8,
+          "ties": 2545,
+          "wins": 7
+        }
+      },
+      "random": {
+        "calibrated": {
+          "difference_pp": 2.031,
+          "interval_pp": [
+            1.445,
+            2.656
+          ],
+          "losses": 7,
+          "ties": 2494,
+          "wins": 59
+        },
+        "raw": {
+          "difference_pp": 3.359,
+          "interval_pp": [
+            2.656,
+            4.141
+          ],
+          "losses": 5,
+          "ties": 2464,
+          "wins": 91
+        }
+      },
+      "threshold": {
+        "calibrated": {
+          "difference_pp": -0.977,
+          "interval_pp": [
+            -1.367,
+            -0.625
+          ],
+          "losses": 25,
+          "ties": 2535,
+          "wins": 0
+        },
+        "raw": {
+          "difference_pp": -0.781,
+          "interval_pp": [
+            -1.211,
+            -0.352
+          ],
+          "losses": 25,
+          "ties": 2530,
+          "wins": 5
+        }
+      }
+    },
+    "totals": {
+      "full": {
+        "calibrated": 2528,
+        "raw": 2515,
+        "spent": 245760
+      },
+      "no_direction": {
+        "calibrated": 2503,
+        "raw": 2488,
+        "spent": 220160
+      },
+      "random": {
+        "calibrated": 2449,
+        "raw": 2401,
+        "spent": 220160
+      },
+      "skip": {
+        "calibrated": 2501,
+        "raw": 2487,
+        "spent": 220160
+      },
+      "threshold": {
+        "calibrated": 2526,
+        "raw": 2507,
+        "spent": 226325
+      }
+    },
+    "worst_cell_pp": -2.734
+  }
+}

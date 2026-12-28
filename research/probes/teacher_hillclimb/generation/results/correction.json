@@ -1,0 +1,524 @@
+{
+  "agreement/balanced": {
+    "beats_both": false,
+    "game_pp": 17.0,
+    "methods": {
+      "all_history": {
+        "both_pp": [
+          -15.65,
+          0.1
+        ],
+        "error_pp": -7.599999999999987,
+        "fixed_pp": [
+          -11.8,
+          -3.4
+        ],
+        "forecast_pp": 24.599999999999987,
+        "within_five": false
+      },
+      "fast": {
+        "both_pp": [
+          -15.3,
+          -6.9
+        ],
+        "error_pp": -11.09999999999999,
+        "fixed_pp": [
+          -15.3,
+          -6.9
+        ],
+        "forecast_pp": 28.09999999999999,
+        "within_five": false
+      },
+      "old_game": {
+        "both_pp": [
+          -13.75,
+          -0.4
+        ],
+        "error_pp": -7.0000000000000036,
+        "fixed_pp": [
+          -10.5,
+          -3.5
+        ],
+        "forecast_pp": 24.000000000000004,
+        "within_five": false
+      },
+      "small_history": {
+        "both_pp": [
+          -29.9,
+          7.5
+        ],
+        "error_pp": -11.09999999999999,
+        "fixed_pp": [
+          -15.3,
+          -6.9
+        ],
+        "forecast_pp": 28.09999999999999,
+        "within_five": false
+      }
+    }
+  },
+  "agreement/breadth": {
+    "beats_both": false,
+    "game_pp": 14.000000000000002,
+    "methods": {
+      "all_history": {
+        "both_pp": [
+          -17.45,
+          -0.649583333
+        ],
+        "error_pp": -9.066666666666666,
+        "fixed_pp": [
+          -13.266666667,
+          -4.966666667
+        ],
+        "forecast_pp": 23.06666666666667,
+        "within_five": false
+      },
+      "fast": {
+        "both_pp": [
+          -15.1,
+          -6.8
+        ],
+        "error_pp": -10.899999999999999,
+        "fixed_pp": [
+          -15.1,
+          -6.8
+        ],
+        "forecast_pp": 24.9,
+        "within_five": false
+      },
+      "old_game": {
+        "both_pp": [
+          -11.63375,
+          2.067083333
+        ],
+        "error_pp": -4.833333333333334,
+        "fixed_pp": [
+          -8.433333333,
+          -1.233333333
+        ],
+        "forecast_pp": 18.833333333333336,
+        "within_five": false
+      },
+      "small_history": {
+        "both_pp": [
+          -24.8,
+          7.2025
+        ],
+        "error_pp": -8.399999999999997,
+        "fixed_pp": [
+          -12.6,
+          -4.3
+        ],
+        "forecast_pp": 22.4,
+        "within_five": false
+      }
+    }
+  },
+  "breadth/balanced": {
+    "beats_both": false,
+    "game_pp": 3.0,
+    "methods": {
+      "all_history": {
+        "both_pp": [
+          -6.600416667,
+          9.650833333
+        ],
+        "error_pp": 1.46666666666668,
+        "fixed_pp": [
+          -2.333333333,
+          5.366666667
+        ],
+        "forecast_pp": 1.53333333333332,
+        "within_five": false
+      },
+      "fast": {
+        "both_pp": [
+          -4.0,
+          3.7
+        ],
+        "error_pp": -0.19999999999999185,
+        "fixed_pp": [
+          -4.0,
+          3.7
+        ],
+        "forecast_pp": 3.1999999999999917,
+        "within_five": true
+      },
+      "old_game": {
+        "both_pp": [
+          -8.633333333,
+          4.333333333
+        ],
+        "error_pp": -2.166666666666667,
+        "fixed_pp": [
+          -5.266666667,
+          0.933333333
+        ],
+        "forecast_pp": 5.166666666666667,
+        "within_five": false
+      },
+      "small_history": {
+        "both_pp": [
+          -21.7,
+          16.9
+        ],
+        "error_pp": -2.699999999999994,
+        "fixed_pp": [
+          -6.5,
+          1.2
+        ],
+        "forecast_pp": 5.699999999999994,
+        "within_five": false
+      }
+    }
+  },
+  "full/agreement": {
+    "beats_both": false,
+    "game_pp": 61.3,
+    "methods": {
+      "all_history": {
+        "both_pp": [
+          0.4125,
+          12.6375
+        ],
+        "error_pp": 6.412499999999999,
+        "fixed_pp": [
+          3.3125,
+          9.6125
+        ],
+        "forecast_pp": 54.8875,
+        "within_five": false
+      },
+      "fast": {
+        "both_pp": [
+          54.0,
+          60.3
+        ],
+        "error_pp": 57.099999999999994,
+        "fixed_pp": [
+          54.0,
+          60.3
+        ],
+        "forecast_pp": 4.200000000000004,
+        "within_five": false
+      },
+      "old_game": {
+        "both_pp": [
+          0.275,
+          12.1625
+        ],
+        "error_pp": 6.174999999999997,
+        "fixed_pp": [
+          3.075,
+          9.175
+        ],
+        "forecast_pp": 55.125,
+        "within_five": false
+      },
+      "small_history": {
+        "both_pp": [
+          -3.4,
+          27.8
+        ],
+        "error_pp": 12.099999999999989,
+        "fixed_pp": [
+          9.0,
+          15.3
+        ],
+        "forecast_pp": 49.20000000000001,
+        "within_five": false
+      }
+    }
+  },
+  "full/balanced": {
+    "beats_both": false,
+    "game_pp": 78.3,
+    "methods": {
+      "all_history": {
+        "both_pp": [
+          -7.0125,
+          4.7125
+        ],
+        "error_pp": -1.1874999999999747,
+        "fixed_pp": [
+          -4.2875,
+          1.9125
+        ],
+        "forecast_pp": 79.48749999999998,
+        "within_five": false
+      },
+      "fast": {
+        "both_pp": [
+          42.9,
+          49.1
+        ],
+        "error_pp": 46.00000000000001,
+        "fixed_pp": [
+          42.9,
+          49.1
+        ],
+        "forecast_pp": 32.3,
+        "within_five": false
+      },
+      "old_game": {
+        "both_pp": [
+          -5.5875,
+          4.1125
+        ],
+        "error_pp": -0.824999999999998,
+        "fixed_pp": [
+          -3.525,
+          1.775
+        ],
+        "forecast_pp": 79.125,
+        "within_five": false
+      },
+      "small_history": {
+        "both_pp": [
+          -14.4025,
+          16.6
+        ],
+        "error_pp": 1.0000000000000009,
+        "fixed_pp": [
+          -2.1,
+          4.1
+        ],
+        "forecast_pp": 77.3,
+        "within_five": false
+      }
+    }
+  },
+  "reference/full": {
+    "beats_both": false,
+    "game_pp": 0.7000000000000001,
+    "methods": {
+      "all_history": {
+        "both_pp": [
+          -1.3875,
+          4.3253125
+        ],
+        "error_pp": 1.4750000000000034,
+        "fixed_pp": [
+          -0.025,
+          3.075
+        ],
+        "forecast_pp": -0.7750000000000035,
+        "within_five": true
+      },
+      "fast": {
+        "both_pp": [
+          0.6,
+          3.7
+        ],
+        "error_pp": 2.100000000000001,
+        "fixed_pp": [
+          0.6,
+          3.7
+        ],
+        "forecast_pp": -1.4000000000000012,
+        "within_five": true
+      },
+      "old_game": {
+        "both_pp": [
+          -2.7503125,
+          2.9
+        ],
+        "error_pp": 0.07500000000000223,
+        "fixed_pp": [
+          -1.325,
+          1.575
+        ],
+        "forecast_pp": 0.6249999999999978,
+        "within_five": true
+      },
+      "small_history": {
+        "both_pp": [
+          -3.4,
+          13.0
+        ],
+        "error_pp": 4.600000000000003,
+        "fixed_pp": [
+          3.1,
+          6.2
+        ],
+        "forecast_pp": -3.9000000000000035,
+        "within_five": false
+      }
+    }
+  },
+  "small/balanced": {
+    "beats_both": false,
+    "game_pp": 79.2,
+    "methods": {
+      "all_history": {
+        "both_pp": [
+          -4.5,
+          7.1
+        ],
+        "error_pp": 1.2875000000000192,
+        "fixed_pp": [
+          -1.9125,
+          4.3875
+        ],
+        "forecast_pp": 77.91249999999998,
+        "within_five": false
+      },
+      "fast": {
+        "both_pp": [
+          45.9,
+          52.2
+        ],
+        "error_pp": 49.10000000000001,
+        "fixed_pp": [
+          45.9,
+          52.2
+        ],
+        "forecast_pp": 30.099999999999994,
+        "within_five": false
+      },
+      "old_game": {
+        "both_pp": [
+          -5.1625,
+          4.075
+        ],
+        "error_pp": -0.5499999999999949,
+        "fixed_pp": [
+          -3.05,
+          1.95
+        ],
+        "forecast_pp": 79.75,
+        "within_five": false
+      },
+      "small_history": {
+        "both_pp": [
+          -9.2,
+          22.9
+        ],
+        "error_pp": 6.600000000000006,
+        "fixed_pp": [
+          3.4,
+          9.7
+        ],
+        "forecast_pp": 72.6,
+        "within_five": false
+      }
+    }
+  },
+  "small/full": {
+    "beats_both": false,
+    "game_pp": 0.8999999999999999,
+    "methods": {
+      "all_history": {
+        "both_pp": [
+          -0.4003125,
+          5.3625
+        ],
+        "error_pp": 2.475000000000004,
+        "fixed_pp": [
+          1.075,
+          4.075
+        ],
+        "forecast_pp": -1.5750000000000042,
+        "within_five": false
+      },
+      "fast": {
+        "both_pp": [
+          1.7,
+          4.7
+        ],
+        "error_pp": 3.100000000000002,
+        "fixed_pp": [
+          1.7,
+          4.7
+        ],
+        "forecast_pp": -2.200000000000002,
+        "within_five": true
+      },
+      "old_game": {
+        "both_pp": [
+          -2.5875,
+          3.1875
+        ],
+        "error_pp": 0.27500000000000213,
+        "fixed_pp": [
+          -1.225,
+          1.775
+        ],
+        "forecast_pp": 0.6249999999999978,
+        "within_five": true
+      },
+      "small_history": {
+        "both_pp": [
+          -2.4,
+          14.0
+        ],
+        "error_pp": 5.600000000000005,
+        "fixed_pp": [
+          4.2,
+          7.2
+        ],
+        "forecast_pp": -4.700000000000005,
+        "within_five": false
+      }
+    }
+  },
+  "small/reference": {
+    "beats_both": false,
+    "game_pp": 0.2,
+    "methods": {
+      "all_history": {
+        "both_pp": [
+          -0.3,
+          2.4
+        ],
+        "error_pp": 1.0000000000000007,
+        "fixed_pp": [
+          -0.3,
+          2.4
+        ],
+        "forecast_pp": -0.8000000000000007,
+        "within_five": true
+      },
+      "fast": {
+        "both_pp": [
+          -0.3,
+          2.4
+        ],
+        "error_pp": 1.0000000000000007,
+        "fixed_pp": [
+          -0.3,
+          2.4
+        ],
+        "forecast_pp": -0.8000000000000007,
+        "within_five": true
+      },
+      "old_game": {
+        "both_pp": [
+          -1.1,
+          1.5
+        ],
+        "error_pp": 0.2,
+        "fixed_pp": [
+          -1.1,
+          1.5
+        ],
+        "forecast_pp": 0.0,
+        "within_five": true
+      },
+      "small_history": {
+        "both_pp": [
+          -0.3,
+          2.4
+        ],
+        "error_pp": 1.0000000000000007,
+        "fixed_pp": [
+          -0.3,
+          2.4
+        ],
+        "forecast_pp": -0.8000000000000007,
+        "within_five": true
+      }
+    }
+  }
+}

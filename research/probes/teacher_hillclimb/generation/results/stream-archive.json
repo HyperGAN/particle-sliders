@@ -1,0 +1,507 @@
+{
+  "cyanotype": {
+    "approved": 6,
+    "available": 25,
+    "filled_and_six_approvals": 512,
+    "minimum_immediate": 99,
+    "policies": {
+      "entire": {
+        "orders": 1,
+        "sha256": "e232b71261e66a5b0f9a37f4f5427c148e9a3b8f9d65a01308ff6da5105e5c9f",
+        "sums": {
+          "all/chosen": 2,
+          "all/rank": 1,
+          "all/rank_perfect": 0,
+          "all/review": 3,
+          "all/review_perfect": 0,
+          "all/reviewed": 3,
+          "checks": 35,
+          "complete": 1,
+          "renders": 221,
+          "slots": 16,
+          "starts": 59,
+          "valid/chosen": 6,
+          "valid/rank": 4,
+          "valid/rank_perfect": 0,
+          "valid/review": 6,
+          "valid/review_perfect": 1,
+          "valid/reviewed": 7
+        }
+      },
+      "fill": {
+        "orders": 512,
+        "sha256": "b3e4ccd1c485a6c62ede1c47140e712d9607cd10d4e1efef5bac240a8d5f5165",
+        "sums": {
+          "all/chosen": 800,
+          "all/rank": 330,
+          "all/rank_perfect": 0,
+          "all/review": 800,
+          "all/review_perfect": 0,
+          "all/reviewed": 800,
+          "checks": 8192,
+          "complete": 512,
+          "renders": 63365,
+          "slots": 8192,
+          "starts": 26612,
+          "valid/chosen": 2155,
+          "valid/rank": 1164,
+          "valid/rank_perfect": 0,
+          "valid/review": 1873,
+          "valid/review_perfect": 11,
+          "valid/reviewed": 2155
+        }
+      },
+      "seek": {
+        "orders": 512,
+        "sha256": "1e776a8daf1ea5405bb816e4053013051a5f06fa04a35faa35c6e6decf4066c0",
+        "sums": {
+          "all/chosen": 1039,
+          "all/rank": 512,
+          "all/rank_perfect": 0,
+          "all/review": 1536,
+          "all/review_perfect": 0,
+          "all/reviewed": 1536,
+          "checks": 15517,
+          "complete": 512,
+          "renders": 97441,
+          "slots": 8192,
+          "starts": 30128,
+          "valid/chosen": 3049,
+          "valid/rank": 1983,
+          "valid/rank_perfect": 0,
+          "valid/review": 3072,
+          "valid/review_perfect": 512,
+          "valid/reviewed": 3546
+        }
+      },
+      "stop": {
+        "orders": 512,
+        "sha256": "028ec5b8ab86d34dc9ee5b8f4e5803a8a92114a88d4bacb7f75abf971567fb7c",
+        "sums": {
+          "all/chosen": 0,
+          "all/rank": 0,
+          "all/rank_perfect": 0,
+          "all/review": 0,
+          "all/review_perfect": 0,
+          "all/reviewed": 0,
+          "checks": 6014,
+          "complete": 0,
+          "renders": 42325,
+          "slots": 6014,
+          "starts": 16384,
+          "valid/chosen": 0,
+          "valid/rank": 0,
+          "valid/rank_perfect": 0,
+          "valid/review": 0,
+          "valid/review_perfect": 0,
+          "valid/reviewed": 0
+        }
+      }
+    },
+    "possible_at_32": 14
+  },
+  "gravity": {
+    "approved": 7,
+    "available": 20,
+    "filled_and_six_approvals": 512,
+    "minimum_immediate": 106,
+    "policies": {
+      "entire": {
+        "orders": 1,
+        "sha256": "b1f57ac1b9e24d2231e2543cfe026c86cd1b2ba413cf5d7c4d6631f447073cb8",
+        "sums": {
+          "all/chosen": 6,
+          "all/rank": 5,
+          "all/rank_perfect": 0,
+          "all/review": 4,
+          "all/review_perfect": 0,
+          "all/reviewed": 6,
+          "checks": 32,
+          "complete": 1,
+          "renders": 158,
+          "slots": 16,
+          "starts": 59,
+          "valid/chosen": 8,
+          "valid/rank": 6,
+          "valid/rank_perfect": 1,
+          "valid/review": 5,
+          "valid/review_perfect": 0,
+          "valid/reviewed": 8
+        }
+      },
+      "fill": {
+        "orders": 512,
+        "sha256": "44305cc6b77202854766dfdd1ecf9c91a0f5410586183673cd56a3c99e5912f9",
+        "sums": {
+          "all/chosen": 1964,
+          "all/rank": 1774,
+          "all/rank_perfect": 1,
+          "all/review": 1883,
+          "all/review_perfect": 2,
+          "all/reviewed": 1964,
+          "checks": 8192,
+          "complete": 512,
+          "renders": 58872,
+          "slots": 8192,
+          "starts": 30202,
+          "valid/chosen": 2513,
+          "valid/rank": 2218,
+          "valid/rank_perfect": 36,
+          "valid/review": 2350,
+          "valid/review_perfect": 83,
+          "valid/reviewed": 2513
+        }
+      },
+      "seek": {
+        "orders": 512,
+        "sha256": "9fef16aefc38f59f823c6bd375e997fb8eeff06c7e7c59879754aa3b1de8d55f",
+        "sums": {
+          "all/chosen": 2601,
+          "all/rank": 2189,
+          "all/rank_perfect": 3,
+          "all/review": 2209,
+          "all/review_perfect": 0,
+          "all/reviewed": 2601,
+          "checks": 10431,
+          "complete": 512,
+          "renders": 65093,
+          "slots": 8192,
+          "starts": 30208,
+          "valid/chosen": 3315,
+          "valid/rank": 2606,
+          "valid/rank_perfect": 96,
+          "valid/review": 2586,
+          "valid/review_perfect": 127,
+          "valid/reviewed": 3315
+        }
+      },
+      "stop": {
+        "orders": 512,
+        "sha256": "36c6b99bb2a72c39bddbecae55d360dbe461739631043bc06f11193516431a75",
+        "sums": {
+          "all/chosen": 0,
+          "all/rank": 0,
+          "all/rank_perfect": 0,
+          "all/review": 0,
+          "all/review_perfect": 0,
+          "all/reviewed": 0,
+          "checks": 2714,
+          "complete": 0,
+          "renders": 30770,
+          "slots": 2714,
+          "starts": 16384,
+          "valid/chosen": 0,
+          "valid/rank": 0,
+          "valid/rank_perfect": 0,
+          "valid/review": 0,
+          "valid/review_perfect": 0,
+          "valid/reviewed": 0
+        }
+      }
+    },
+    "possible_at_32": 6
+  },
+  "iris": {
+    "approved": 3,
+    "available": 31,
+    "filled_and_six_approvals": 0,
+    "minimum_immediate": 113,
+    "policies": {
+      "entire": {
+        "orders": 1,
+        "sha256": "dae8c1db99a993b0bd4604d94e5b2e424e63fbc7f132fbd1aef65bb8cfae2317",
+        "sums": {
+          "all/chosen": 3,
+          "all/rank": 3,
+          "all/rank_perfect": 0,
+          "all/review": 2,
+          "all/review_perfect": 0,
+          "all/reviewed": 3,
+          "checks": 58,
+          "complete": 1,
+          "renders": 233,
+          "slots": 16,
+          "starts": 59,
+          "valid/chosen": 2,
+          "valid/rank": 2,
+          "valid/rank_perfect": 0,
+          "valid/review": 2,
+          "valid/review_perfect": 0,
+          "valid/reviewed": 2
+        }
+      },
+      "fill": {
+        "orders": 512,
+        "sha256": "3bb50aaff8c40bb9eab3d77dbc5a8c7404d62009e63625fb44d8dcbc23b2adae",
+        "sums": {
+          "all/chosen": 552,
+          "all/rank": 552,
+          "all/rank_perfect": 0,
+          "all/review": 552,
+          "all/review_perfect": 0,
+          "all/reviewed": 552,
+          "checks": 8192,
+          "complete": 512,
+          "renders": 55392,
+          "slots": 8192,
+          "starts": 21898,
+          "valid/chosen": 330,
+          "valid/rank": 330,
+          "valid/rank_perfect": 0,
+          "valid/review": 330,
+          "valid/review_perfect": 0,
+          "valid/reviewed": 330
+        }
+      },
+      "seek": {
+        "orders": 512,
+        "sha256": "3a4c8caad728075e746326ffa592b2ead2d9ad5ec8ee6470b4e5137b3aa1eb74",
+        "sums": {
+          "all/chosen": 1307,
+          "all/rank": 1307,
+          "all/rank_perfect": 0,
+          "all/review": 795,
+          "all/review_perfect": 0,
+          "all/reviewed": 1307,
+          "checks": 28070,
+          "complete": 512,
+          "renders": 117400,
+          "slots": 8192,
+          "starts": 30208,
+          "valid/chosen": 1024,
+          "valid/rank": 1024,
+          "valid/rank_perfect": 0,
+          "valid/review": 1024,
+          "valid/review_perfect": 0,
+          "valid/reviewed": 1024
+        }
+      },
+      "stop": {
+        "orders": 512,
+        "sha256": "72a57f6691a948dca4e1062f895fb0da0ee930c663e6eaf8c5712a721fcf9757",
+        "sums": {
+          "all/chosen": 0,
+          "all/rank": 0,
+          "all/rank_perfect": 0,
+          "all/review": 0,
+          "all/review_perfect": 0,
+          "all/reviewed": 0,
+          "checks": 5625,
+          "complete": 0,
+          "renders": 44364,
+          "slots": 5625,
+          "starts": 16384,
+          "valid/chosen": 0,
+          "valid/rank": 0,
+          "valid/rank_perfect": 0,
+          "valid/review": 0,
+          "valid/review_perfect": 0,
+          "valid/reviewed": 0
+        }
+      }
+    },
+    "possible_at_32": 13
+  },
+  "prismatic": {
+    "approved": 3,
+    "available": 19,
+    "filled_and_six_approvals": 0,
+    "minimum_immediate": 91,
+    "policies": {
+      "entire": {
+        "orders": 1,
+        "sha256": "1ef964e5a89475a09d240026371780ed3144332fe2b0959202c68409d14aea0d",
+        "sums": {
+          "all/chosen": 0,
+          "all/rank": 0,
+          "all/rank_perfect": 0,
+          "all/review": 0,
+          "all/review_perfect": 0,
+          "all/reviewed": 0,
+          "checks": 26,
+          "complete": 1,
+          "renders": 143,
+          "slots": 16,
+          "starts": 41,
+          "valid/chosen": 6,
+          "valid/rank": 2,
+          "valid/rank_perfect": 0,
+          "valid/review": 3,
+          "valid/review_perfect": 0,
+          "valid/reviewed": 6
+        }
+      },
+      "fill": {
+        "orders": 512,
+        "sha256": "022488021ddcf1597d2b568b8abc1efbbd733d3520a86d7b4cb083cc64555bcf",
+        "sums": {
+          "all/chosen": 359,
+          "all/rank": 359,
+          "all/rank_perfect": 0,
+          "all/review": 359,
+          "all/review_perfect": 0,
+          "all/reviewed": 359,
+          "checks": 8192,
+          "complete": 512,
+          "renders": 54745,
+          "slots": 8192,
+          "starts": 20985,
+          "valid/chosen": 2290,
+          "valid/rank": 938,
+          "valid/rank_perfect": 0,
+          "valid/review": 1432,
+          "valid/review_perfect": 0,
+          "valid/reviewed": 2290
+        }
+      },
+      "seek": {
+        "orders": 512,
+        "sha256": "db18e96ac9305bb8c397487c8cd3d68c26bd7f2f0feacb2a0bbd8f121aa8bd2b",
+        "sums": {
+          "all/chosen": 359,
+          "all/rank": 359,
+          "all/rank_perfect": 0,
+          "all/review": 359,
+          "all/review_perfect": 0,
+          "all/reviewed": 359,
+          "checks": 12288,
+          "complete": 512,
+          "renders": 71164,
+          "slots": 8192,
+          "starts": 20992,
+          "valid/chosen": 3072,
+          "valid/rank": 1024,
+          "valid/rank_perfect": 0,
+          "valid/review": 1536,
+          "valid/review_perfect": 0,
+          "valid/reviewed": 3072
+        }
+      },
+      "stop": {
+        "orders": 512,
+        "sha256": "edb268f5abaaa9a62cd254e22c7a69e6dd518770828b5c471a610a61912f791e",
+        "sums": {
+          "all/chosen": 0,
+          "all/rank": 0,
+          "all/rank_perfect": 0,
+          "all/review": 0,
+          "all/review_perfect": 0,
+          "all/reviewed": 0,
+          "checks": 5262,
+          "complete": 0,
+          "renders": 38711,
+          "slots": 5262,
+          "starts": 16384,
+          "valid/chosen": 0,
+          "valid/rank": 0,
+          "valid/rank_perfect": 0,
+          "valid/review": 0,
+          "valid/review_perfect": 0,
+          "valid/reviewed": 0
+        }
+      }
+    },
+    "possible_at_32": 13
+  },
+  "sunlight": {
+    "approved": 15,
+    "available": 46,
+    "filled_and_six_approvals": 512,
+    "minimum_immediate": 39,
+    "policies": {
+      "entire": {
+        "orders": 1,
+        "sha256": "e68a3905820e08a9f391cf0f2dd7e647acdc247c0b4bfe65b6ef0fd81ce91954",
+        "sums": {
+          "all/chosen": 11,
+          "all/rank": 6,
+          "all/rank_perfect": 1,
+          "all/review": 6,
+          "all/review_perfect": 1,
+          "all/reviewed": 14,
+          "checks": 85,
+          "complete": 1,
+          "renders": 226,
+          "slots": 16,
+          "starts": 61,
+          "valid/chosen": 11,
+          "valid/rank": 6,
+          "valid/rank_perfect": 1,
+          "valid/review": 6,
+          "valid/review_perfect": 1,
+          "valid/reviewed": 13
+        }
+      },
+      "fill": {
+        "orders": 512,
+        "sha256": "1329d39ba79af7abdece3f3b05875191428659cd00823f482ae18681efff3e27",
+        "sums": {
+          "all/chosen": 3031,
+          "all/rank": 2176,
+          "all/rank_perfect": 33,
+          "all/review": 2465,
+          "all/review_perfect": 130,
+          "all/reviewed": 3031,
+          "checks": 8192,
+          "complete": 512,
+          "renders": 30728,
+          "slots": 8192,
+          "starts": 15806,
+          "valid/chosen": 2618,
+          "valid/rank": 1977,
+          "valid/rank_perfect": 15,
+          "valid/review": 2287,
+          "valid/review_perfect": 80,
+          "valid/reviewed": 2618
+        }
+      },
+      "seek": {
+        "orders": 512,
+        "sha256": "93821e5fb8435bcfdf5f68c056aa3e150274f169e34c367a775227eca9f265d2",
+        "sums": {
+          "all/chosen": 3573,
+          "all/rank": 2253,
+          "all/rank_perfect": 38,
+          "all/review": 2663,
+          "all/review_perfect": 191,
+          "all/reviewed": 3588,
+          "checks": 10459,
+          "complete": 512,
+          "renders": 39645,
+          "slots": 8192,
+          "starts": 20248,
+          "valid/chosen": 3085,
+          "valid/rank": 2168,
+          "valid/rank_perfect": 21,
+          "valid/review": 2456,
+          "valid/review_perfect": 112,
+          "valid/reviewed": 3102
+        }
+      },
+      "stop": {
+        "orders": 512,
+        "sha256": "1329d39ba79af7abdece3f3b05875191428659cd00823f482ae18681efff3e27",
+        "sums": {
+          "all/chosen": 3031,
+          "all/rank": 2176,
+          "all/rank_perfect": 33,
+          "all/review": 2465,
+          "all/review_perfect": 130,
+          "all/reviewed": 3031,
+          "checks": 8192,
+          "complete": 512,
+          "renders": 30728,
+          "slots": 8192,
+          "starts": 15806,
+          "valid/chosen": 2618,
+          "valid/rank": 1977,
+          "valid/rank_perfect": 15,
+          "valid/review": 2287,
+          "valid/review_perfect": 80,
+          "valid/reviewed": 2618
+        }
+      }
+    },
+    "possible_at_32": 24
+  }
+}

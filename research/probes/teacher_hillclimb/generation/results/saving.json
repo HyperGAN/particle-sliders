@@ -1,0 +1,1222 @@
+{
+  "requests_per_reader": 320,
+  "trace": [
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17917,
+          "raw": 275,
+          "spent": 30720
+        },
+        "targeted": {
+          "passing": 20262,
+          "raw": 315,
+          "spent": 30720
+        }
+      },
+      "rule": null
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 14441,
+          "raw": 215,
+          "spent": 23173
+        },
+        "targeted": {
+          "passing": 17238,
+          "raw": 261,
+          "spent": 23173
+        }
+      },
+      "rule": {
+        "grade": 0.0,
+        "matched": 0.5,
+        "on": 0.0
+      }
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 15963,
+          "raw": 240,
+          "spent": 25688
+        },
+        "targeted": {
+          "passing": 19022,
+          "raw": 293,
+          "spent": 25688
+        }
+      },
+      "rule": {
+        "grade": 0.0,
+        "matched": 0.5,
+        "on": 0.5
+      }
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 17335,
+          "raw": 265,
+          "spent": 28426
+        },
+        "targeted": {
+          "passing": 19959,
+          "raw": 309,
+          "spent": 28426
+        }
+      },
+      "rule": {
+        "grade": 0.0,
+        "matched": 0.5,
+        "on": 0.75
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17892,
+          "raw": 273,
+          "spent": 29562
+        },
+        "targeted": {
+          "passing": 20201,
+          "raw": 315,
+          "spent": 29562
+        }
+      },
+      "rule": {
+        "grade": 0.0,
+        "matched": 0.5,
+        "on": 0.9
+      }
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 16051,
+          "raw": 245,
+          "spent": 24115
+        },
+        "targeted": {
+          "passing": 18525,
+          "raw": 285,
+          "spent": 24115
+        }
+      },
+      "rule": {
+        "grade": 0.0,
+        "matched": 0.75,
+        "on": 0.0
+      }
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 17018,
+          "raw": 261,
+          "spent": 26318
+        },
+        "targeted": {
+          "passing": 19529,
+          "raw": 303,
+          "spent": 26318
+        }
+      },
+      "rule": {
+        "grade": 0.0,
+        "matched": 0.75,
+        "on": 0.5
+      }
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 17561,
+          "raw": 267,
+          "spent": 28663
+        },
+        "targeted": {
+          "passing": 19975,
+          "raw": 310,
+          "spent": 28663
+        }
+      },
+      "rule": {
+        "grade": 0.0,
+        "matched": 0.75,
+        "on": 0.75
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17941,
+          "raw": 273,
+          "spent": 29662
+        },
+        "targeted": {
+          "passing": 20201,
+          "raw": 315,
+          "spent": 29662
+        }
+      },
+      "rule": {
+        "grade": 0.0,
+        "matched": 0.75,
+        "on": 0.9
+      }
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 17033,
+          "raw": 259,
+          "spent": 26367
+        },
+        "targeted": {
+          "passing": 19758,
+          "raw": 307,
+          "spent": 26367
+        }
+      },
+      "rule": {
+        "grade": 0.0,
+        "matched": 0.85,
+        "on": 0.0
+      }
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 17467,
+          "raw": 265,
+          "spent": 27833
+        },
+        "targeted": {
+          "passing": 19980,
+          "raw": 310,
+          "spent": 27833
+        }
+      },
+      "rule": {
+        "grade": 0.0,
+        "matched": 0.85,
+        "on": 0.5
+      }
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 17727,
+          "raw": 270,
+          "spent": 29335
+        },
+        "targeted": {
+          "passing": 20134,
+          "raw": 313,
+          "spent": 29335
+        }
+      },
+      "rule": {
+        "grade": 0.0,
+        "matched": 0.85,
+        "on": 0.75
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17916,
+          "raw": 275,
+          "spent": 29994
+        },
+        "targeted": {
+          "passing": 20264,
+          "raw": 316,
+          "spent": 29994
+        }
+      },
+      "rule": {
+        "grade": 0.0,
+        "matched": 0.85,
+        "on": 0.9
+      }
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 17847,
+          "raw": 274,
+          "spent": 27818
+        },
+        "targeted": {
+          "passing": 20042,
+          "raw": 311,
+          "spent": 27818
+        }
+      },
+      "rule": {
+        "grade": 0.0,
+        "matched": 0.9,
+        "on": 0.0
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17913,
+          "raw": 276,
+          "spent": 28801
+        },
+        "targeted": {
+          "passing": 20139,
+          "raw": 313,
+          "spent": 28801
+        }
+      },
+      "rule": {
+        "grade": 0.0,
+        "matched": 0.9,
+        "on": 0.5
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17833,
+          "raw": 272,
+          "spent": 29777
+        },
+        "targeted": {
+          "passing": 20262,
+          "raw": 315,
+          "spent": 29777
+        }
+      },
+      "rule": {
+        "grade": 0.0,
+        "matched": 0.9,
+        "on": 0.75
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17916,
+          "raw": 275,
+          "spent": 30221
+        },
+        "targeted": {
+          "passing": 20264,
+          "raw": 316,
+          "spent": 30221
+        }
+      },
+      "rule": {
+        "grade": 0.0,
+        "matched": 0.9,
+        "on": 0.9
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17991,
+          "raw": 276,
+          "spent": 29192
+        },
+        "targeted": {
+          "passing": 20187,
+          "raw": 314,
+          "spent": 29192
+        }
+      },
+      "rule": {
+        "grade": 0.0,
+        "matched": 0.95,
+        "on": 0.0
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17911,
+          "raw": 276,
+          "spent": 29713
+        },
+        "targeted": {
+          "passing": 20216,
+          "raw": 315,
+          "spent": 29713
+        }
+      },
+      "rule": {
+        "grade": 0.0,
+        "matched": 0.95,
+        "on": 0.5
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17906,
+          "raw": 274,
+          "spent": 30205
+        },
+        "targeted": {
+          "passing": 20264,
+          "raw": 316,
+          "spent": 30205
+        }
+      },
+      "rule": {
+        "grade": 0.0,
+        "matched": 0.95,
+        "on": 0.75
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17917,
+          "raw": 275,
+          "spent": 30443
+        },
+        "targeted": {
+          "passing": 20264,
+          "raw": 316,
+          "spent": 30443
+        }
+      },
+      "rule": {
+        "grade": 0.0,
+        "matched": 0.95,
+        "on": 0.9
+      }
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 14777,
+          "raw": 221,
+          "spent": 23460
+        },
+        "targeted": {
+          "passing": 19866,
+          "raw": 308,
+          "spent": 25266
+        }
+      },
+      "rule": {
+        "grade": 0.5,
+        "matched": 0.5,
+        "on": 0.0
+      }
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 15963,
+          "raw": 240,
+          "spent": 25688
+        },
+        "targeted": {
+          "passing": 19919,
+          "raw": 310,
+          "spent": 26902
+        }
+      },
+      "rule": {
+        "grade": 0.5,
+        "matched": 0.5,
+        "on": 0.5
+      }
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 17335,
+          "raw": 265,
+          "spent": 28426
+        },
+        "targeted": {
+          "passing": 20198,
+          "raw": 313,
+          "spent": 28744
+        }
+      },
+      "rule": {
+        "grade": 0.5,
+        "matched": 0.5,
+        "on": 0.75
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17892,
+          "raw": 273,
+          "spent": 29562
+        },
+        "targeted": {
+          "passing": 20209,
+          "raw": 315,
+          "spent": 29642
+        }
+      },
+      "rule": {
+        "grade": 0.5,
+        "matched": 0.5,
+        "on": 0.9
+      }
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 16303,
+          "raw": 250,
+          "spent": 24365
+        },
+        "targeted": {
+          "passing": 19863,
+          "raw": 309,
+          "spent": 25664
+        }
+      },
+      "rule": {
+        "grade": 0.5,
+        "matched": 0.75,
+        "on": 0.0
+      }
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 17018,
+          "raw": 261,
+          "spent": 26318
+        },
+        "targeted": {
+          "passing": 19977,
+          "raw": 312,
+          "spent": 27194
+        }
+      },
+      "rule": {
+        "grade": 0.5,
+        "matched": 0.75,
+        "on": 0.5
+      }
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 17561,
+          "raw": 267,
+          "spent": 28663
+        },
+        "targeted": {
+          "passing": 20200,
+          "raw": 313,
+          "spent": 28890
+        }
+      },
+      "rule": {
+        "grade": 0.5,
+        "matched": 0.75,
+        "on": 0.75
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17941,
+          "raw": 273,
+          "spent": 29662
+        },
+        "targeted": {
+          "passing": 20209,
+          "raw": 315,
+          "spent": 29714
+        }
+      },
+      "rule": {
+        "grade": 0.5,
+        "matched": 0.75,
+        "on": 0.9
+      }
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 17246,
+          "raw": 262,
+          "spent": 26540
+        },
+        "targeted": {
+          "passing": 20159,
+          "raw": 314,
+          "spent": 27102
+        }
+      },
+      "rule": {
+        "grade": 0.5,
+        "matched": 0.85,
+        "on": 0.0
+      }
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 17467,
+          "raw": 265,
+          "spent": 27833
+        },
+        "targeted": {
+          "passing": 20159,
+          "raw": 314,
+          "spent": 28226
+        }
+      },
+      "rule": {
+        "grade": 0.5,
+        "matched": 0.85,
+        "on": 0.5
+      }
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 17727,
+          "raw": 270,
+          "spent": 29335
+        },
+        "targeted": {
+          "passing": 20262,
+          "raw": 315,
+          "spent": 29435
+        }
+      },
+      "rule": {
+        "grade": 0.5,
+        "matched": 0.85,
+        "on": 0.75
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17916,
+          "raw": 275,
+          "spent": 29994
+        },
+        "targeted": {
+          "passing": 20264,
+          "raw": 316,
+          "spent": 30014
+        }
+      },
+      "rule": {
+        "grade": 0.5,
+        "matched": 0.85,
+        "on": 0.9
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17959,
+          "raw": 276,
+          "spent": 27937
+        },
+        "targeted": {
+          "passing": 20176,
+          "raw": 314,
+          "spent": 28188
+        }
+      },
+      "rule": {
+        "grade": 0.5,
+        "matched": 0.9,
+        "on": 0.0
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17913,
+          "raw": 276,
+          "spent": 28801
+        },
+        "targeted": {
+          "passing": 20175,
+          "raw": 314,
+          "spent": 28997
+        }
+      },
+      "rule": {
+        "grade": 0.5,
+        "matched": 0.9,
+        "on": 0.5
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17833,
+          "raw": 272,
+          "spent": 29777
+        },
+        "targeted": {
+          "passing": 20262,
+          "raw": 315,
+          "spent": 29823
+        }
+      },
+      "rule": {
+        "grade": 0.5,
+        "matched": 0.9,
+        "on": 0.75
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17916,
+          "raw": 275,
+          "spent": 30221
+        },
+        "targeted": {
+          "passing": 20264,
+          "raw": 316,
+          "spent": 30227
+        }
+      },
+      "rule": {
+        "grade": 0.5,
+        "matched": 0.9,
+        "on": 0.9
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17995,
+          "raw": 276,
+          "spent": 29259
+        },
+        "targeted": {
+          "passing": 20217,
+          "raw": 315,
+          "spent": 29336
+        }
+      },
+      "rule": {
+        "grade": 0.5,
+        "matched": 0.95,
+        "on": 0.0
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17911,
+          "raw": 276,
+          "spent": 29713
+        },
+        "targeted": {
+          "passing": 20216,
+          "raw": 315,
+          "spent": 29788
+        }
+      },
+      "rule": {
+        "grade": 0.5,
+        "matched": 0.95,
+        "on": 0.5
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17906,
+          "raw": 274,
+          "spent": 30205
+        },
+        "targeted": {
+          "passing": 20264,
+          "raw": 316,
+          "spent": 30221
+        }
+      },
+      "rule": {
+        "grade": 0.5,
+        "matched": 0.95,
+        "on": 0.75
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17917,
+          "raw": 275,
+          "spent": 30443
+        },
+        "targeted": {
+          "passing": 20264,
+          "raw": 316,
+          "spent": 30446
+        }
+      },
+      "rule": {
+        "grade": 0.5,
+        "matched": 0.95,
+        "on": 0.9
+      }
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 17335,
+          "raw": 265,
+          "spent": 28426
+        },
+        "targeted": {
+          "passing": 20298,
+          "raw": 317,
+          "spent": 28217
+        }
+      },
+      "rule": {
+        "grade": 1.0,
+        "matched": 0.5,
+        "on": 0.0
+      }
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 17335,
+          "raw": 265,
+          "spent": 28426
+        },
+        "targeted": {
+          "passing": 20257,
+          "raw": 316,
+          "spent": 28673
+        }
+      },
+      "rule": {
+        "grade": 1.0,
+        "matched": 0.5,
+        "on": 0.5
+      }
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 17335,
+          "raw": 265,
+          "spent": 28426
+        },
+        "targeted": {
+          "passing": 20257,
+          "raw": 316,
+          "spent": 29403
+        }
+      },
+      "rule": {
+        "grade": 1.0,
+        "matched": 0.5,
+        "on": 0.75
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17892,
+          "raw": 273,
+          "spent": 29562
+        },
+        "targeted": {
+          "passing": 20261,
+          "raw": 316,
+          "spent": 29880
+        }
+      },
+      "rule": {
+        "grade": 1.0,
+        "matched": 0.5,
+        "on": 0.9
+      }
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 17561,
+          "raw": 267,
+          "spent": 28663
+        },
+        "targeted": {
+          "passing": 20302,
+          "raw": 317,
+          "spent": 28325
+        }
+      },
+      "rule": {
+        "grade": 1.0,
+        "matched": 0.75,
+        "on": 0.0
+      }
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 17561,
+          "raw": 267,
+          "spent": 28663
+        },
+        "targeted": {
+          "passing": 20261,
+          "raw": 316,
+          "spent": 28756
+        }
+      },
+      "rule": {
+        "grade": 1.0,
+        "matched": 0.75,
+        "on": 0.5
+      }
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 17561,
+          "raw": 267,
+          "spent": 28663
+        },
+        "targeted": {
+          "passing": 20261,
+          "raw": 316,
+          "spent": 29456
+        }
+      },
+      "rule": {
+        "grade": 1.0,
+        "matched": 0.75,
+        "on": 0.75
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17941,
+          "raw": 273,
+          "spent": 29662
+        },
+        "targeted": {
+          "passing": 20261,
+          "raw": 316,
+          "spent": 29917
+        }
+      },
+      "rule": {
+        "grade": 1.0,
+        "matched": 0.75,
+        "on": 0.9
+      }
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 17727,
+          "raw": 270,
+          "spent": 29335
+        },
+        "targeted": {
+          "passing": 20305,
+          "raw": 317,
+          "spent": 28913
+        }
+      },
+      "rule": {
+        "grade": 1.0,
+        "matched": 0.85,
+        "on": 0.0
+      }
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 17727,
+          "raw": 270,
+          "spent": 29335
+        },
+        "targeted": {
+          "passing": 20264,
+          "raw": 316,
+          "spent": 29242
+        }
+      },
+      "rule": {
+        "grade": 1.0,
+        "matched": 0.85,
+        "on": 0.5
+      }
+    },
+    {
+      "eligible": false,
+      "outcomes": {
+        "coarse": {
+          "passing": 17727,
+          "raw": 270,
+          "spent": 29335
+        },
+        "targeted": {
+          "passing": 20264,
+          "raw": 316,
+          "spent": 29780
+        }
+      },
+      "rule": {
+        "grade": 1.0,
+        "matched": 0.85,
+        "on": 0.75
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17916,
+          "raw": 275,
+          "spent": 29994
+        },
+        "targeted": {
+          "passing": 20264,
+          "raw": 316,
+          "spent": 30130
+        }
+      },
+      "rule": {
+        "grade": 1.0,
+        "matched": 0.85,
+        "on": 0.9
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17833,
+          "raw": 272,
+          "spent": 29777
+        },
+        "targeted": {
+          "passing": 20264,
+          "raw": 316,
+          "spent": 29422
+        }
+      },
+      "rule": {
+        "grade": 1.0,
+        "matched": 0.9,
+        "on": 0.0
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17833,
+          "raw": 272,
+          "spent": 29777
+        },
+        "targeted": {
+          "passing": 20264,
+          "raw": 316,
+          "spent": 29656
+        }
+      },
+      "rule": {
+        "grade": 1.0,
+        "matched": 0.9,
+        "on": 0.5
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17833,
+          "raw": 272,
+          "spent": 29777
+        },
+        "targeted": {
+          "passing": 20264,
+          "raw": 316,
+          "spent": 30042
+        }
+      },
+      "rule": {
+        "grade": 1.0,
+        "matched": 0.9,
+        "on": 0.75
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17916,
+          "raw": 275,
+          "spent": 30221
+        },
+        "targeted": {
+          "passing": 20264,
+          "raw": 316,
+          "spent": 30301
+        }
+      },
+      "rule": {
+        "grade": 1.0,
+        "matched": 0.9,
+        "on": 0.9
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17906,
+          "raw": 274,
+          "spent": 30205
+        },
+        "targeted": {
+          "passing": 20264,
+          "raw": 316,
+          "spent": 29986
+        }
+      },
+      "rule": {
+        "grade": 1.0,
+        "matched": 0.95,
+        "on": 0.0
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17906,
+          "raw": 274,
+          "spent": 30205
+        },
+        "targeted": {
+          "passing": 20264,
+          "raw": 316,
+          "spent": 30121
+        }
+      },
+      "rule": {
+        "grade": 1.0,
+        "matched": 0.95,
+        "on": 0.5
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17906,
+          "raw": 274,
+          "spent": 30205
+        },
+        "targeted": {
+          "passing": 20264,
+          "raw": 316,
+          "spent": 30331
+        }
+      },
+      "rule": {
+        "grade": 1.0,
+        "matched": 0.95,
+        "on": 0.75
+      }
+    },
+    {
+      "eligible": true,
+      "outcomes": {
+        "coarse": {
+          "passing": 17917,
+          "raw": 275,
+          "spent": 30443
+        },
+        "targeted": {
+          "passing": 20264,
+          "raw": 316,
+          "spent": 30481
+        }
+      },
+      "rule": {
+        "grade": 1.0,
+        "matched": 0.95,
+        "on": 0.9
+      }
+    }
+  ],
+  "winner": 33
+}

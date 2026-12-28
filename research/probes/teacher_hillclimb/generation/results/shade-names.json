@@ -1,0 +1,188 @@
+{
+  "index": "76b2eef60ca6e313f44361d798a4d0f8f854a78c86f9183bba611b961dcfa651",
+  "paired": {
+    "direct/trained": {
+      "correct/correct": 24,
+      "missing/missing": 24
+    },
+    "reference/direct": {
+      "correct/correct": 24,
+      "missing/missing": 24
+    },
+    "reference/trained": {
+      "correct/correct": 24,
+      "missing/missing": 24
+    }
+  },
+  "responses": {
+    "left": 205,
+    "right": 203
+  },
+  "stages": {
+    "direct": {
+      "details": {
+        "chocolate": {
+          "counts": {
+            "correct": 12
+          },
+          "identical": 0,
+          "votes": {
+            "correct": 36
+          }
+        },
+        "cobalt": {
+          "counts": {
+            "missing": 12
+          },
+          "identical": 0,
+          "votes": {}
+        },
+        "midnight": {
+          "counts": {
+            "missing": 12
+          },
+          "identical": 0,
+          "votes": {}
+        },
+        "rust": {
+          "counts": {
+            "correct": 12
+          },
+          "identical": 0,
+          "votes": {
+            "correct": 36
+          }
+        }
+      },
+      "totals": {
+        "correct": 24,
+        "missing": 24
+      }
+    },
+    "generated": {
+      "details": {
+        "chocolate": {
+          "counts": {
+            "correct": 16
+          },
+          "identical": 0,
+          "votes": {
+            "correct": 48
+          }
+        },
+        "cobalt": {
+          "counts": {
+            "correct": 16
+          },
+          "identical": 0,
+          "votes": {
+            "correct": 48
+          }
+        },
+        "midnight": {
+          "counts": {
+            "correct": 16
+          },
+          "identical": 0,
+          "votes": {
+            "correct": 48
+          }
+        },
+        "rust": {
+          "counts": {
+            "correct": 16
+          },
+          "identical": 0,
+          "votes": {
+            "correct": 48
+          }
+        }
+      },
+      "totals": {
+        "correct": 64
+      }
+    },
+    "reference": {
+      "details": {
+        "chocolate": {
+          "counts": {
+            "correct": 12
+          },
+          "identical": 0,
+          "votes": {
+            "correct": 36
+          }
+        },
+        "cobalt": {
+          "counts": {
+            "missing": 12
+          },
+          "identical": 0,
+          "votes": {}
+        },
+        "midnight": {
+          "counts": {
+            "missing": 12
+          },
+          "identical": 0,
+          "votes": {}
+        },
+        "rust": {
+          "counts": {
+            "correct": 12
+          },
+          "identical": 0,
+          "votes": {
+            "correct": 36
+          }
+        }
+      },
+      "totals": {
+        "correct": 24,
+        "missing": 24
+      }
+    },
+    "trained": {
+      "details": {
+        "chocolate": {
+          "counts": {
+            "correct": 12
+          },
+          "identical": 0,
+          "votes": {
+            "correct": 35,
+            "reversed": 1
+          }
+        },
+        "cobalt": {
+          "counts": {
+            "missing": 12
+          },
+          "identical": 0,
+          "votes": {}
+        },
+        "midnight": {
+          "counts": {
+            "missing": 12
+          },
+          "identical": 0,
+          "votes": {}
+        },
+        "rust": {
+          "counts": {
+            "correct": 12
+          },
+          "identical": 0,
+          "votes": {
+            "correct": 36
+          }
+        }
+      },
+      "totals": {
+        "correct": 24,
+        "missing": 24
+      }
+    }
+  },
+  "votes": "f4c154724b9fc63a1a3523ab250e56a582fbc0a5c563a000c6abad71b44f8aa3"
+}

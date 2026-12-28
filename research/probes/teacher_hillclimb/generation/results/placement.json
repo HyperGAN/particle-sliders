@@ -1,0 +1,2296 @@
+{
+  "direct": {
+    "both_vs": {
+      "earlier": {
+        "accepted": true,
+        "cost_ok": true,
+        "effects": {
+          "background": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              -1.2,
+              1.2
+            ],
+            "losses": 1,
+            "ties": 248,
+            "wins": 1
+          },
+          "displaced": {
+            "difference_pp": 1.6,
+            "interval_pp": [
+              -0.4,
+              4.0
+            ],
+            "losses": 2,
+            "ties": 242,
+            "wins": 6
+          },
+          "interior": {
+            "difference_pp": 0.4,
+            "interval_pp": [
+              -1.2,
+              2.0
+            ],
+            "losses": 2,
+            "ties": 245,
+            "wins": 3
+          },
+          "rim": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              -1.2,
+              1.2
+            ],
+            "losses": 1,
+            "ties": 248,
+            "wins": 1
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": 0.4,
+            "interval_pp": [
+              -0.3,
+              1.1
+            ],
+            "loss_upper_pp": 1.2580104758784407,
+            "losses": 5,
+            "ties": 986,
+            "wins": 9,
+            "worst_cell_pp": -0.8
+          },
+          "joint": {
+            "difference_pp": 0.5,
+            "interval_pp": [
+              -0.3,
+              1.3
+            ],
+            "loss_upper_pp": 1.408118242288198,
+            "losses": 6,
+            "ties": 983,
+            "wins": 11,
+            "worst_cell_pp": -0.8
+          },
+          "photos": {
+            "difference_pp": 0.1,
+            "interval_pp": [
+              -0.6,
+              0.8
+            ],
+            "loss_upper_pp": 1.408118242288198,
+            "losses": 6,
+            "ties": 987,
+            "wins": 7,
+            "worst_cell_pp": -0.8
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              -0.3,
+              0.3
+            ],
+            "losses": 1,
+            "ties": 998,
+            "wins": 1,
+            "worst_cell_pp": 0.8
+          }
+        },
+        "new_wrong_upper_pp": 0.5730258581924387,
+        "preserved": true,
+        "quantiles": {
+          "limits_pp": {
+            "drawings": [
+              -0.3,
+              1.1
+            ],
+            "joint": [
+              -0.3,
+              1.3
+            ],
+            "photos": [
+              -0.6,
+              0.8
+            ]
+          },
+          "max_endpoint_change_pp": 0.0,
+          "min_lower_pp": -0.6,
+          "same_positive_bound": true,
+          "same_preservation_bound": true
+        },
+        "render_saving_percent": 46.94842767295597,
+        "votes_ok": true,
+        "wrong_ok": true
+      },
+      "eight": {
+        "effects": {
+          "background": {
+            "difference_pp": 5.6,
+            "interval_pp": [
+              2.8,
+              8.4
+            ],
+            "losses": 0,
+            "ties": 236,
+            "wins": 14
+          },
+          "displaced": {
+            "difference_pp": 3.6,
+            "interval_pp": [
+              0.8,
+              6.4
+            ],
+            "losses": 2,
+            "ties": 237,
+            "wins": 11
+          },
+          "interior": {
+            "difference_pp": 3.6,
+            "interval_pp": [
+              1.2,
+              6.4
+            ],
+            "losses": 1,
+            "ties": 239,
+            "wins": 10
+          },
+          "rim": {
+            "difference_pp": 2.4,
+            "interval_pp": [
+              0.8,
+              4.4
+            ],
+            "losses": 0,
+            "ties": 244,
+            "wins": 6
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": 3.7,
+            "interval_pp": [
+              2.5,
+              5.0
+            ],
+            "loss_upper_pp": 0.9402028839244294,
+            "losses": 3,
+            "ties": 957,
+            "wins": 40,
+            "worst_cell_pp": 0.0
+          },
+          "joint": {
+            "difference_pp": 3.8,
+            "interval_pp": [
+              2.6,
+              5.1
+            ],
+            "loss_upper_pp": 0.9402028839244294,
+            "losses": 3,
+            "ties": 956,
+            "wins": 41,
+            "worst_cell_pp": 0.0
+          },
+          "photos": {
+            "difference_pp": 3.8,
+            "interval_pp": [
+              2.6,
+              5.1
+            ],
+            "loss_upper_pp": 0.9402028839244294,
+            "losses": 3,
+            "ties": 956,
+            "wins": 41,
+            "worst_cell_pp": 0.0
+          },
+          "wrong": {
+            "difference_pp": -1.5,
+            "interval_pp": [
+              -2.3,
+              -0.8
+            ],
+            "losses": 16,
+            "ties": 983,
+            "wins": 1,
+            "worst_cell_pp": 0.8
+          }
+        },
+        "preserved": true,
+        "quantiles": {
+          "limits_pp": {
+            "drawings": [
+              2.5,
+              5.0
+            ],
+            "joint": [
+              2.6,
+              5.1
+            ],
+            "photos": [
+              2.6,
+              5.1
+            ]
+          },
+          "max_endpoint_change_pp": 0.0,
+          "min_lower_pp": 2.5,
+          "same_positive_bound": true,
+          "same_preservation_bound": true
+        }
+      },
+      "fixed_both": {
+        "effects": {
+          "background": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 250,
+            "wins": 0
+          },
+          "displaced": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 250,
+            "wins": 0
+          },
+          "interior": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 250,
+            "wins": 0
+          },
+          "rim": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 250,
+            "wins": 0
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "loss_upper_pp": 0.2991249545095296,
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          },
+          "joint": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "loss_upper_pp": 0.2991249545095296,
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          },
+          "photos": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "loss_upper_pp": 0.2991249545095296,
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": true,
+        "quantiles": {
+          "limits_pp": {
+            "drawings": [
+              0.0,
+              0.0
+            ],
+            "joint": [
+              0.0,
+              0.0
+            ],
+            "photos": [
+              0.0,
+              0.0
+            ]
+          },
+          "max_endpoint_change_pp": 0.0,
+          "min_lower_pp": 0.0,
+          "same_positive_bound": true,
+          "same_preservation_bound": true
+        }
+      },
+      "sixteen": {
+        "accepted": true,
+        "cost_ok": true,
+        "effects": {
+          "background": {
+            "difference_pp": -0.4,
+            "interval_pp": [
+              -1.2,
+              0.0
+            ],
+            "losses": 1,
+            "ties": 249,
+            "wins": 0
+          },
+          "displaced": {
+            "difference_pp": -0.8,
+            "interval_pp": [
+              -2.0,
+              0.0
+            ],
+            "losses": 2,
+            "ties": 248,
+            "wins": 0
+          },
+          "interior": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              -1.6,
+              1.6
+            ],
+            "losses": 2,
+            "ties": 246,
+            "wins": 2
+          },
+          "rim": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              -1.2,
+              1.2
+            ],
+            "losses": 1,
+            "ties": 248,
+            "wins": 1
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": -0.4,
+            "interval_pp": [
+              -0.9,
+              0.0
+            ],
+            "loss_upper_pp": 1.2580104758784407,
+            "losses": 5,
+            "ties": 994,
+            "wins": 1,
+            "worst_cell_pp": -0.8
+          },
+          "joint": {
+            "difference_pp": -0.3,
+            "interval_pp": [
+              -0.9,
+              0.3
+            ],
+            "loss_upper_pp": 1.408118242288198,
+            "losses": 6,
+            "ties": 991,
+            "wins": 3,
+            "worst_cell_pp": -0.8
+          },
+          "photos": {
+            "difference_pp": -0.3,
+            "interval_pp": [
+              -0.9,
+              0.3
+            ],
+            "loss_upper_pp": 1.408118242288198,
+            "losses": 6,
+            "ties": 991,
+            "wins": 3,
+            "worst_cell_pp": -0.8
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              -0.3,
+              0.3
+            ],
+            "losses": 1,
+            "ties": 998,
+            "wins": 1,
+            "worst_cell_pp": 0.8
+          }
+        },
+        "new_wrong_upper_pp": 0.5730258581924387,
+        "preserved": true,
+        "quantiles": {
+          "limits_pp": {
+            "drawings": [
+              -0.9,
+              0.0
+            ],
+            "joint": [
+              -0.9,
+              0.3
+            ],
+            "photos": [
+              -0.9,
+              0.3
+            ]
+          },
+          "max_endpoint_change_pp": 0.0,
+          "min_lower_pp": -0.9,
+          "same_positive_bound": true,
+          "same_preservation_bound": true
+        },
+        "render_saving_percent": 46.94842767295597,
+        "votes_ok": true,
+        "wrong_ok": true
+      }
+    },
+    "control_passes": true,
+    "counts": {
+      "both": {
+        "by_cell": {
+          "common/background": [
+            125,
+            125,
+            125,
+            0
+          ],
+          "common/displaced": [
+            124,
+            124,
+            124,
+            0
+          ],
+          "common/interior": [
+            124,
+            124,
+            124,
+            1
+          ],
+          "common/rim": [
+            124,
+            124,
+            124,
+            0
+          ],
+          "rare/background": [
+            120,
+            120,
+            120,
+            3
+          ],
+          "rare/displaced": [
+            122,
+            122,
+            122,
+            1
+          ],
+          "rare/interior": [
+            124,
+            123,
+            123,
+            0
+          ],
+          "rare/rim": [
+            125,
+            125,
+            125,
+            0
+          ]
+        },
+        "drawings": 988,
+        "joint": 987,
+        "location_checks": 3738,
+        "max_location_checks": 9,
+        "mean": 21.088,
+        "mean_location_checks": 3.738,
+        "mean_targeted": 0.0,
+        "photos": 987,
+        "renders": 21088,
+        "short": 0,
+        "targeted_pairs": 0,
+        "wrong": 5,
+        "wrong_upper_pp": 1.2580104758784407
+      },
+      "clean": {
+        "by_cell": {
+          "common/background": [
+            125,
+            125,
+            125,
+            0
+          ],
+          "common/displaced": [
+            125,
+            125,
+            125,
+            0
+          ],
+          "common/interior": [
+            125,
+            125,
+            125,
+            0
+          ],
+          "common/rim": [
+            125,
+            125,
+            125,
+            0
+          ],
+          "rare/background": [
+            125,
+            125,
+            125,
+            0
+          ],
+          "rare/displaced": [
+            125,
+            125,
+            125,
+            0
+          ],
+          "rare/interior": [
+            125,
+            125,
+            125,
+            0
+          ],
+          "rare/rim": [
+            125,
+            125,
+            125,
+            0
+          ]
+        },
+        "drawings": 1000,
+        "joint": 1000,
+        "location_checks": 0,
+        "max_location_checks": 0,
+        "mean": 0.0,
+        "mean_location_checks": 0.0,
+        "mean_targeted": 0.0,
+        "photos": 1000,
+        "renders": 0,
+        "short": 0,
+        "targeted_pairs": 0,
+        "wrong": 0,
+        "wrong_upper_pp": 0.2991249545095296
+      },
+      "earlier": {
+        "by_cell": {
+          "common/background": [
+            125,
+            125,
+            125,
+            0
+          ],
+          "common/displaced": [
+            125,
+            125,
+            125,
+            0
+          ],
+          "common/interior": [
+            125,
+            124,
+            124,
+            0
+          ],
+          "common/rim": [
+            125,
+            125,
+            125,
+            0
+          ],
+          "rare/background": [
+            120,
+            120,
+            120,
+            3
+          ],
+          "rare/displaced": [
+            117,
+            121,
+            117,
+            1
+          ],
+          "rare/interior": [
+            123,
+            122,
+            122,
+            0
+          ],
+          "rare/rim": [
+            124,
+            124,
+            124,
+            1
+          ]
+        },
+        "drawings": 984,
+        "joint": 982,
+        "location_checks": 3700,
+        "max_location_checks": 9,
+        "mean": 39.75,
+        "mean_location_checks": 3.7,
+        "mean_targeted": 0.0,
+        "photos": 986,
+        "renders": 39750,
+        "short": 0,
+        "targeted_pairs": 0,
+        "wrong": 5,
+        "wrong_upper_pp": 1.2580104758784407
+      },
+      "eight": {
+        "by_cell": {
+          "common/background": [
+            124,
+            124,
+            124,
+            0
+          ],
+          "common/displaced": [
+            124,
+            124,
+            124,
+            0
+          ],
+          "common/interior": [
+            124,
+            124,
+            124,
+            0
+          ],
+          "common/rim": [
+            124,
+            124,
+            124,
+            0
+          ],
+          "rare/background": [
+            108,
+            107,
+            107,
+            9
+          ],
+          "rare/displaced": [
+            113,
+            113,
+            113,
+            7
+          ],
+          "rare/interior": [
+            115,
+            114,
+            114,
+            2
+          ],
+          "rare/rim": [
+            119,
+            119,
+            119,
+            2
+          ]
+        },
+        "drawings": 951,
+        "joint": 949,
+        "location_checks": 3823,
+        "max_location_checks": 9,
+        "mean": 19.928,
+        "mean_location_checks": 3.823,
+        "mean_targeted": 0.0,
+        "photos": 949,
+        "renders": 19928,
+        "short": 0,
+        "targeted_pairs": 0,
+        "wrong": 20,
+        "wrong_upper_pp": 3.2813206374887667
+      },
+      "fixed_both": {
+        "by_cell": {
+          "common/background": [
+            125,
+            125,
+            125,
+            0
+          ],
+          "common/displaced": [
+            124,
+            124,
+            124,
+            0
+          ],
+          "common/interior": [
+            124,
+            124,
+            124,
+            1
+          ],
+          "common/rim": [
+            124,
+            124,
+            124,
+            0
+          ],
+          "rare/background": [
+            120,
+            120,
+            120,
+            3
+          ],
+          "rare/displaced": [
+            122,
+            122,
+            122,
+            1
+          ],
+          "rare/interior": [
+            124,
+            123,
+            123,
+            0
+          ],
+          "rare/rim": [
+            125,
+            125,
+            125,
+            0
+          ]
+        },
+        "drawings": 988,
+        "joint": 987,
+        "location_checks": 3738,
+        "max_location_checks": 9,
+        "mean": 21.088,
+        "mean_location_checks": 3.738,
+        "mean_targeted": 0.0,
+        "photos": 987,
+        "renders": 21088,
+        "short": 0,
+        "targeted_pairs": 0,
+        "wrong": 5,
+        "wrong_upper_pp": 1.2580104758784407
+      },
+      "sixteen": {
+        "by_cell": {
+          "common/background": [
+            125,
+            125,
+            125,
+            0
+          ],
+          "common/displaced": [
+            125,
+            125,
+            125,
+            0
+          ],
+          "common/interior": [
+            125,
+            124,
+            124,
+            0
+          ],
+          "common/rim": [
+            125,
+            125,
+            125,
+            0
+          ],
+          "rare/background": [
+            121,
+            121,
+            121,
+            3
+          ],
+          "rare/displaced": [
+            123,
+            123,
+            123,
+            1
+          ],
+          "rare/interior": [
+            124,
+            123,
+            123,
+            0
+          ],
+          "rare/rim": [
+            124,
+            124,
+            124,
+            1
+          ]
+        },
+        "drawings": 992,
+        "joint": 990,
+        "location_checks": 3700,
+        "max_location_checks": 9,
+        "mean": 39.75,
+        "mean_location_checks": 3.7,
+        "mean_targeted": 0.0,
+        "photos": 990,
+        "renders": 39750,
+        "short": 0,
+        "targeted_pairs": 0,
+        "wrong": 5,
+        "wrong_upper_pp": 1.2580104758784407
+      }
+    },
+    "mixture": {
+      "expected": {
+        "drawings": 953.3993542528503,
+        "joint": 951.3993542528503,
+        "location_checks": 3815.801937241449,
+        "photos": 951.3993542528503,
+        "renders": 21088.0,
+        "wrong": 19.122187468469377
+      },
+      "sixteen_fraction": 0.058520835435374834
+    },
+    "price_passes": true
+  },
+  "forecast": {
+    "clean": {
+      "both_vs": {
+        "earlier": {
+          "bias_game_minus_forecast_pp": 2.3,
+          "by_effect": {
+            "background": {
+              "forecast_pp": 0.0,
+              "game_pp": 0.4
+            },
+            "displaced": {
+              "forecast_pp": 0.0,
+              "game_pp": 9.2
+            },
+            "interior": {
+              "forecast_pp": 0.0,
+              "game_pp": -0.4
+            },
+            "rim": {
+              "forecast_pp": 0.0,
+              "game_pp": 0.0
+            }
+          },
+          "forecast_pp": 0.0,
+          "interval_pp": [
+            1.1,
+            3.5
+          ],
+          "within_five_points": true
+        },
+        "eight": {
+          "bias_game_minus_forecast_pp": 3.8,
+          "by_effect": {
+            "background": {
+              "forecast_pp": 0.0,
+              "game_pp": 5.2
+            },
+            "displaced": {
+              "forecast_pp": 0.0,
+              "game_pp": 4.3999999999999995
+            },
+            "interior": {
+              "forecast_pp": 0.0,
+              "game_pp": 2.8000000000000003
+            },
+            "rim": {
+              "forecast_pp": 0.0,
+              "game_pp": 2.8000000000000003
+            }
+          },
+          "forecast_pp": 0.0,
+          "interval_pp": [
+            2.5,
+            5.2
+          ],
+          "within_five_points": false
+        },
+        "fixed_both": {
+          "bias_game_minus_forecast_pp": -7.6,
+          "by_effect": {
+            "background": {
+              "forecast_pp": 100.0,
+              "game_pp": 97.6
+            },
+            "displaced": {
+              "forecast_pp": 100.0,
+              "game_pp": 97.6
+            },
+            "interior": {
+              "forecast_pp": 100.0,
+              "game_pp": 83.6
+            },
+            "rim": {
+              "forecast_pp": 100.0,
+              "game_pp": 90.8
+            }
+          },
+          "forecast_pp": 100.0,
+          "interval_pp": [
+            -9.3,
+            -6.0
+          ],
+          "within_five_points": false
+        },
+        "sixteen": {
+          "bias_game_minus_forecast_pp": -0.2,
+          "by_effect": {
+            "background": {
+              "forecast_pp": 0.0,
+              "game_pp": -0.4
+            },
+            "displaced": {
+              "forecast_pp": 0.0,
+              "game_pp": 0.4
+            },
+            "interior": {
+              "forecast_pp": 0.0,
+              "game_pp": -0.8
+            },
+            "rim": {
+              "forecast_pp": 0.0,
+              "game_pp": 0.0
+            }
+          },
+          "forecast_pp": 0.0,
+          "interval_pp": [
+            -0.9,
+            0.5
+          ],
+          "within_five_points": true
+        }
+      },
+      "mean_squared_error": {
+        "both": 0.018,
+        "clean": 0.0,
+        "earlier": 0.041,
+        "eight": 0.056,
+        "fixed_both": 0.058,
+        "sixteen": 0.016
+      },
+      "teaching_passes": false,
+      "totals": {
+        "both": 1000.0,
+        "clean": 1000.0,
+        "earlier": 1000.0,
+        "eight": 1000.0,
+        "fixed_both": 0.0,
+        "sixteen": 1000.0
+      }
+    },
+    "direct": {
+      "both_vs": {
+        "earlier": {
+          "bias_game_minus_forecast_pp": 1.8,
+          "by_effect": {
+            "background": {
+              "forecast_pp": 0.0,
+              "game_pp": 0.4
+            },
+            "displaced": {
+              "forecast_pp": 1.6,
+              "game_pp": 9.2
+            },
+            "interior": {
+              "forecast_pp": 0.4,
+              "game_pp": -0.4
+            },
+            "rim": {
+              "forecast_pp": 0.0,
+              "game_pp": 0.0
+            }
+          },
+          "forecast_pp": 0.5,
+          "interval_pp": [
+            0.8,
+            2.8
+          ],
+          "within_five_points": true
+        },
+        "eight": {
+          "bias_game_minus_forecast_pp": 0.0,
+          "by_effect": {
+            "background": {
+              "forecast_pp": 5.6000000000000005,
+              "game_pp": 5.2
+            },
+            "displaced": {
+              "forecast_pp": 3.5999999999999996,
+              "game_pp": 4.3999999999999995
+            },
+            "interior": {
+              "forecast_pp": 3.5999999999999996,
+              "game_pp": 2.8000000000000003
+            },
+            "rim": {
+              "forecast_pp": 2.4,
+              "game_pp": 2.8000000000000003
+            }
+          },
+          "forecast_pp": 3.8,
+          "interval_pp": [
+            -0.5,
+            0.6
+          ],
+          "within_five_points": true
+        },
+        "fixed_both": {
+          "bias_game_minus_forecast_pp": 92.4,
+          "by_effect": {
+            "background": {
+              "forecast_pp": 0.0,
+              "game_pp": 97.6
+            },
+            "displaced": {
+              "forecast_pp": 0.0,
+              "game_pp": 97.6
+            },
+            "interior": {
+              "forecast_pp": 0.0,
+              "game_pp": 83.6
+            },
+            "rim": {
+              "forecast_pp": 0.0,
+              "game_pp": 90.8
+            }
+          },
+          "forecast_pp": 0.0,
+          "interval_pp": [
+            90.7,
+            94.0
+          ],
+          "within_five_points": false
+        },
+        "sixteen": {
+          "bias_game_minus_forecast_pp": 0.1,
+          "by_effect": {
+            "background": {
+              "forecast_pp": -0.4,
+              "game_pp": -0.4
+            },
+            "displaced": {
+              "forecast_pp": -0.8,
+              "game_pp": 0.4
+            },
+            "interior": {
+              "forecast_pp": 0.0,
+              "game_pp": -0.8
+            },
+            "rim": {
+              "forecast_pp": 0.0,
+              "game_pp": 0.0
+            }
+          },
+          "forecast_pp": -0.3,
+          "interval_pp": [
+            -0.3,
+            0.5
+          ],
+          "within_five_points": true
+        }
+      },
+      "mean_squared_error": {
+        "both": 0.005,
+        "clean": 0.0,
+        "earlier": 0.025,
+        "eight": 0.005,
+        "fixed_both": 0.931,
+        "sixteen": 0.006
+      },
+      "teaching_passes": false,
+      "totals": {
+        "both": 987.0,
+        "clean": 1000.0,
+        "earlier": 982.0,
+        "eight": 949.0,
+        "fixed_both": 987.0,
+        "sixteen": 990.0
+      }
+    },
+    "pilot": {
+      "both_vs": {
+        "earlier": {
+          "bias_game_minus_forecast_pp": 1.15,
+          "by_effect": {
+            "background": {
+              "forecast_pp": 0.2,
+              "game_pp": 0.4
+            },
+            "displaced": {
+              "forecast_pp": 4.8,
+              "game_pp": 9.2
+            },
+            "interior": {
+              "forecast_pp": -0.4,
+              "game_pp": -0.4
+            },
+            "rim": {
+              "forecast_pp": 0.0,
+              "game_pp": 0.0
+            }
+          },
+          "forecast_pp": 1.15,
+          "interval_pp": [
+            0.3,
+            2.1
+          ],
+          "within_five_points": true
+        },
+        "eight": {
+          "bias_game_minus_forecast_pp": -0.2,
+          "by_effect": {
+            "background": {
+              "forecast_pp": 6.0,
+              "game_pp": 5.2
+            },
+            "displaced": {
+              "forecast_pp": 4.3999999999999995,
+              "game_pp": 4.3999999999999995
+            },
+            "interior": {
+              "forecast_pp": 2.8000000000000003,
+              "game_pp": 2.8000000000000003
+            },
+            "rim": {
+              "forecast_pp": 2.8000000000000003,
+              "game_pp": 2.8000000000000003
+            }
+          },
+          "forecast_pp": 4.0,
+          "interval_pp": [
+            -0.5,
+            0.0
+          ],
+          "within_five_points": true
+        },
+        "fixed_both": {
+          "bias_game_minus_forecast_pp": -4.85,
+          "by_effect": {
+            "background": {
+              "forecast_pp": 97.2,
+              "game_pp": 97.6
+            },
+            "displaced": {
+              "forecast_pp": 97.6,
+              "game_pp": 97.6
+            },
+            "interior": {
+              "forecast_pp": 94.6,
+              "game_pp": 83.6
+            },
+            "rim": {
+              "forecast_pp": 99.6,
+              "game_pp": 90.8
+            }
+          },
+          "forecast_pp": 97.25,
+          "interval_pp": [
+            -6.25,
+            -3.55
+          ],
+          "within_five_points": false
+        },
+        "sixteen": {
+          "bias_game_minus_forecast_pp": 0.6,
+          "by_effect": {
+            "background": {
+              "forecast_pp": -0.8,
+              "game_pp": -0.4
+            },
+            "displaced": {
+              "forecast_pp": -1.2,
+              "game_pp": 0.4
+            },
+            "interior": {
+              "forecast_pp": -1.2,
+              "game_pp": -0.8
+            },
+            "rim": {
+              "forecast_pp": 0.0,
+              "game_pp": 0.0
+            }
+          },
+          "forecast_pp": -0.8,
+          "interval_pp": [
+            0.2,
+            1.1
+          ],
+          "within_five_points": true
+        }
+      },
+      "mean_squared_error": {
+        "both": 0.0035,
+        "clean": 0.0,
+        "earlier": 0.01875,
+        "eight": 0.0055,
+        "fixed_both": 0.04875,
+        "sixteen": 0.004
+      },
+      "teaching_passes": false,
+      "totals": {
+        "both": 980.0,
+        "clean": 1000.0,
+        "earlier": 968.5,
+        "eight": 940.0,
+        "fixed_both": 7.5,
+        "sixteen": 988.0
+      }
+    },
+    "product": {
+      "both_vs": {
+        "earlier": {
+          "bias_game_minus_forecast_pp": 1.8,
+          "by_effect": {
+            "background": {
+              "forecast_pp": 0.0,
+              "game_pp": 0.4
+            },
+            "displaced": {
+              "forecast_pp": 1.6,
+              "game_pp": 9.2
+            },
+            "interior": {
+              "forecast_pp": 0.4,
+              "game_pp": -0.4
+            },
+            "rim": {
+              "forecast_pp": 0.0,
+              "game_pp": 0.0
+            }
+          },
+          "forecast_pp": 0.5,
+          "interval_pp": [
+            0.8,
+            2.8
+          ],
+          "within_five_points": true
+        },
+        "eight": {
+          "bias_game_minus_forecast_pp": 0.0,
+          "by_effect": {
+            "background": {
+              "forecast_pp": 5.6000000000000005,
+              "game_pp": 5.2
+            },
+            "displaced": {
+              "forecast_pp": 3.5999999999999996,
+              "game_pp": 4.3999999999999995
+            },
+            "interior": {
+              "forecast_pp": 3.5999999999999996,
+              "game_pp": 2.8000000000000003
+            },
+            "rim": {
+              "forecast_pp": 2.4,
+              "game_pp": 2.8000000000000003
+            }
+          },
+          "forecast_pp": 3.8,
+          "interval_pp": [
+            -0.5,
+            0.6
+          ],
+          "within_five_points": true
+        },
+        "fixed_both": {
+          "bias_game_minus_forecast_pp": -6.3,
+          "by_effect": {
+            "background": {
+              "forecast_pp": 98.0,
+              "game_pp": 97.6
+            },
+            "displaced": {
+              "forecast_pp": 98.4,
+              "game_pp": 97.6
+            },
+            "interior": {
+              "forecast_pp": 98.8,
+              "game_pp": 83.6
+            },
+            "rim": {
+              "forecast_pp": 99.6,
+              "game_pp": 90.8
+            }
+          },
+          "forecast_pp": 98.7,
+          "interval_pp": [
+            -7.8,
+            -4.8
+          ],
+          "within_five_points": false
+        },
+        "sixteen": {
+          "bias_game_minus_forecast_pp": 0.1,
+          "by_effect": {
+            "background": {
+              "forecast_pp": -0.4,
+              "game_pp": -0.4
+            },
+            "displaced": {
+              "forecast_pp": -0.8,
+              "game_pp": 0.4
+            },
+            "interior": {
+              "forecast_pp": 0.0,
+              "game_pp": -0.8
+            },
+            "rim": {
+              "forecast_pp": 0.0,
+              "game_pp": 0.0
+            }
+          },
+          "forecast_pp": -0.3,
+          "interval_pp": [
+            -0.3,
+            0.5
+          ],
+          "within_five_points": true
+        }
+      },
+      "mean_squared_error": {
+        "both": 0.005,
+        "clean": 0.0,
+        "earlier": 0.025,
+        "eight": 0.005,
+        "fixed_both": 0.058,
+        "sixteen": 0.006
+      },
+      "teaching_passes": false,
+      "totals": {
+        "both": 987.0,
+        "clean": 1000.0,
+        "earlier": 982.0,
+        "eight": 949.0,
+        "fixed_both": 0.0,
+        "sixteen": 990.0
+      }
+    }
+  },
+  "game": {
+    "both_vs": {
+      "earlier": {
+        "accepted": true,
+        "cost_ok": true,
+        "effects": {
+          "background": {
+            "difference_pp": 0.4,
+            "interval_pp": [
+              -0.8,
+              2.0
+            ],
+            "losses": 1,
+            "ties": 247,
+            "wins": 2
+          },
+          "displaced": {
+            "difference_pp": 9.2,
+            "interval_pp": [
+              5.2,
+              13.2
+            ],
+            "losses": 3,
+            "ties": 221,
+            "wins": 26
+          },
+          "interior": {
+            "difference_pp": -0.4,
+            "interval_pp": [
+              -2.4,
+              1.6
+            ],
+            "losses": 4,
+            "ties": 243,
+            "wins": 3
+          },
+          "rim": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              -1.2,
+              1.2
+            ],
+            "losses": 1,
+            "ties": 248,
+            "wins": 1
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": 2.1,
+            "interval_pp": [
+              1.0,
+              3.2
+            ],
+            "loss_upper_pp": 1.6971814180724853,
+            "losses": 8,
+            "ties": 963,
+            "wins": 29,
+            "worst_cell_pp": -0.8
+          },
+          "joint": {
+            "difference_pp": 2.3,
+            "interval_pp": [
+              1.1,
+              3.5
+            ],
+            "loss_upper_pp": 1.837500846973289,
+            "losses": 9,
+            "ties": 959,
+            "wins": 32,
+            "worst_cell_pp": -0.8
+          },
+          "photos": {
+            "difference_pp": 0.7,
+            "interval_pp": [
+              -0.2,
+              1.7
+            ],
+            "loss_upper_pp": 1.837500846973289,
+            "losses": 9,
+            "ties": 975,
+            "wins": 16,
+            "worst_cell_pp": -0.8
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              -0.3,
+              0.3
+            ],
+            "losses": 1,
+            "ties": 998,
+            "wins": 1,
+            "worst_cell_pp": 0.8
+          }
+        },
+        "new_wrong_upper_pp": 0.5730258581924387,
+        "preserved": true,
+        "quantiles": {
+          "limits_pp": {
+            "drawings": [
+              1.0,
+              3.3
+            ],
+            "joint": [
+              1.1,
+              3.5
+            ],
+            "photos": [
+              -0.3,
+              1.7
+            ]
+          },
+          "max_endpoint_change_pp": 0.1,
+          "min_lower_pp": -0.3,
+          "same_positive_bound": true,
+          "same_preservation_bound": true
+        },
+        "render_saving_percent": 46.94842767295597,
+        "votes_ok": true,
+        "wrong_ok": true
+      },
+      "eight": {
+        "effects": {
+          "background": {
+            "difference_pp": 5.2,
+            "interval_pp": [
+              2.8,
+              8.0
+            ],
+            "losses": 0,
+            "ties": 237,
+            "wins": 13
+          },
+          "displaced": {
+            "difference_pp": 4.4,
+            "interval_pp": [
+              1.2,
+              7.6
+            ],
+            "losses": 3,
+            "ties": 233,
+            "wins": 14
+          },
+          "interior": {
+            "difference_pp": 2.8,
+            "interval_pp": [
+              0.0,
+              5.6
+            ],
+            "losses": 3,
+            "ties": 237,
+            "wins": 10
+          },
+          "rim": {
+            "difference_pp": 2.8,
+            "interval_pp": [
+              0.8,
+              4.8
+            ],
+            "losses": 0,
+            "ties": 243,
+            "wins": 7
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": 3.7,
+            "interval_pp": [
+              2.4,
+              5.1
+            ],
+            "loss_upper_pp": 1.408118242288198,
+            "losses": 6,
+            "ties": 951,
+            "wins": 43,
+            "worst_cell_pp": 0.0
+          },
+          "joint": {
+            "difference_pp": 3.8,
+            "interval_pp": [
+              2.5,
+              5.2
+            ],
+            "loss_upper_pp": 1.408118242288198,
+            "losses": 6,
+            "ties": 950,
+            "wins": 44,
+            "worst_cell_pp": 0.0
+          },
+          "photos": {
+            "difference_pp": 3.8,
+            "interval_pp": [
+              2.5,
+              5.2
+            ],
+            "loss_upper_pp": 1.408118242288198,
+            "losses": 6,
+            "ties": 950,
+            "wins": 44,
+            "worst_cell_pp": 0.0
+          },
+          "wrong": {
+            "difference_pp": -1.5,
+            "interval_pp": [
+              -2.3,
+              -0.8
+            ],
+            "losses": 16,
+            "ties": 983,
+            "wins": 1,
+            "worst_cell_pp": 0.8
+          }
+        },
+        "preserved": true,
+        "quantiles": {
+          "limits_pp": {
+            "drawings": [
+              2.4,
+              5.1
+            ],
+            "joint": [
+              2.5,
+              5.2
+            ],
+            "photos": [
+              2.5,
+              5.2
+            ]
+          },
+          "max_endpoint_change_pp": 0.0,
+          "min_lower_pp": 2.4,
+          "same_positive_bound": true,
+          "same_preservation_bound": true
+        }
+      },
+      "fixed_both": {
+        "effects": {
+          "background": {
+            "difference_pp": 97.6,
+            "interval_pp": [
+              95.6,
+              99.2
+            ],
+            "losses": 0,
+            "ties": 6,
+            "wins": 244
+          },
+          "displaced": {
+            "difference_pp": 97.6,
+            "interval_pp": [
+              95.6,
+              99.2
+            ],
+            "losses": 0,
+            "ties": 6,
+            "wins": 244
+          },
+          "interior": {
+            "difference_pp": 83.6,
+            "interval_pp": [
+              78.4,
+              88.4
+            ],
+            "losses": 3,
+            "ties": 35,
+            "wins": 212
+          },
+          "rim": {
+            "difference_pp": 90.8,
+            "interval_pp": [
+              87.2,
+              94.4
+            ],
+            "losses": 0,
+            "ties": 23,
+            "wins": 227
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": 92.2,
+            "interval_pp": [
+              90.5,
+              93.8
+            ],
+            "loss_upper_pp": 0.9402028839244294,
+            "losses": 3,
+            "ties": 72,
+            "wins": 925,
+            "worst_cell_pp": 77.6
+          },
+          "joint": {
+            "difference_pp": 92.4,
+            "interval_pp": [
+              90.7,
+              94.0
+            ],
+            "loss_upper_pp": 0.9402028839244294,
+            "losses": 3,
+            "ties": 70,
+            "wins": 927,
+            "worst_cell_pp": 77.6
+          },
+          "photos": {
+            "difference_pp": 85.4,
+            "interval_pp": [
+              83.3,
+              87.4
+            ],
+            "loss_upper_pp": 0.9402028839244294,
+            "losses": 3,
+            "ties": 140,
+            "wins": 857,
+            "worst_cell_pp": 64.8
+          },
+          "wrong": {
+            "difference_pp": 0.4,
+            "interval_pp": [
+              0.1,
+              0.8
+            ],
+            "losses": 0,
+            "ties": 996,
+            "wins": 4,
+            "worst_cell_pp": 2.4
+          }
+        },
+        "preserved": true,
+        "quantiles": {
+          "limits_pp": {
+            "drawings": [
+              90.5,
+              93.8
+            ],
+            "joint": [
+              90.7,
+              94.0
+            ],
+            "photos": [
+              83.3,
+              87.5
+            ]
+          },
+          "max_endpoint_change_pp": 0.1,
+          "min_lower_pp": 83.3,
+          "same_positive_bound": true,
+          "same_preservation_bound": true
+        }
+      },
+      "sixteen": {
+        "accepted": true,
+        "cost_ok": true,
+        "effects": {
+          "background": {
+            "difference_pp": -0.4,
+            "interval_pp": [
+              -1.2,
+              0.0
+            ],
+            "losses": 1,
+            "ties": 249,
+            "wins": 0
+          },
+          "displaced": {
+            "difference_pp": 0.4,
+            "interval_pp": [
+              -1.2,
+              2.0
+            ],
+            "losses": 2,
+            "ties": 245,
+            "wins": 3
+          },
+          "interior": {
+            "difference_pp": -0.8,
+            "interval_pp": [
+              -2.8,
+              1.2
+            ],
+            "losses": 4,
+            "ties": 244,
+            "wins": 2
+          },
+          "rim": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              -1.2,
+              1.2
+            ],
+            "losses": 1,
+            "ties": 248,
+            "wins": 1
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": -0.6,
+            "interval_pp": [
+              -1.2,
+              -0.1
+            ],
+            "loss_upper_pp": 1.5542414406376215,
+            "losses": 7,
+            "ties": 992,
+            "wins": 1,
+            "worst_cell_pp": -1.6
+          },
+          "joint": {
+            "difference_pp": -0.2,
+            "interval_pp": [
+              -0.9,
+              0.5
+            ],
+            "loss_upper_pp": 1.6971814180724853,
+            "losses": 8,
+            "ties": 986,
+            "wins": 6,
+            "worst_cell_pp": -1.6
+          },
+          "photos": {
+            "difference_pp": -0.2,
+            "interval_pp": [
+              -0.9,
+              0.5
+            ],
+            "loss_upper_pp": 1.6971814180724853,
+            "losses": 8,
+            "ties": 986,
+            "wins": 6,
+            "worst_cell_pp": -1.6
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              -0.3,
+              0.3
+            ],
+            "losses": 1,
+            "ties": 998,
+            "wins": 1,
+            "worst_cell_pp": 0.8
+          }
+        },
+        "new_wrong_upper_pp": 0.5730258581924387,
+        "preserved": true,
+        "quantiles": {
+          "limits_pp": {
+            "drawings": [
+              -1.2,
+              -0.1
+            ],
+            "joint": [
+              -0.9,
+              0.5
+            ],
+            "photos": [
+              -0.9,
+              0.5
+            ]
+          },
+          "max_endpoint_change_pp": 0.0,
+          "min_lower_pp": -1.2,
+          "same_positive_bound": true,
+          "same_preservation_bound": true
+        },
+        "render_saving_percent": 46.94842767295597,
+        "votes_ok": true,
+        "wrong_ok": true
+      }
+    },
+    "control_passes": true,
+    "counts": {
+      "both": {
+        "by_cell": {
+          "common/background": [
+            125,
+            125,
+            125,
+            0
+          ],
+          "common/displaced": [
+            123,
+            123,
+            123,
+            0
+          ],
+          "common/interior": [
+            124,
+            124,
+            124,
+            1
+          ],
+          "common/rim": [
+            124,
+            124,
+            124,
+            0
+          ],
+          "rare/background": [
+            119,
+            119,
+            119,
+            3
+          ],
+          "rare/displaced": [
+            121,
+            121,
+            121,
+            1
+          ],
+          "rare/interior": [
+            122,
+            121,
+            121,
+            0
+          ],
+          "rare/rim": [
+            125,
+            125,
+            125,
+            0
+          ]
+        },
+        "drawings": 983,
+        "joint": 982,
+        "location_checks": 3738,
+        "max_location_checks": 9,
+        "mean": 21.088,
+        "mean_location_checks": 3.738,
+        "mean_targeted": 0.0,
+        "photos": 982,
+        "renders": 21088,
+        "short": 0,
+        "targeted_pairs": 0,
+        "wrong": 5,
+        "wrong_upper_pp": 1.2580104758784407
+      },
+      "clean": {
+        "by_cell": {
+          "common/background": [
+            125,
+            125,
+            125,
+            0
+          ],
+          "common/displaced": [
+            125,
+            125,
+            125,
+            0
+          ],
+          "common/interior": [
+            125,
+            125,
+            125,
+            0
+          ],
+          "common/rim": [
+            125,
+            125,
+            125,
+            0
+          ],
+          "rare/background": [
+            125,
+            125,
+            125,
+            0
+          ],
+          "rare/displaced": [
+            125,
+            125,
+            125,
+            0
+          ],
+          "rare/interior": [
+            125,
+            125,
+            125,
+            0
+          ],
+          "rare/rim": [
+            125,
+            125,
+            125,
+            0
+          ]
+        },
+        "drawings": 1000,
+        "joint": 1000,
+        "location_checks": 0,
+        "max_location_checks": 0,
+        "mean": 0.0,
+        "mean_location_checks": 0.0,
+        "mean_targeted": 0.0,
+        "photos": 1000,
+        "renders": 0,
+        "short": 0,
+        "targeted_pairs": 0,
+        "wrong": 0,
+        "wrong_upper_pp": 0.2991249545095296
+      },
+      "earlier": {
+        "by_cell": {
+          "common/background": [
+            125,
+            125,
+            125,
+            0
+          ],
+          "common/displaced": [
+            114,
+            121,
+            114,
+            0
+          ],
+          "common/interior": [
+            125,
+            124,
+            124,
+            0
+          ],
+          "common/rim": [
+            125,
+            125,
+            125,
+            0
+          ],
+          "rare/background": [
+            118,
+            118,
+            118,
+            3
+          ],
+          "rare/displaced": [
+            108,
+            116,
+            107,
+            1
+          ],
+          "rare/interior": [
+            123,
+            122,
+            122,
+            0
+          ],
+          "rare/rim": [
+            124,
+            124,
+            124,
+            1
+          ]
+        },
+        "drawings": 962,
+        "joint": 959,
+        "location_checks": 3700,
+        "max_location_checks": 9,
+        "mean": 39.75,
+        "mean_location_checks": 3.7,
+        "mean_targeted": 0.0,
+        "photos": 975,
+        "renders": 39750,
+        "short": 0,
+        "targeted_pairs": 0,
+        "wrong": 5,
+        "wrong_upper_pp": 1.2580104758784407
+      },
+      "eight": {
+        "by_cell": {
+          "common/background": [
+            124,
+            124,
+            124,
+            0
+          ],
+          "common/displaced": [
+            122,
+            122,
+            122,
+            0
+          ],
+          "common/interior": [
+            124,
+            124,
+            124,
+            0
+          ],
+          "common/rim": [
+            124,
+            124,
+            124,
+            0
+          ],
+          "rare/background": [
+            108,
+            107,
+            107,
+            9
+          ],
+          "rare/displaced": [
+            111,
+            111,
+            111,
+            7
+          ],
+          "rare/interior": [
+            115,
+            114,
+            114,
+            2
+          ],
+          "rare/rim": [
+            118,
+            118,
+            118,
+            2
+          ]
+        },
+        "drawings": 946,
+        "joint": 944,
+        "location_checks": 3823,
+        "max_location_checks": 9,
+        "mean": 19.928,
+        "mean_location_checks": 3.823,
+        "mean_targeted": 0.0,
+        "photos": 944,
+        "renders": 19928,
+        "short": 0,
+        "targeted_pairs": 0,
+        "wrong": 20,
+        "wrong_upper_pp": 3.2813206374887667
+      },
+      "fixed_both": {
+        "by_cell": {
+          "common/background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "common/displaced": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "common/interior": [
+            14,
+            21,
+            12,
+            1
+          ],
+          "common/rim": [
+            8,
+            33,
+            8,
+            0
+          ],
+          "rare/background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rare/displaced": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rare/interior": [
+            25,
+            30,
+            24,
+            0
+          ],
+          "rare/rim": [
+            14,
+            44,
+            14,
+            0
+          ]
+        },
+        "drawings": 61,
+        "joint": 58,
+        "location_checks": 3738,
+        "max_location_checks": 9,
+        "mean": 21.088,
+        "mean_location_checks": 3.738,
+        "mean_targeted": 0.0,
+        "photos": 128,
+        "renders": 21088,
+        "short": 0,
+        "targeted_pairs": 0,
+        "wrong": 1,
+        "wrong_upper_pp": 0.5730258581924387
+      },
+      "sixteen": {
+        "by_cell": {
+          "common/background": [
+            125,
+            125,
+            125,
+            0
+          ],
+          "common/displaced": [
+            124,
+            122,
+            122,
+            0
+          ],
+          "common/interior": [
+            125,
+            124,
+            124,
+            0
+          ],
+          "common/rim": [
+            125,
+            125,
+            125,
+            0
+          ],
+          "rare/background": [
+            120,
+            120,
+            120,
+            3
+          ],
+          "rare/displaced": [
+            122,
+            121,
+            121,
+            1
+          ],
+          "rare/interior": [
+            124,
+            123,
+            123,
+            0
+          ],
+          "rare/rim": [
+            124,
+            124,
+            124,
+            1
+          ]
+        },
+        "drawings": 989,
+        "joint": 984,
+        "location_checks": 3700,
+        "max_location_checks": 9,
+        "mean": 39.75,
+        "mean_location_checks": 3.7,
+        "mean_targeted": 0.0,
+        "photos": 984,
+        "renders": 39750,
+        "short": 0,
+        "targeted_pairs": 0,
+        "wrong": 5,
+        "wrong_upper_pp": 1.2580104758784407
+      }
+    },
+    "mixture": {
+      "expected": {
+        "drawings": 948.5163959237211,
+        "joint": 946.3408334174151,
+        "location_checks": 3815.801937241449,
+        "photos": 946.3408334174151,
+        "renders": 21088.0,
+        "wrong": 19.122187468469377
+      },
+      "sixteen_fraction": 0.058520835435374834
+    },
+    "price_passes": true
+  },
+  "stopping": {
+    "both": {
+      "6": 490,
+      "6 10": 42,
+      "6 8": 184,
+      "6 8 10": 106,
+      "6 8 10 12": 65,
+      "6 8 10 12 16": 113
+    },
+    "eight": {
+      "8": 988,
+      "8 10": 12
+    }
+  }
+}

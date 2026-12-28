@@ -1,0 +1,83 @@
+{
+  "drawings": {
+    "differences": {
+      "effects": {
+        "cyanotype": {
+          "difference_pp": 6.25,
+          "interval_pp": [
+            3.125,
+            10.0
+          ],
+          "losses": 0,
+          "ties": 150,
+          "wins": 10
+        },
+        "prismatic": {
+          "difference_pp": 8.125,
+          "interval_pp": [
+            4.375,
+            12.5
+          ],
+          "losses": 0,
+          "ties": 147,
+          "wins": 13
+        }
+      },
+      "gain": true,
+      "metrics": {
+        "drawings": {
+          "difference_pp": 7.187,
+          "interval_pp": [
+            4.68,
+            10.0
+          ],
+          "loss_upper_pp": 0.9317979408884075,
+          "losses": 0,
+          "ties": 297,
+          "wins": 23,
+          "worst_cell_pp": 0.0
+        },
+        "joint": {
+          "difference_pp": 7.187,
+          "interval_pp": [
+            4.68,
+            10.0
+          ],
+          "loss_upper_pp": 0.9317979408884075,
+          "losses": 0,
+          "ties": 297,
+          "wins": 23,
+          "worst_cell_pp": 0.0
+        },
+        "photos": {
+          "difference_pp": 7.187,
+          "interval_pp": [
+            4.68,
+            10.0
+          ],
+          "loss_upper_pp": 0.9317979408884075,
+          "losses": 0,
+          "ties": 297,
+          "wins": 23,
+          "worst_cell_pp": 0.0
+        },
+        "wrong": {
+          "difference_pp": 0.0,
+          "interval_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "ties": 320,
+          "wins": 0,
+          "worst_cell_pp": 0.0
+        }
+      },
+      "preserved": true
+    },
+    "fits": 48,
+    "known_failures": 2,
+    "requests": 320,
+    "unchanged": 296
+  }
+}

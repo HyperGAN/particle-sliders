@@ -1,0 +1,510 @@
+{
+  "agreement": {
+    "cells": {
+      "scarce/cyanotype": {
+        "after": {
+          "cal_passing": 16254,
+          "calibrated": 254,
+          "complete": 256,
+          "mean_fill": 16.0,
+          "passing": 16146,
+          "passing_pairs": 3385,
+          "raw": 250,
+          "teachers": 4096
+        },
+        "before": {
+          "cal_passing": 16254,
+          "calibrated": 254,
+          "complete": 256,
+          "mean_fill": 16.0,
+          "passing": 16146,
+          "passing_pairs": 3385,
+          "raw": 250,
+          "teachers": 4096
+        },
+        "paired": {
+          "calibrated": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 256,
+            "wins": 0
+          },
+          "raw": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 256,
+            "wins": 0
+          }
+        },
+        "requests": 256,
+        "rescued": 0,
+        "rescued_raw_fail": 0,
+        "rescued_raw_pass": 0,
+        "still_incomplete": 0,
+        "unexpected_changes": 0
+      },
+      "scarce/prismatic": {
+        "after": {
+          "cal_passing": 15891,
+          "calibrated": 248,
+          "complete": 256,
+          "mean_fill": 16.0,
+          "passing": 15835,
+          "passing_pairs": 3270,
+          "raw": 247,
+          "teachers": 4096
+        },
+        "before": {
+          "cal_passing": 15891,
+          "calibrated": 248,
+          "complete": 255,
+          "mean_fill": 15.9921875,
+          "passing": 15835,
+          "passing_pairs": 3269,
+          "raw": 247,
+          "teachers": 4094
+        },
+        "paired": {
+          "calibrated": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 256,
+            "wins": 0
+          },
+          "raw": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 256,
+            "wins": 0
+          }
+        },
+        "requests": 256,
+        "rescued": 1,
+        "rescued_raw_fail": 1,
+        "rescued_raw_pass": 0,
+        "still_incomplete": 0,
+        "unexpected_changes": 0
+      },
+      "strong/cyanotype": {
+        "after": {
+          "cal_passing": 939,
+          "calibrated": 13,
+          "complete": 26,
+          "mean_fill": 11.77734375,
+          "passing": 754,
+          "passing_pairs": 1405,
+          "raw": 10,
+          "teachers": 3015
+        },
+        "before": {
+          "cal_passing": 544,
+          "calibrated": 8,
+          "complete": 11,
+          "mean_fill": 11.0,
+          "passing": 479,
+          "passing_pairs": 1448,
+          "raw": 7,
+          "teachers": 2816
+        },
+        "paired": {
+          "calibrated": {
+            "difference_pp": 1.953,
+            "interval_pp": [
+              0.391,
+              3.906
+            ],
+            "losses": 0,
+            "ties": 251,
+            "wins": 5
+          },
+          "raw": {
+            "difference_pp": 1.172,
+            "interval_pp": [
+              0.0,
+              2.734
+            ],
+            "losses": 0,
+            "ties": 253,
+            "wins": 3
+          }
+        },
+        "requests": 256,
+        "rescued": 15,
+        "rescued_raw_fail": 12,
+        "rescued_raw_pass": 3,
+        "still_incomplete": 230,
+        "unexpected_changes": 0
+      },
+      "strong/prismatic": {
+        "after": {
+          "cal_passing": 287,
+          "calibrated": 4,
+          "complete": 27,
+          "mean_fill": 11.3671875,
+          "passing": 160,
+          "passing_pairs": 1293,
+          "raw": 2,
+          "teachers": 2910
+        },
+        "before": {
+          "cal_passing": 165,
+          "calibrated": 2,
+          "complete": 10,
+          "mean_fill": 10.62890625,
+          "passing": 94,
+          "passing_pairs": 1359,
+          "raw": 1,
+          "teachers": 2721
+        },
+        "paired": {
+          "calibrated": {
+            "difference_pp": 0.781,
+            "interval_pp": [
+              0.0,
+              1.953
+            ],
+            "losses": 0,
+            "ties": 254,
+            "wins": 2
+          },
+          "raw": {
+            "difference_pp": 0.391,
+            "interval_pp": [
+              0.0,
+              1.172
+            ],
+            "losses": 0,
+            "ties": 255,
+            "wins": 1
+          }
+        },
+        "requests": 256,
+        "rescued": 17,
+        "rescued_raw_fail": 16,
+        "rescued_raw_pass": 1,
+        "still_incomplete": 229,
+        "unexpected_changes": 0
+      }
+    },
+    "overall": {
+      "after": {
+        "cal_passing": 33371,
+        "calibrated": 519,
+        "complete": 565,
+        "mean_fill": 13.7861328125,
+        "passing": 32895,
+        "passing_pairs": 9353,
+        "raw": 509,
+        "teachers": 14117
+      },
+      "before": {
+        "cal_passing": 32854,
+        "calibrated": 512,
+        "complete": 532,
+        "mean_fill": 13.4052734375,
+        "passing": 32554,
+        "passing_pairs": 9461,
+        "raw": 505,
+        "teachers": 13727
+      },
+      "paired": {
+        "calibrated": {
+          "difference_pp": 0.684,
+          "interval_pp": [
+            0.195,
+            1.172
+          ],
+          "losses": 0,
+          "ties": 1017,
+          "wins": 7
+        },
+        "raw": {
+          "difference_pp": 0.391,
+          "interval_pp": [
+            0.098,
+            0.781
+          ],
+          "losses": 0,
+          "ties": 1020,
+          "wins": 4
+        }
+      },
+      "requests": 1024,
+      "rescued": 33,
+      "rescued_raw_fail": 29,
+      "rescued_raw_pass": 4,
+      "still_incomplete": 459,
+      "unexpected_changes": 0
+    }
+  },
+  "balanced": {
+    "cells": {
+      "scarce/cyanotype": {
+        "after": {
+          "cal_passing": 15999,
+          "calibrated": 246,
+          "complete": 256,
+          "mean_fill": 16.0,
+          "passing": 15372,
+          "passing_pairs": 3299,
+          "raw": 237,
+          "teachers": 4096
+        },
+        "before": {
+          "cal_passing": 15153,
+          "calibrated": 234,
+          "complete": 242,
+          "mean_fill": 15.921875,
+          "passing": 14634,
+          "passing_pairs": 3292,
+          "raw": 227,
+          "teachers": 4076
+        },
+        "paired": {
+          "calibrated": {
+            "difference_pp": 4.688,
+            "interval_pp": [
+              2.344,
+              7.422
+            ],
+            "losses": 0,
+            "ties": 244,
+            "wins": 12
+          },
+          "raw": {
+            "difference_pp": 3.906,
+            "interval_pp": [
+              1.562,
+              6.25
+            ],
+            "losses": 0,
+            "ties": 246,
+            "wins": 10
+          }
+        },
+        "requests": 256,
+        "rescued": 14,
+        "rescued_raw_fail": 4,
+        "rescued_raw_pass": 10,
+        "still_incomplete": 0,
+        "unexpected_changes": 0
+      },
+      "scarce/prismatic": {
+        "after": {
+          "cal_passing": 13724,
+          "calibrated": 211,
+          "complete": 256,
+          "mean_fill": 16.0,
+          "passing": 12601,
+          "passing_pairs": 3057,
+          "raw": 194,
+          "teachers": 4096
+        },
+        "before": {
+          "cal_passing": 13031,
+          "calibrated": 201,
+          "complete": 239,
+          "mean_fill": 15.87890625,
+          "passing": 12024,
+          "passing_pairs": 3052,
+          "raw": 185,
+          "teachers": 4065
+        },
+        "paired": {
+          "calibrated": {
+            "difference_pp": 3.906,
+            "interval_pp": [
+              1.562,
+              6.641
+            ],
+            "losses": 0,
+            "ties": 246,
+            "wins": 10
+          },
+          "raw": {
+            "difference_pp": 3.516,
+            "interval_pp": [
+              1.562,
+              5.859
+            ],
+            "losses": 0,
+            "ties": 247,
+            "wins": 9
+          }
+        },
+        "requests": 256,
+        "rescued": 17,
+        "rescued_raw_fail": 8,
+        "rescued_raw_pass": 9,
+        "still_incomplete": 0,
+        "unexpected_changes": 0
+      },
+      "strong/cyanotype": {
+        "after": {
+          "cal_passing": 570,
+          "calibrated": 7,
+          "complete": 19,
+          "mean_fill": 11.6796875,
+          "passing": 345,
+          "passing_pairs": 1398,
+          "raw": 4,
+          "teachers": 2990
+        },
+        "before": {
+          "cal_passing": 212,
+          "calibrated": 3,
+          "complete": 5,
+          "mean_fill": 10.203125,
+          "passing": 149,
+          "passing_pairs": 1474,
+          "raw": 2,
+          "teachers": 2612
+        },
+        "paired": {
+          "calibrated": {
+            "difference_pp": 1.562,
+            "interval_pp": [
+              0.391,
+              3.125
+            ],
+            "losses": 0,
+            "ties": 252,
+            "wins": 4
+          },
+          "raw": {
+            "difference_pp": 0.781,
+            "interval_pp": [
+              0.0,
+              1.953
+            ],
+            "losses": 0,
+            "ties": 254,
+            "wins": 2
+          }
+        },
+        "requests": 256,
+        "rescued": 14,
+        "rescued_raw_fail": 12,
+        "rescued_raw_pass": 2,
+        "still_incomplete": 237,
+        "unexpected_changes": 0
+      },
+      "strong/prismatic": {
+        "after": {
+          "cal_passing": 189,
+          "calibrated": 1,
+          "complete": 26,
+          "mean_fill": 11.37890625,
+          "passing": 80,
+          "passing_pairs": 1292,
+          "raw": 0,
+          "teachers": 2913
+        },
+        "before": {
+          "cal_passing": 58,
+          "calibrated": 0,
+          "complete": 2,
+          "mean_fill": 9.9140625,
+          "passing": 0,
+          "passing_pairs": 1381,
+          "raw": 0,
+          "teachers": 2538
+        },
+        "paired": {
+          "calibrated": {
+            "difference_pp": 0.391,
+            "interval_pp": [
+              0.0,
+              1.172
+            ],
+            "losses": 0,
+            "ties": 255,
+            "wins": 1
+          },
+          "raw": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 256,
+            "wins": 0
+          }
+        },
+        "requests": 256,
+        "rescued": 24,
+        "rescued_raw_fail": 24,
+        "rescued_raw_pass": 0,
+        "still_incomplete": 230,
+        "unexpected_changes": 0
+      }
+    },
+    "overall": {
+      "after": {
+        "cal_passing": 30482,
+        "calibrated": 465,
+        "complete": 557,
+        "mean_fill": 13.7646484375,
+        "passing": 28398,
+        "passing_pairs": 9046,
+        "raw": 435,
+        "teachers": 14095
+      },
+      "before": {
+        "cal_passing": 28454,
+        "calibrated": 438,
+        "complete": 488,
+        "mean_fill": 12.9794921875,
+        "passing": 26807,
+        "passing_pairs": 9199,
+        "raw": 414,
+        "teachers": 13291
+      },
+      "paired": {
+        "calibrated": {
+          "difference_pp": 2.637,
+          "interval_pp": [
+            1.758,
+            3.711
+          ],
+          "losses": 0,
+          "ties": 997,
+          "wins": 27
+        },
+        "raw": {
+          "difference_pp": 2.051,
+          "interval_pp": [
+            1.27,
+            3.027
+          ],
+          "losses": 0,
+          "ties": 1003,
+          "wins": 21
+        }
+      },
+      "requests": 1024,
+      "rescued": 69,
+      "rescued_raw_fail": 48,
+      "rescued_raw_pass": 21,
+      "still_incomplete": 467,
+      "unexpected_changes": 0
+    }
+  }
+}

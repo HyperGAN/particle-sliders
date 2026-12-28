@@ -1,0 +1,487 @@
+{
+  "plan": {
+    "batch": 4,
+    "cap": 4,
+    "charge": 0.1,
+    "reward": "rank",
+    "start": 2,
+    "starts": 32
+  },
+  "requests": 320,
+  "steps": [
+    {
+      "batch": 4,
+      "cap": 4,
+      "charge": 0.1,
+      "reward": "rank",
+      "start": 2,
+      "starts": 24
+    },
+    {
+      "batch": 4,
+      "cap": 4,
+      "charge": 0.1,
+      "reward": "rank",
+      "start": 2,
+      "starts": 32
+    }
+  ],
+  "trace": [
+    {
+      "passing": 18096,
+      "plan": {
+        "batch": 4,
+        "cap": 4,
+        "charge": 0.1,
+        "reward": "rank",
+        "start": 2,
+        "starts": 24
+      },
+      "working": 277
+    },
+    {
+      "passing": 18267,
+      "plan": {
+        "batch": 4,
+        "cap": 4,
+        "charge": 0.1,
+        "reward": "rank",
+        "start": 1,
+        "starts": 24
+      },
+      "working": 283
+    },
+    {
+      "passing": 17384,
+      "plan": {
+        "batch": 4,
+        "cap": 5,
+        "charge": 0.1,
+        "reward": "rank",
+        "start": 2,
+        "starts": 24
+      },
+      "working": 266
+    },
+    {
+      "passing": 17131,
+      "plan": {
+        "batch": 4,
+        "cap": 6,
+        "charge": 0.1,
+        "reward": "rank",
+        "start": 2,
+        "starts": 24
+      },
+      "working": 261
+    },
+    {
+      "passing": 18098,
+      "plan": {
+        "batch": 2,
+        "cap": 4,
+        "charge": 0.1,
+        "reward": "rank",
+        "start": 2,
+        "starts": 24
+      },
+      "working": 277
+    },
+    {
+      "passing": 17996,
+      "plan": {
+        "batch": 8,
+        "cap": 4,
+        "charge": 0.1,
+        "reward": "rank",
+        "start": 2,
+        "starts": 24
+      },
+      "working": 274
+    },
+    {
+      "passing": 18098,
+      "plan": {
+        "batch": 12,
+        "cap": 4,
+        "charge": 0.1,
+        "reward": "rank",
+        "start": 2,
+        "starts": 24
+      },
+      "working": 277
+    },
+    {
+      "passing": 17195,
+      "plan": {
+        "batch": 4,
+        "cap": 4,
+        "charge": 0.1,
+        "reward": "gain",
+        "start": 2,
+        "starts": 24
+      },
+      "working": 262
+    },
+    {
+      "passing": 18075,
+      "plan": {
+        "batch": 4,
+        "cap": 4,
+        "charge": 0.1,
+        "reward": "clear",
+        "start": 2,
+        "starts": 24
+      },
+      "working": 276
+    },
+    {
+      "passing": 17977,
+      "plan": {
+        "batch": 4,
+        "cap": 4,
+        "charge": 0.1,
+        "reward": "mixed",
+        "start": 2,
+        "starts": 24
+      },
+      "working": 275
+    },
+    {
+      "passing": 18073,
+      "plan": {
+        "batch": 4,
+        "cap": 4,
+        "charge": 0.0,
+        "reward": "rank",
+        "start": 2,
+        "starts": 24
+      },
+      "working": 278
+    },
+    {
+      "passing": 18056,
+      "plan": {
+        "batch": 4,
+        "cap": 4,
+        "charge": 0.05,
+        "reward": "rank",
+        "start": 2,
+        "starts": 24
+      },
+      "working": 277
+    },
+    {
+      "passing": 17805,
+      "plan": {
+        "batch": 4,
+        "cap": 4,
+        "charge": 0.25,
+        "reward": "rank",
+        "start": 2,
+        "starts": 24
+      },
+      "working": 274
+    },
+    {
+      "passing": 17583,
+      "plan": {
+        "batch": 4,
+        "cap": 4,
+        "charge": 0.5,
+        "reward": "rank",
+        "start": 2,
+        "starts": 24
+      },
+      "working": 268
+    },
+    {
+      "passing": 17607,
+      "plan": {
+        "batch": 4,
+        "cap": 4,
+        "charge": 1.0,
+        "reward": "rank",
+        "start": 2,
+        "starts": 24
+      },
+      "working": 268
+    },
+    {
+      "passing": 12460,
+      "plan": {
+        "batch": 4,
+        "cap": 4,
+        "charge": 0.1,
+        "reward": "rank",
+        "start": 1,
+        "starts": 20
+      },
+      "working": 194
+    },
+    {
+      "passing": 12460,
+      "plan": {
+        "batch": 4,
+        "cap": 4,
+        "charge": 0.1,
+        "reward": "rank",
+        "start": 2,
+        "starts": 20
+      },
+      "working": 194
+    },
+    {
+      "passing": 18041,
+      "plan": {
+        "batch": 4,
+        "cap": 4,
+        "charge": 0.1,
+        "reward": "rank",
+        "start": 1,
+        "starts": 28
+      },
+      "working": 276
+    },
+    {
+      "passing": 18182,
+      "plan": {
+        "batch": 4,
+        "cap": 4,
+        "charge": 0.1,
+        "reward": "rank",
+        "start": 2,
+        "starts": 28
+      },
+      "working": 277
+    },
+    {
+      "passing": 17150,
+      "plan": {
+        "batch": 4,
+        "cap": 4,
+        "charge": 0.1,
+        "reward": "rank",
+        "start": 1,
+        "starts": 32
+      },
+      "working": 260
+    },
+    {
+      "passing": 18590,
+      "plan": {
+        "batch": 4,
+        "cap": 4,
+        "charge": 0.1,
+        "reward": "rank",
+        "start": 2,
+        "starts": 32
+      },
+      "working": 284
+    },
+    {
+      "passing": 16245,
+      "plan": {
+        "batch": 4,
+        "cap": 4,
+        "charge": 0.1,
+        "reward": "rank",
+        "start": 1,
+        "starts": 36
+      },
+      "working": 244
+    },
+    {
+      "passing": 16670,
+      "plan": {
+        "batch": 4,
+        "cap": 4,
+        "charge": 0.1,
+        "reward": "rank",
+        "start": 1,
+        "starts": 40
+      },
+      "working": 248
+    },
+    {
+      "passing": 16795,
+      "plan": {
+        "batch": 4,
+        "cap": 4,
+        "charge": 0.1,
+        "reward": "rank",
+        "start": 1,
+        "starts": 44
+      },
+      "working": 258
+    },
+    {
+      "passing": 17118,
+      "plan": {
+        "batch": 4,
+        "cap": 4,
+        "charge": 0.1,
+        "reward": "rank",
+        "start": 1,
+        "starts": 48
+      },
+      "working": 261
+    },
+    {
+      "passing": 18590,
+      "plan": {
+        "batch": 4,
+        "cap": 5,
+        "charge": 0.1,
+        "reward": "rank",
+        "start": 2,
+        "starts": 32
+      },
+      "working": 284
+    },
+    {
+      "passing": 18590,
+      "plan": {
+        "batch": 4,
+        "cap": 6,
+        "charge": 0.1,
+        "reward": "rank",
+        "start": 2,
+        "starts": 32
+      },
+      "working": 284
+    },
+    {
+      "passing": 18590,
+      "plan": {
+        "batch": 2,
+        "cap": 4,
+        "charge": 0.1,
+        "reward": "rank",
+        "start": 2,
+        "starts": 32
+      },
+      "working": 284
+    },
+    {
+      "passing": 18590,
+      "plan": {
+        "batch": 8,
+        "cap": 4,
+        "charge": 0.1,
+        "reward": "rank",
+        "start": 2,
+        "starts": 32
+      },
+      "working": 284
+    },
+    {
+      "passing": 18590,
+      "plan": {
+        "batch": 12,
+        "cap": 4,
+        "charge": 0.1,
+        "reward": "rank",
+        "start": 2,
+        "starts": 32
+      },
+      "working": 284
+    },
+    {
+      "passing": 18590,
+      "plan": {
+        "batch": 4,
+        "cap": 4,
+        "charge": 0.1,
+        "reward": "gain",
+        "start": 2,
+        "starts": 32
+      },
+      "working": 284
+    },
+    {
+      "passing": 18590,
+      "plan": {
+        "batch": 4,
+        "cap": 4,
+        "charge": 0.1,
+        "reward": "clear",
+        "start": 2,
+        "starts": 32
+      },
+      "working": 284
+    },
+    {
+      "passing": 18590,
+      "plan": {
+        "batch": 4,
+        "cap": 4,
+        "charge": 0.1,
+        "reward": "mixed",
+        "start": 2,
+        "starts": 32
+      },
+      "working": 284
+    },
+    {
+      "passing": 18590,
+      "plan": {
+        "batch": 4,
+        "cap": 4,
+        "charge": 0.0,
+        "reward": "rank",
+        "start": 2,
+        "starts": 32
+      },
+      "working": 284
+    },
+    {
+      "passing": 18590,
+      "plan": {
+        "batch": 4,
+        "cap": 4,
+        "charge": 0.05,
+        "reward": "rank",
+        "start": 2,
+        "starts": 32
+      },
+      "working": 284
+    },
+    {
+      "passing": 18590,
+      "plan": {
+        "batch": 4,
+        "cap": 4,
+        "charge": 0.25,
+        "reward": "rank",
+        "start": 2,
+        "starts": 32
+      },
+      "working": 284
+    },
+    {
+      "passing": 18590,
+      "plan": {
+        "batch": 4,
+        "cap": 4,
+        "charge": 0.5,
+        "reward": "rank",
+        "start": 2,
+        "starts": 32
+      },
+      "working": 284
+    },
+    {
+      "passing": 18590,
+      "plan": {
+        "batch": 4,
+        "cap": 4,
+        "charge": 1.0,
+        "reward": "rank",
+        "start": 2,
+        "starts": 32
+      },
+      "working": 284
+    }
+  ]
+}

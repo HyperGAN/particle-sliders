@@ -1,0 +1,197 @@
+{
+  "arms": {
+    "agreement": {
+      "early": {
+        "added": 0,
+        "attempts": 40,
+        "fast": 36,
+        "game": 15,
+        "lost": 21
+      },
+      "past": {
+        "added": 0,
+        "attempts": 400,
+        "fast": 381,
+        "game": 162,
+        "lost": 219
+      },
+      "rates": {
+        "all_history": 0.4065,
+        "fast": 0.954,
+        "old_game": 0.405,
+        "small_history": 0.42899999999999994
+      }
+    },
+    "balanced": {
+      "early": {
+        "added": 0,
+        "attempts": 40,
+        "fast": 28,
+        "game": 7,
+        "lost": 21
+      },
+      "past": {
+        "added": 1,
+        "attempts": 400,
+        "fast": 271,
+        "game": 66,
+        "lost": 206
+      },
+      "rates": {
+        "all_history": 0.1605000000000001,
+        "fast": 0.673,
+        "old_game": 0.165,
+        "small_history": 0.14800000000000002
+      }
+    },
+    "breadth": {
+      "early": {
+        "added": 0,
+        "attempts": 40,
+        "fast": 29,
+        "game": 9,
+        "lost": 20
+      },
+      "past": {
+        "added": 0,
+        "attempts": 240,
+        "fast": 179,
+        "game": 52,
+        "lost": 127
+      },
+      "rates": {
+        "all_history": 0.17583333333333329,
+        "fast": 0.705,
+        "old_game": 0.21666666666666667,
+        "small_history": 0.20499999999999996
+      }
+    },
+    "full": {
+      "early": {
+        "added": 0,
+        "attempts": 40,
+        "fast": 40,
+        "game": 37,
+        "lost": 3
+      },
+      "past": {
+        "added": 0,
+        "attempts": 320,
+        "fast": 319,
+        "game": 306,
+        "lost": 13
+      },
+      "rates": {
+        "all_history": 0.955375,
+        "fast": 0.996,
+        "old_game": 0.95625,
+        "small_history": 0.921
+      }
+    },
+    "reference": {
+      "early": {
+        "added": 0,
+        "attempts": 40,
+        "fast": 40,
+        "game": 36,
+        "lost": 4
+      },
+      "past": {
+        "added": 0,
+        "attempts": 320,
+        "fast": 319,
+        "game": 308,
+        "lost": 11
+      },
+      "rates": {
+        "all_history": 0.9476249999999999,
+        "fast": 0.982,
+        "old_game": 0.9625,
+        "small_history": 0.882
+      }
+    },
+    "small": {
+      "early": {
+        "added": 0,
+        "attempts": 40,
+        "fast": 40,
+        "game": 36,
+        "lost": 4
+      },
+      "past": {
+        "added": 0,
+        "attempts": 320,
+        "fast": 319,
+        "game": 308,
+        "lost": 11
+      },
+      "rates": {
+        "all_history": 0.9396249999999999,
+        "fast": 0.974,
+        "old_game": 0.9625,
+        "small_history": 0.874
+      }
+    }
+  },
+  "gain_pp": {
+    "agreement/balanced": {
+      "all_history": 24.599999999999987,
+      "fast": 28.09999999999999,
+      "old_game": 24.000000000000004,
+      "small_history": 28.09999999999999
+    },
+    "agreement/breadth": {
+      "all_history": 23.06666666666667,
+      "fast": 24.9,
+      "old_game": 18.833333333333336,
+      "small_history": 22.4
+    },
+    "breadth/balanced": {
+      "all_history": 1.53333333333332,
+      "fast": 3.1999999999999917,
+      "old_game": 5.166666666666667,
+      "small_history": 5.699999999999994
+    },
+    "full/agreement": {
+      "all_history": 54.8875,
+      "fast": 4.200000000000004,
+      "old_game": 55.125,
+      "small_history": 49.20000000000001
+    },
+    "full/balanced": {
+      "all_history": 79.48749999999998,
+      "fast": 32.3,
+      "old_game": 79.125,
+      "small_history": 77.3
+    },
+    "reference/full": {
+      "all_history": -0.7750000000000035,
+      "fast": -1.4000000000000012,
+      "old_game": 0.6249999999999978,
+      "small_history": -3.9000000000000035
+    },
+    "small/balanced": {
+      "all_history": 77.91249999999998,
+      "fast": 30.099999999999994,
+      "old_game": 79.75,
+      "small_history": 72.6
+    },
+    "small/full": {
+      "all_history": -1.5750000000000042,
+      "fast": -2.200000000000002,
+      "old_game": 0.6249999999999978,
+      "small_history": -4.700000000000005
+    },
+    "small/reference": {
+      "all_history": -0.8000000000000007,
+      "fast": -0.8000000000000007,
+      "old_game": 0.0,
+      "small_history": -0.8000000000000007
+    }
+  },
+  "history": "f47e10dc17ba1ac03d52d88d045aad952a5db60fd0dee5060faf0be3116cec19",
+  "plans": [
+    "937a13f5b1b72dd324e718aa62d79d84229e52fdbaa8141a4d7505541b754f10",
+    "22f82f4734f75b24a74564fc7b635f72502a9f2ceea14460987189b8345570a3"
+  ]
+}

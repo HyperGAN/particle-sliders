@@ -1,0 +1,1873 @@
+{
+  "decision": {
+    "overall_gain": false,
+    "passes": false,
+    "styles": {
+      "cyan": {
+        "beats_neutral": true,
+        "clean": false,
+        "enough": false,
+        "preserved": false,
+        "reference": true,
+        "specific": true,
+        "visual_beats_neutral": true,
+        "visual_preserved": false
+      },
+      "sepia": {
+        "beats_neutral": false,
+        "clean": false,
+        "enough": false,
+        "preserved": true,
+        "reference": true,
+        "specific": true,
+        "visual_beats_neutral": true,
+        "visual_preserved": true
+      }
+    }
+  },
+  "fusion_sha256": "5fa3daa052d3cefe72ce2bcc5e47a0ba8e0534cdc02c6c0992b24e179c39ea15",
+  "visual": {
+    "cells": {
+      "set1/cyan": {
+        "common/chart_exact": {
+          "individual": {
+            "a": 6,
+            "b": 6,
+            "c": 5
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 7
+        },
+        "common/chart_mean": {
+          "individual": {
+            "a": 2,
+            "b": 2,
+            "c": 2
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 2,
+          "unknowns": 0,
+          "useful": 2,
+          "visible": 2
+        },
+        "common/chart_mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "common/photo_exact": {
+          "individual": {
+            "a": 6,
+            "b": 6,
+            "c": 5
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 7
+        },
+        "common/photo_mean": {
+          "individual": {
+            "a": 1,
+            "b": 2,
+            "c": 2
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 1,
+          "unknowns": 0,
+          "useful": 2,
+          "visible": 2
+        },
+        "common/photo_mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "original/mean": {
+          "individual": {
+            "a": 2,
+            "b": 2,
+            "c": 2
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 2,
+          "unknowns": 0,
+          "useful": 2,
+          "visible": 2
+        },
+        "original/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "ridge/mean": {
+          "individual": {
+            "a": 2,
+            "b": 2,
+            "c": 2
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 2,
+          "unknowns": 0,
+          "useful": 2,
+          "visible": 2
+        },
+        "ridge/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        }
+      },
+      "set1/sepia": {
+        "common/chart_exact": {
+          "individual": {
+            "a": 4,
+            "b": 3,
+            "c": 3
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 3,
+          "unknowns": 0,
+          "useful": 3,
+          "visible": 4
+        },
+        "common/chart_mean": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "common/chart_mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "common/photo_exact": {
+          "individual": {
+            "a": 6,
+            "b": 6,
+            "c": 6
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 7
+        },
+        "common/photo_mean": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "common/photo_mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "original/mean": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "original/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "ridge/mean": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "ridge/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        }
+      },
+      "set2/cyan": {
+        "common/chart_exact": {
+          "individual": {
+            "a": 6,
+            "b": 6,
+            "c": 5
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 7
+        },
+        "common/chart_mean": {
+          "individual": {
+            "a": 6,
+            "b": 6,
+            "c": 5
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 7
+        },
+        "common/chart_mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "common/photo_exact": {
+          "individual": {
+            "a": 6,
+            "b": 7,
+            "c": 5
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 7
+        },
+        "common/photo_mean": {
+          "individual": {
+            "a": 5,
+            "b": 5,
+            "c": 5
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 6
+        },
+        "common/photo_mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "original/mean": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 6
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "original/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "ridge/mean": {
+          "individual": {
+            "a": 5,
+            "b": 5,
+            "c": 5
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 5
+        },
+        "ridge/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        }
+      },
+      "set2/sepia": {
+        "common/chart_exact": {
+          "individual": {
+            "a": 4,
+            "b": 3,
+            "c": 3
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 3,
+          "unknowns": 0,
+          "useful": 3,
+          "visible": 4
+        },
+        "common/chart_mean": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "common/chart_mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "common/photo_exact": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "common/photo_mean": {
+          "individual": {
+            "a": 7,
+            "b": 5,
+            "c": 6
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 7
+        },
+        "common/photo_mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "original/mean": {
+          "individual": {
+            "a": 7,
+            "b": 6,
+            "c": 6
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 7
+        },
+        "original/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "ridge/mean": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "ridge/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        }
+      },
+      "set3/cyan": {
+        "common/chart_exact": {
+          "individual": {
+            "a": 6,
+            "b": 6,
+            "c": 5
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 7
+        },
+        "common/chart_mean": {
+          "individual": {
+            "a": 4,
+            "b": 4,
+            "c": 2
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 2,
+          "unknowns": 0,
+          "useful": 4,
+          "visible": 4
+        },
+        "common/chart_mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "common/photo_exact": {
+          "individual": {
+            "a": 4,
+            "b": 3,
+            "c": 3
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 3,
+          "unknowns": 0,
+          "useful": 3,
+          "visible": 4
+        },
+        "common/photo_mean": {
+          "individual": {
+            "a": 6,
+            "b": 5,
+            "c": 5
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 5
+        },
+        "common/photo_mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "original/mean": {
+          "individual": {
+            "a": 6,
+            "b": 6,
+            "c": 5
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 6
+        },
+        "original/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "ridge/mean": {
+          "individual": {
+            "a": 4,
+            "b": 5,
+            "c": 4
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 3,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 5
+        },
+        "ridge/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        }
+      },
+      "set3/sepia": {
+        "common/chart_exact": {
+          "individual": {
+            "a": 4,
+            "b": 3,
+            "c": 3
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 3,
+          "unknowns": 0,
+          "useful": 3,
+          "visible": 4
+        },
+        "common/chart_mean": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "common/chart_mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "common/photo_exact": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "common/photo_mean": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "common/photo_mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "original/mean": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "original/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "ridge/mean": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "ridge/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        }
+      },
+      "set4/cyan": {
+        "common/chart_exact": {
+          "individual": {
+            "a": 6,
+            "b": 7,
+            "c": 5
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 7
+        },
+        "common/chart_mean": {
+          "individual": {
+            "a": 5,
+            "b": 5,
+            "c": 5
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 5
+        },
+        "common/chart_mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "common/photo_exact": {
+          "individual": {
+            "a": 4,
+            "b": 4,
+            "c": 3
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 3,
+          "unknowns": 0,
+          "useful": 4,
+          "visible": 5
+        },
+        "common/photo_mean": {
+          "individual": {
+            "a": 4,
+            "b": 5,
+            "c": 5
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 4,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 5
+        },
+        "common/photo_mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "original/mean": {
+          "individual": {
+            "a": 5,
+            "b": 5,
+            "c": 5
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 5
+        },
+        "original/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "ridge/mean": {
+          "individual": {
+            "a": 5,
+            "b": 5,
+            "c": 5
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 5
+        },
+        "ridge/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        }
+      },
+      "set4/sepia": {
+        "common/chart_exact": {
+          "individual": {
+            "a": 4,
+            "b": 4,
+            "c": 4
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 3,
+          "unknowns": 0,
+          "useful": 4,
+          "visible": 5
+        },
+        "common/chart_mean": {
+          "individual": {
+            "a": 6,
+            "b": 4,
+            "c": 5
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 4,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 6
+        },
+        "common/chart_mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "common/photo_exact": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "common/photo_mean": {
+          "individual": {
+            "a": 5,
+            "b": 5,
+            "c": 6
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 6
+        },
+        "common/photo_mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "original/mean": {
+          "individual": {
+            "a": 5,
+            "b": 5,
+            "c": 6
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 6
+        },
+        "original/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "ridge/mean": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "ridge/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        }
+      }
+    },
+    "overall": {
+      "common/chart_exact": {
+        "individual": {
+          "a": 40,
+          "b": 38,
+          "c": 33
+        },
+        "intact": 56,
+        "judged": 64,
+        "match": 64,
+        "slots": 64,
+        "unanimous": 32,
+        "unknowns": 0,
+        "useful": 37,
+        "visible": 45
+      },
+      "common/chart_mean": {
+        "individual": {
+          "a": 30,
+          "b": 28,
+          "c": 26
+        },
+        "intact": 42,
+        "judged": 48,
+        "match": 48,
+        "slots": 64,
+        "unanimous": 25,
+        "unknowns": 0,
+        "useful": 29,
+        "visible": 32
+      },
+      "common/chart_mean_neutral": {
+        "individual": {
+          "a": 0,
+          "b": 0,
+          "c": 0
+        },
+        "intact": 42,
+        "judged": 48,
+        "match": 48,
+        "slots": 64,
+        "unanimous": 0,
+        "unknowns": 0,
+        "useful": 0,
+        "visible": 0
+      },
+      "common/photo_exact": {
+        "individual": {
+          "a": 47,
+          "b": 47,
+          "c": 43
+        },
+        "intact": 56,
+        "judged": 64,
+        "match": 64,
+        "slots": 64,
+        "unanimous": 43,
+        "unknowns": 0,
+        "useful": 46,
+        "visible": 54
+      },
+      "common/photo_mean": {
+        "individual": {
+          "a": 28,
+          "b": 27,
+          "c": 29
+        },
+        "intact": 42,
+        "judged": 48,
+        "match": 48,
+        "slots": 64,
+        "unanimous": 25,
+        "unknowns": 0,
+        "useful": 28,
+        "visible": 31
+      },
+      "common/photo_mean_neutral": {
+        "individual": {
+          "a": 0,
+          "b": 0,
+          "c": 0
+        },
+        "intact": 42,
+        "judged": 48,
+        "match": 48,
+        "slots": 64,
+        "unanimous": 0,
+        "unknowns": 0,
+        "useful": 0,
+        "visible": 0
+      },
+      "identity/zero": {
+        "individual": {
+          "a": 0,
+          "b": 0,
+          "c": 0
+        },
+        "intact": 56,
+        "judged": 64,
+        "match": 64,
+        "slots": 64,
+        "unanimous": 0,
+        "unknowns": 0,
+        "useful": 0,
+        "visible": 0
+      },
+      "original/mean": {
+        "individual": {
+          "a": 32,
+          "b": 31,
+          "c": 30
+        },
+        "intact": 42,
+        "judged": 48,
+        "match": 48,
+        "slots": 64,
+        "unanimous": 29,
+        "unknowns": 0,
+        "useful": 31,
+        "visible": 34
+      },
+      "original/mean_neutral": {
+        "individual": {
+          "a": 0,
+          "b": 0,
+          "c": 0
+        },
+        "intact": 42,
+        "judged": 48,
+        "match": 48,
+        "slots": 64,
+        "unanimous": 0,
+        "unknowns": 0,
+        "useful": 0,
+        "visible": 0
+      },
+      "ridge/mean": {
+        "individual": {
+          "a": 30,
+          "b": 31,
+          "c": 30
+        },
+        "intact": 42,
+        "judged": 48,
+        "match": 48,
+        "slots": 64,
+        "unanimous": 29,
+        "unknowns": 0,
+        "useful": 31,
+        "visible": 33
+      },
+      "ridge/mean_neutral": {
+        "individual": {
+          "a": 0,
+          "b": 0,
+          "c": 0
+        },
+        "intact": 42,
+        "judged": 48,
+        "match": 48,
+        "slots": 64,
+        "unanimous": 0,
+        "unknowns": 0,
+        "useful": 0,
+        "visible": 0
+      }
+    },
+    "styles": {
+      "cyan": {
+        "common/chart_exact": {
+          "individual": {
+            "a": 24,
+            "b": 25,
+            "c": 20
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 20,
+          "unknowns": 0,
+          "useful": 24,
+          "visible": 28
+        },
+        "common/chart_mean": {
+          "individual": {
+            "a": 17,
+            "b": 17,
+            "c": 14
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 14,
+          "unknowns": 0,
+          "useful": 17,
+          "visible": 18
+        },
+        "common/chart_mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "common/photo_exact": {
+          "individual": {
+            "a": 20,
+            "b": 20,
+            "c": 16
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 16,
+          "unknowns": 0,
+          "useful": 19,
+          "visible": 23
+        },
+        "common/photo_mean": {
+          "individual": {
+            "a": 16,
+            "b": 17,
+            "c": 17
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 15,
+          "unknowns": 0,
+          "useful": 17,
+          "visible": 18
+        },
+        "common/photo_mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "original/mean": {
+          "individual": {
+            "a": 20,
+            "b": 20,
+            "c": 18
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 18,
+          "unknowns": 0,
+          "useful": 20,
+          "visible": 21
+        },
+        "original/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "ridge/mean": {
+          "individual": {
+            "a": 16,
+            "b": 17,
+            "c": 16
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 15,
+          "unknowns": 0,
+          "useful": 17,
+          "visible": 17
+        },
+        "ridge/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        }
+      },
+      "sepia": {
+        "common/chart_exact": {
+          "individual": {
+            "a": 16,
+            "b": 13,
+            "c": 13
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 12,
+          "unknowns": 0,
+          "useful": 13,
+          "visible": 17
+        },
+        "common/chart_mean": {
+          "individual": {
+            "a": 13,
+            "b": 11,
+            "c": 12
+          },
+          "intact": 14,
+          "judged": 16,
+          "match": 16,
+          "slots": 32,
+          "unanimous": 11,
+          "unknowns": 0,
+          "useful": 12,
+          "visible": 14
+        },
+        "common/chart_mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 14,
+          "judged": 16,
+          "match": 16,
+          "slots": 32,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "common/photo_exact": {
+          "individual": {
+            "a": 27,
+            "b": 27,
+            "c": 27
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 27,
+          "unknowns": 0,
+          "useful": 27,
+          "visible": 31
+        },
+        "common/photo_mean": {
+          "individual": {
+            "a": 12,
+            "b": 10,
+            "c": 12
+          },
+          "intact": 14,
+          "judged": 16,
+          "match": 16,
+          "slots": 32,
+          "unanimous": 10,
+          "unknowns": 0,
+          "useful": 11,
+          "visible": 13
+        },
+        "common/photo_mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 14,
+          "judged": 16,
+          "match": 16,
+          "slots": 32,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "original/mean": {
+          "individual": {
+            "a": 12,
+            "b": 11,
+            "c": 12
+          },
+          "intact": 14,
+          "judged": 16,
+          "match": 16,
+          "slots": 32,
+          "unanimous": 11,
+          "unknowns": 0,
+          "useful": 11,
+          "visible": 13
+        },
+        "original/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 14,
+          "judged": 16,
+          "match": 16,
+          "slots": 32,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "ridge/mean": {
+          "individual": {
+            "a": 14,
+            "b": 14,
+            "c": 14
+          },
+          "intact": 14,
+          "judged": 16,
+          "match": 16,
+          "slots": 32,
+          "unanimous": 14,
+          "unknowns": 0,
+          "useful": 14,
+          "visible": 16
+        },
+        "ridge/mean_neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 14,
+          "judged": 16,
+          "match": 16,
+          "slots": 32,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        }
+      }
+    },
+    "unique_pairs": 528
+  }
+}

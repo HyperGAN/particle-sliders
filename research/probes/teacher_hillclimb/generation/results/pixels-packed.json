@@ -1,0 +1,102 @@
+{
+  "changes": [
+    [
+      "null",
+      "prismatic",
+      686004,
+      "coarse_agreement",
+      52,
+      51
+    ]
+  ],
+  "counts": {
+    "ablation": {
+      "attempts": 240,
+      "complete": 240,
+      "different_scenes": 1,
+      "displayed": 239,
+      "gained": 0,
+      "lost": 0,
+      "raw": 239,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "agreement": {
+      "attempts": 240,
+      "complete": 240,
+      "different_scenes": 0,
+      "displayed": 239,
+      "gained": 0,
+      "lost": 0,
+      "raw": 239,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "balanced": {
+      "attempts": 240,
+      "complete": 224,
+      "different_scenes": 10,
+      "displayed": 213,
+      "gained": 0,
+      "lost": 0,
+      "raw": 213,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "breadth": {
+      "attempts": 240,
+      "complete": 240,
+      "different_scenes": 11,
+      "displayed": 223,
+      "gained": 0,
+      "lost": 0,
+      "raw": 223,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "clean": {
+      "attempts": 240,
+      "complete": 240,
+      "different_scenes": 0,
+      "displayed": 240,
+      "gained": 0,
+      "lost": 0,
+      "raw": 240,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "coarse_ablation": {
+      "attempts": 120,
+      "complete": 120,
+      "different_scenes": 7,
+      "displayed": 97,
+      "gained": 0,
+      "lost": 0,
+      "raw": 97,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "coarse_agreement": {
+      "attempts": 120,
+      "complete": 120,
+      "different_scenes": 2,
+      "displayed": 112,
+      "gained": 0,
+      "lost": 1,
+      "raw": 113,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "retry": {
+      "attempts": 240,
+      "complete": 230,
+      "different_scenes": 2,
+      "displayed": 216,
+      "gained": 0,
+      "lost": 0,
+      "raw": 216,
+      "wrong": 0,
+      "wrong_displayed": 0
+    }
+  }
+}

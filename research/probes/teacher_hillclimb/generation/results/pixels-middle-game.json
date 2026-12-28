@@ -1,0 +1,66 @@
+{
+  "changes": [
+    [
+      "unmasked",
+      "prismatic",
+      822007,
+      "full_common",
+      44,
+      62
+    ],
+    [
+      "weak",
+      "prismatic",
+      824014,
+      "full_common",
+      55,
+      48
+    ]
+  ],
+  "counts": {
+    "coarse_full_common": {
+      "attempts": 80,
+      "complete": 80,
+      "different_scenes": 15,
+      "displayed": 68,
+      "gained": 0,
+      "lost": 0,
+      "raw": 68,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "coarse_middle": {
+      "attempts": 80,
+      "complete": 80,
+      "different_scenes": 15,
+      "displayed": 61,
+      "gained": 0,
+      "lost": 0,
+      "raw": 61,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "full_common": {
+      "attempts": 160,
+      "complete": 160,
+      "different_scenes": 35,
+      "displayed": 146,
+      "gained": 1,
+      "lost": 1,
+      "raw": 146,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "middle": {
+      "attempts": 160,
+      "complete": 160,
+      "different_scenes": 9,
+      "displayed": 136,
+      "gained": 0,
+      "lost": 0,
+      "raw": 136,
+      "wrong": 0,
+      "wrong_displayed": 0
+    }
+  }
+}

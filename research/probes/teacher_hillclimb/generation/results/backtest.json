@@ -1,0 +1,454 @@
+{
+  "coarse": {
+    "contrasts": {
+      "coarse_agreement_vs_coarse_ablation": {
+        "frequency": {
+          "error_pp": 6.789,
+          "estimate_pp": 14.044386058735514,
+          "inside": false,
+          "interval_pp": [
+            -0.546,
+            14.257
+          ]
+        },
+        "game_pp": 20.833333333333314,
+        "raw": {
+          "error_pp": -0.833,
+          "estimate_pp": 21.66666666666668,
+          "inside": false,
+          "interval_pp": [
+            -10.0,
+            7.5
+          ]
+        },
+        "residual": {
+          "error_pp": -7.986,
+          "estimate_pp": 28.819444444444446,
+          "inside": false,
+          "interval_pp": [
+            -13.333,
+            -2.569
+          ]
+        }
+      }
+    },
+    "left_out": {
+      "null": {
+        "bootstrap_winners": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          48,
+          0,
+          0,
+          0,
+          0,
+          9849,
+          103,
+          0
+        ],
+        "winner": 12
+      },
+      "reversal": {
+        "bootstrap_winners": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          34,
+          0,
+          0,
+          0,
+          0,
+          9907,
+          59,
+          0
+        ],
+        "winner": 12
+      },
+      "scarce": {
+        "bootstrap_winners": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11,
+          0,
+          0,
+          0,
+          1,
+          9948,
+          40,
+          0
+        ],
+        "winner": 12
+      },
+      "unmasked": {
+        "bootstrap_winners": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          93,
+          0,
+          0,
+          0,
+          0,
+          9669,
+          238,
+          0
+        ],
+        "winner": 12
+      },
+      "weak": {
+        "bootstrap_winners": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1207,
+          0,
+          0,
+          0,
+          0,
+          8125,
+          668,
+          0
+        ],
+        "winner": 12
+      }
+    }
+  },
+  "targeted": {
+    "contrasts": {
+      "agreement_vs_ablation": {
+        "frequency": {
+          "error_pp": 2.847,
+          "estimate_pp": 0.4860280905777281,
+          "inside": false,
+          "interval_pp": [
+            -0.66,
+            6.433
+          ]
+        },
+        "game_pp": 3.333333333333355,
+        "raw": {
+          "error_pp": 2.5,
+          "estimate_pp": 0.8333333333333415,
+          "inside": false,
+          "interval_pp": [
+            -1.25,
+            6.25
+          ]
+        },
+        "residual": {
+          "error_pp": -1.267,
+          "estimate_pp": 4.60069444444443,
+          "inside": true,
+          "interval_pp": [
+            -4.757,
+            2.084
+          ]
+        }
+      },
+      "agreement_vs_balanced": {
+        "frequency": {
+          "error_pp": 11.054,
+          "estimate_pp": 11.862703541358322,
+          "inside": false,
+          "interval_pp": [
+            6.177,
+            15.848
+          ]
+        },
+        "game_pp": 22.916666666666675,
+        "raw": {
+          "error_pp": 5.417,
+          "estimate_pp": 17.500000000000004,
+          "inside": false,
+          "interval_pp": [
+            0.417,
+            10.417
+          ]
+        },
+        "residual": {
+          "error_pp": -4.358,
+          "estimate_pp": 27.274305555555532,
+          "inside": false,
+          "interval_pp": [
+            -8.212,
+            -0.573
+          ]
+        }
+      },
+      "agreement_vs_breadth": {
+        "frequency": {
+          "error_pp": 11.152,
+          "estimate_pp": 7.597642082518952,
+          "inside": false,
+          "interval_pp": [
+            5.894,
+            16.506
+          ]
+        },
+        "game_pp": 18.75000000000001,
+        "raw": {
+          "error_pp": 5.833,
+          "estimate_pp": 12.916666666666677,
+          "inside": false,
+          "interval_pp": [
+            0.417,
+            11.25
+          ]
+        },
+        "residual": {
+          "error_pp": -2.934,
+          "estimate_pp": 21.68402777777777,
+          "inside": false,
+          "interval_pp": [
+            -7.101,
+            1.163
+          ]
+        }
+      },
+      "breadth_vs_balanced": {
+        "frequency": {
+          "error_pp": -0.098,
+          "estimate_pp": 4.265061458839369,
+          "inside": false,
+          "interval_pp": [
+            -5.654,
+            5.378
+          ]
+        },
+        "game_pp": 4.1666666666666625,
+        "raw": {
+          "error_pp": -0.417,
+          "estimate_pp": 4.583333333333329,
+          "inside": false,
+          "interval_pp": [
+            -6.667,
+            5.833
+          ]
+        },
+        "residual": {
+          "error_pp": -1.424,
+          "estimate_pp": 5.5902777777777635,
+          "inside": false,
+          "interval_pp": [
+            -5.868,
+            2.969
+          ]
+        }
+      },
+      "flex_vs_agreement": {
+        "frequency": {
+          "error_pp": -2.973,
+          "estimate_pp": -0.36058700209643524,
+          "inside": false,
+          "interval_pp": [
+            -6.307,
+            0.363
+          ]
+        },
+        "game_pp": -3.333333333333355,
+        "raw": {
+          "error_pp": -2.917,
+          "estimate_pp": -0.4166666666666763,
+          "inside": false,
+          "interval_pp": [
+            -6.25,
+            0.417
+          ]
+        },
+        "residual": {
+          "error_pp": -1.372,
+          "estimate_pp": -1.9618055555555292,
+          "inside": true,
+          "interval_pp": [
+            -4.479,
+            1.823
+          ]
+        }
+      },
+      "retry_vs_balanced": {
+        "frequency": {
+          "error_pp": 0.681,
+          "estimate_pp": 1.4026569373710607,
+          "inside": true,
+          "interval_pp": [
+            -3.468,
+            4.991
+          ]
+        },
+        "game_pp": 2.083333333333337,
+        "raw": {
+          "error_pp": 0.417,
+          "estimate_pp": 1.6666666666666718,
+          "inside": false,
+          "interval_pp": [
+            -4.167,
+            5.417
+          ]
+        },
+        "residual": {
+          "error_pp": -0.677,
+          "estimate_pp": 2.760416666666665,
+          "inside": true,
+          "interval_pp": [
+            -3.907,
+            2.657
+          ]
+        }
+      },
+      "trim_vs_agreement": {
+        "frequency": {
+          "error_pp": -4.04,
+          "estimate_pp": -0.9602847770437073,
+          "inside": false,
+          "interval_pp": [
+            -8.112,
+            0.058
+          ]
+        },
+        "game_pp": -5.000000000000004,
+        "raw": {
+          "error_pp": -3.333,
+          "estimate_pp": -1.6666666666666607,
+          "inside": false,
+          "interval_pp": [
+            -7.5,
+            0.833
+          ]
+        },
+        "residual": {
+          "error_pp": -2.344,
+          "estimate_pp": -2.6562499999999822,
+          "inside": false,
+          "interval_pp": [
+            -6.163,
+            1.632
+          ]
+        }
+      }
+    },
+    "left_out": {
+      "null": {
+        "bootstrap_winners": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          68,
+          0,
+          0,
+          0,
+          0,
+          9829,
+          103,
+          0
+        ],
+        "winner": 12
+      },
+      "reversal": {
+        "bootstrap_winners": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          46,
+          0,
+          0,
+          0,
+          0,
+          9907,
+          47,
+          0
+        ],
+        "winner": 12
+      },
+      "scarce": {
+        "bootstrap_winners": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          1,
+          9942,
+          48,
+          0
+        ],
+        "winner": 12
+      },
+      "unmasked": {
+        "bootstrap_winners": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          120,
+          0,
+          0,
+          0,
+          0,
+          9636,
+          244,
+          0
+        ],
+        "winner": 12
+      },
+      "weak": {
+        "bootstrap_winners": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1237,
+          0,
+          0,
+          0,
+          0,
+          8053,
+          710,
+          0
+        ],
+        "winner": 12
+      }
+    }
+  }
+}

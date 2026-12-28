@@ -1,0 +1,134 @@
+{
+  "added": 18,
+  "added_at_random": 3.625,
+  "changes": {
+    "difference_pp": 9.062,
+    "interval_pp": [
+      5.625,
+      12.812
+    ],
+    "losses": 4,
+    "ties": 283,
+    "wins": 33
+  },
+  "cheaper_replacement": false,
+  "controls": true,
+  "prediction_passes": false,
+  "predictions": {
+    "effect": {
+      "error": {
+        "difference_pp": -2.812,
+        "interval_pp": [
+          -6.562,
+          0.625
+        ],
+        "losses": 33,
+        "ties": 0,
+        "wins": 287
+      },
+      "forecast_pp": 6.25,
+      "mse": 0.105390625,
+      "mse_vs_nearest_pp": {
+        "difference_pp": 1.607,
+        "interval_pp": [
+          0.6,
+          2.708
+        ],
+        "losses": 111,
+        "ties": 0,
+        "wins": 209
+      }
+    },
+    "nearest": {
+      "error": {
+        "difference_pp": -2.878,
+        "interval_pp": [
+          -6.237,
+          0.391
+        ],
+        "losses": 83,
+        "ties": 100,
+        "wins": 137
+      },
+      "forecast_pp": 6.184895833333333,
+      "mse": 0.08931749131944444,
+      "mse_vs_nearest_pp": {
+        "difference_pp": 0.0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "ties": 320,
+        "wins": 0
+      }
+    },
+    "zero": {
+      "error": {
+        "difference_pp": -9.062,
+        "interval_pp": [
+          -12.812,
+          -5.625
+        ],
+        "losses": 33,
+        "ties": 283,
+        "wins": 4
+      },
+      "forecast_pp": 0.0,
+      "mse": 0.115625,
+      "mse_vs_nearest_pp": {
+        "difference_pp": 2.631,
+        "interval_pp": [
+          1.07,
+          4.304
+        ],
+        "losses": 185,
+        "ties": 105,
+        "wins": 30
+      }
+    }
+  },
+  "purchase_passes": true,
+  "random_tail": 2.453199112158277e-10,
+  "sensitivity": {
+    "added_random_outline": 5.75,
+    "beats_outline_only": true,
+    "cheaper_at_fixed_capacity": false,
+    "fixed_flags_capacity_interval": [
+      30.0,
+      50.0
+    ],
+    "fixed_flags_over_capacity": 0.4534,
+    "outline_tail": 2.3218894700349434e-07,
+    "reassigned_interval_pp": [
+      -6.5625,
+      -0.625
+    ]
+  },
+  "upgrades": 40,
+  "vs_full": {
+    "cost_gate": false,
+    "cost_mean": 76.75,
+    "difference_pp": -3.438,
+    "gain_gate": false,
+    "interval_pp": [
+      -6.25,
+      -0.938
+    ],
+    "losses": 15,
+    "saving_pct": 20.0521,
+    "ties": 301,
+    "wins": 4,
+    "worst_cell_pp": -6.25
+  },
+  "working": {
+    "agreement": 271,
+    "clean": 320,
+    "full_common": 290,
+    "full_upper": 291,
+    "middle": 261,
+    "minimum_upper": 227,
+    "upgraded": 279,
+    "upper": 288
+  }
+}

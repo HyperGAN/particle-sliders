@@ -1,0 +1,856 @@
+{
+  "counts": {
+    "blue": {
+      "continuous_errors": 1,
+      "direct": {
+        "banks": {
+          "heldout": {
+            "failed_by_group": [
+              7,
+              14,
+              3,
+              11
+            ],
+            "passed": 16,
+            "scenes": 989,
+            "wrong": 0
+          },
+          "subjects": {
+            "failed_by_group": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "passed": 16,
+            "scenes": 1023,
+            "wrong": 0
+          }
+        },
+        "continuous": 16,
+        "fast_errors": 0,
+        "flips_on_display": 0,
+        "joint": 16,
+        "wrong": 0
+      },
+      "direct_errors": 1,
+      "fast": 16,
+      "missing": 0,
+      "renders": 512,
+      "stock": {
+        "banks": {
+          "heldout": {
+            "failed_by_group": [
+              19,
+              39,
+              11,
+              30
+            ],
+            "passed": 15,
+            "scenes": 925,
+            "wrong": 0
+          },
+          "subjects": {
+            "failed_by_group": [
+              8,
+              10,
+              9,
+              7
+            ],
+            "passed": 15,
+            "scenes": 990,
+            "wrong": 0
+          }
+        },
+        "continuous": 15,
+        "fast_errors": 1,
+        "flips_on_display": 0,
+        "joint": 15,
+        "wrong": 0
+      }
+    },
+    "corrected": {
+      "continuous_errors": 2,
+      "direct": {
+        "banks": {
+          "heldout": {
+            "failed_by_group": [
+              11,
+              23,
+              4,
+              10
+            ],
+            "passed": 16,
+            "scenes": 976,
+            "wrong": 0
+          },
+          "subjects": {
+            "failed_by_group": [
+              1,
+              2,
+              0,
+              0
+            ],
+            "passed": 16,
+            "scenes": 1021,
+            "wrong": 0
+          }
+        },
+        "continuous": 16,
+        "fast_errors": 0,
+        "flips_on_display": 0,
+        "joint": 16,
+        "wrong": 0
+      },
+      "direct_errors": 2,
+      "fast": 16,
+      "missing": 0,
+      "renders": 512,
+      "stock": {
+        "banks": {
+          "heldout": {
+            "failed_by_group": [
+              29,
+              44,
+              12,
+              30
+            ],
+            "passed": 14,
+            "scenes": 909,
+            "wrong": 0
+          },
+          "subjects": {
+            "failed_by_group": [
+              12,
+              14,
+              12,
+              11
+            ],
+            "passed": 15,
+            "scenes": 975,
+            "wrong": 0
+          }
+        },
+        "continuous": 14,
+        "fast_errors": 2,
+        "flips_on_display": 0,
+        "joint": 14,
+        "wrong": 0
+      }
+    },
+    "exact": {
+      "continuous_errors": 1,
+      "direct": {
+        "banks": {
+          "heldout": {
+            "failed_by_group": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "passed": 16,
+            "scenes": 1024,
+            "wrong": 0
+          },
+          "subjects": {
+            "failed_by_group": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "passed": 16,
+            "scenes": 1024,
+            "wrong": 0
+          }
+        },
+        "continuous": 16,
+        "fast_errors": 0,
+        "flips_on_display": 0,
+        "joint": 16,
+        "wrong": 0
+      },
+      "direct_errors": 1,
+      "fast": 16,
+      "missing": 0,
+      "renders": 0,
+      "stock": {
+        "banks": {
+          "heldout": {
+            "failed_by_group": [
+              13,
+              13,
+              7,
+              15
+            ],
+            "passed": 15,
+            "scenes": 976,
+            "wrong": 0
+          },
+          "subjects": {
+            "failed_by_group": [
+              7,
+              8,
+              9,
+              7
+            ],
+            "passed": 15,
+            "scenes": 993,
+            "wrong": 0
+          }
+        },
+        "continuous": 15,
+        "fast_errors": 1,
+        "flips_on_display": 0,
+        "joint": 15,
+        "wrong": 0
+      }
+    },
+    "median": {
+      "continuous_errors": 1,
+      "direct": {
+        "banks": {
+          "heldout": {
+            "failed_by_group": [
+              18,
+              38,
+              8,
+              22
+            ],
+            "passed": 16,
+            "scenes": 938,
+            "wrong": 0
+          },
+          "subjects": {
+            "failed_by_group": [
+              3,
+              6,
+              0,
+              0
+            ],
+            "passed": 16,
+            "scenes": 1015,
+            "wrong": 0
+          }
+        },
+        "continuous": 16,
+        "fast_errors": 0,
+        "flips_on_display": 0,
+        "joint": 16,
+        "wrong": 0
+      },
+      "direct_errors": 1,
+      "fast": 16,
+      "missing": 0,
+      "renders": 512,
+      "stock": {
+        "banks": {
+          "heldout": {
+            "failed_by_group": [
+              27,
+              51,
+              15,
+              44
+            ],
+            "passed": 15,
+            "scenes": 887,
+            "wrong": 0
+          },
+          "subjects": {
+            "failed_by_group": [
+              14,
+              19,
+              8,
+              7
+            ],
+            "passed": 15,
+            "scenes": 976,
+            "wrong": 0
+          }
+        },
+        "continuous": 15,
+        "fast_errors": 1,
+        "flips_on_display": 0,
+        "joint": 15,
+        "wrong": 0
+      }
+    },
+    "short_corrected": {
+      "continuous_errors": 1,
+      "direct": {
+        "banks": {
+          "heldout": {
+            "failed_by_group": [
+              14,
+              24,
+              3,
+              12
+            ],
+            "passed": 15,
+            "scenes": 971,
+            "wrong": 0
+          },
+          "subjects": {
+            "failed_by_group": [
+              3,
+              4,
+              0,
+              1
+            ],
+            "passed": 16,
+            "scenes": 1016,
+            "wrong": 0
+          }
+        },
+        "continuous": 15,
+        "fast_errors": 1,
+        "flips_on_display": 0,
+        "joint": 15,
+        "wrong": 0
+      },
+      "direct_errors": 1,
+      "fast": 16,
+      "missing": 0,
+      "renders": 384,
+      "stock": {
+        "banks": {
+          "heldout": {
+            "failed_by_group": [
+              27,
+              43,
+              14,
+              35
+            ],
+            "passed": 14,
+            "scenes": 905,
+            "wrong": 0
+          },
+          "subjects": {
+            "failed_by_group": [
+              11,
+              13,
+              10,
+              8
+            ],
+            "passed": 15,
+            "scenes": 982,
+            "wrong": 0
+          }
+        },
+        "continuous": 14,
+        "fast_errors": 2,
+        "flips_on_display": 0,
+        "joint": 14,
+        "wrong": 0
+      }
+    },
+    "short_median": {
+      "continuous_errors": 2,
+      "direct": {
+        "banks": {
+          "heldout": {
+            "failed_by_group": [
+              39,
+              53,
+              12,
+              45
+            ],
+            "passed": 11,
+            "scenes": 875,
+            "wrong": 0
+          },
+          "subjects": {
+            "failed_by_group": [
+              11,
+              19,
+              2,
+              6
+            ],
+            "passed": 15,
+            "scenes": 986,
+            "wrong": 0
+          }
+        },
+        "continuous": 12,
+        "fast_errors": 4,
+        "flips_on_display": 1,
+        "joint": 11,
+        "wrong": 0
+      },
+      "direct_errors": 3,
+      "fast": 15,
+      "missing": 0,
+      "renders": 384,
+      "stock": {
+        "banks": {
+          "heldout": {
+            "failed_by_group": [
+              55,
+              65,
+              22,
+              56
+            ],
+            "passed": 10,
+            "scenes": 826,
+            "wrong": 0
+          },
+          "subjects": {
+            "failed_by_group": [
+              23,
+              29,
+              14,
+              18
+            ],
+            "passed": 14,
+            "scenes": 940,
+            "wrong": 0
+          }
+        },
+        "continuous": 10,
+        "fast_errors": 5,
+        "flips_on_display": 0,
+        "joint": 10,
+        "wrong": 0
+      }
+    },
+    "trim": {
+      "continuous_errors": 2,
+      "direct": {
+        "banks": {
+          "heldout": {
+            "failed_by_group": [
+              19,
+              44,
+              7,
+              23
+            ],
+            "passed": 14,
+            "scenes": 931,
+            "wrong": 0
+          },
+          "subjects": {
+            "failed_by_group": [
+              5,
+              7,
+              0,
+              2
+            ],
+            "passed": 16,
+            "scenes": 1010,
+            "wrong": 0
+          }
+        },
+        "continuous": 15,
+        "fast_errors": 2,
+        "flips_on_display": 1,
+        "joint": 14,
+        "wrong": 0
+      },
+      "direct_errors": 1,
+      "fast": 16,
+      "missing": 0,
+      "renders": 512,
+      "stock": {
+        "banks": {
+          "heldout": {
+            "failed_by_group": [
+              35,
+              52,
+              15,
+              47
+            ],
+            "passed": 13,
+            "scenes": 875,
+            "wrong": 0
+          },
+          "subjects": {
+            "failed_by_group": [
+              15,
+              20,
+              10,
+              10
+            ],
+            "passed": 15,
+            "scenes": 969,
+            "wrong": 0
+          }
+        },
+        "continuous": 14,
+        "fast_errors": 3,
+        "flips_on_display": 1,
+        "joint": 13,
+        "wrong": 0
+      }
+    }
+  },
+  "direct": {
+    "fewer": false,
+    "fixed_price": false,
+    "forecast_fewer": false,
+    "forecast_fixed": false,
+    "tests": {
+      "blue/median": {
+        "controls": true,
+        "difference_pp": 0.0,
+        "improved": false,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "loss_upper_pp": 17.074972298248092,
+        "losses": 0,
+        "one_sided": 1.0,
+        "screen": {
+          "correct": [
+            16,
+            16
+          ],
+          "gain": 0,
+          "matched": false
+        },
+        "ties": 16,
+        "wins": 0
+      },
+      "corrected/blue": {
+        "controls": true,
+        "difference_pp": 0.0,
+        "improved": false,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "loss_upper_pp": 17.074972298248092,
+        "losses": 0,
+        "one_sided": 1.0,
+        "screen": {
+          "correct": [
+            16,
+            16
+          ],
+          "gain": 0,
+          "matched": false
+        },
+        "ties": 16,
+        "wins": 0
+      },
+      "corrected/median": {
+        "controls": true,
+        "difference_pp": 0.0,
+        "improved": false,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "loss_upper_pp": 17.074972298248092,
+        "losses": 0,
+        "one_sided": 1.0,
+        "screen": {
+          "correct": [
+            16,
+            16
+          ],
+          "gain": 0,
+          "matched": false
+        },
+        "ties": 16,
+        "wins": 0
+      },
+      "corrected/trim": {
+        "controls": true,
+        "difference_pp": 12.5,
+        "improved": false,
+        "interval_pp": [
+          0.0,
+          31.25
+        ],
+        "loss_upper_pp": 17.074972298248092,
+        "losses": 0,
+        "one_sided": 0.25,
+        "screen": {
+          "correct": [
+            16,
+            14
+          ],
+          "gain": 0,
+          "matched": false
+        },
+        "ties": 14,
+        "wins": 2
+      },
+      "short_corrected/corrected": {
+        "controls": true,
+        "difference_pp": -6.25,
+        "improved": false,
+        "interval_pp": [
+          -18.75,
+          0.0
+        ],
+        "loss_upper_pp": 30.996005995803312,
+        "losses": 1,
+        "one_sided": 1.0,
+        "screen": {
+          "correct": [
+            15,
+            16
+          ],
+          "gain": 0,
+          "matched": false
+        },
+        "ties": 15,
+        "wins": 0
+      },
+      "short_corrected/median": {
+        "controls": true,
+        "difference_pp": -6.25,
+        "improved": false,
+        "interval_pp": [
+          -18.75,
+          0.0
+        ],
+        "loss_upper_pp": 30.996005995803312,
+        "losses": 1,
+        "one_sided": 1.0,
+        "screen": {
+          "correct": [
+            15,
+            16
+          ],
+          "gain": 0,
+          "matched": false
+        },
+        "ties": 15,
+        "wins": 0
+      },
+      "short_corrected/short_median": {
+        "controls": true,
+        "difference_pp": 25.0,
+        "improved": false,
+        "interval_pp": [
+          0.0,
+          50.0
+        ],
+        "loss_upper_pp": 30.996005995803312,
+        "losses": 1,
+        "one_sided": 0.109375,
+        "screen": {
+          "correct": [
+            15,
+            12
+          ],
+          "gain": 1,
+          "matched": false
+        },
+        "ties": 10,
+        "wins": 5
+      },
+      "trim/median": {
+        "controls": true,
+        "difference_pp": -12.5,
+        "improved": false,
+        "interval_pp": [
+          -31.25,
+          0.0
+        ],
+        "loss_upper_pp": 40.21705538581245,
+        "losses": 2,
+        "one_sided": 1.0,
+        "screen": {
+          "correct": [
+            14,
+            16
+          ],
+          "gain": 0,
+          "matched": false
+        },
+        "ties": 14,
+        "wins": 0
+      }
+    }
+  },
+  "doses": true,
+  "stock": {
+    "fewer": false,
+    "fixed_price": false,
+    "forecast_fewer": false,
+    "forecast_fixed": false,
+    "tests": {
+      "blue/median": {
+        "controls": false,
+        "difference_pp": 0.0,
+        "improved": false,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "loss_upper_pp": 17.074972298248092,
+        "losses": 0,
+        "one_sided": 1.0,
+        "screen": {
+          "correct": [
+            15,
+            15
+          ],
+          "gain": 0,
+          "matched": false
+        },
+        "ties": 16,
+        "wins": 0
+      },
+      "corrected/blue": {
+        "controls": false,
+        "difference_pp": -6.25,
+        "improved": false,
+        "interval_pp": [
+          -18.75,
+          0.0
+        ],
+        "loss_upper_pp": 30.996005995803312,
+        "losses": 1,
+        "one_sided": 1.0,
+        "screen": {
+          "correct": [
+            14,
+            15
+          ],
+          "gain": 0,
+          "matched": false
+        },
+        "ties": 15,
+        "wins": 0
+      },
+      "corrected/median": {
+        "controls": false,
+        "difference_pp": -6.25,
+        "improved": false,
+        "interval_pp": [
+          -18.75,
+          0.0
+        ],
+        "loss_upper_pp": 30.996005995803312,
+        "losses": 1,
+        "one_sided": 1.0,
+        "screen": {
+          "correct": [
+            14,
+            15
+          ],
+          "gain": 0,
+          "matched": false
+        },
+        "ties": 15,
+        "wins": 0
+      },
+      "corrected/trim": {
+        "controls": false,
+        "difference_pp": 6.25,
+        "improved": false,
+        "interval_pp": [
+          -12.5,
+          25.0
+        ],
+        "loss_upper_pp": 30.996005995803312,
+        "losses": 1,
+        "one_sided": 0.5,
+        "screen": {
+          "correct": [
+            14,
+            13
+          ],
+          "gain": 0,
+          "matched": false
+        },
+        "ties": 13,
+        "wins": 2
+      },
+      "short_corrected/corrected": {
+        "controls": false,
+        "difference_pp": 0.0,
+        "improved": false,
+        "interval_pp": [
+          -18.75,
+          18.75
+        ],
+        "loss_upper_pp": 30.996005995803312,
+        "losses": 1,
+        "one_sided": 0.75,
+        "screen": {
+          "correct": [
+            14,
+            14
+          ],
+          "gain": 0,
+          "matched": false
+        },
+        "ties": 14,
+        "wins": 1
+      },
+      "short_corrected/median": {
+        "controls": false,
+        "difference_pp": -6.25,
+        "improved": false,
+        "interval_pp": [
+          -18.75,
+          0.0
+        ],
+        "loss_upper_pp": 30.996005995803312,
+        "losses": 1,
+        "one_sided": 1.0,
+        "screen": {
+          "correct": [
+            14,
+            15
+          ],
+          "gain": 0,
+          "matched": false
+        },
+        "ties": 15,
+        "wins": 0
+      },
+      "short_corrected/short_median": {
+        "controls": false,
+        "difference_pp": 25.0,
+        "improved": false,
+        "interval_pp": [
+          0.0,
+          50.0
+        ],
+        "loss_upper_pp": 30.996005995803312,
+        "losses": 1,
+        "one_sided": 0.109375,
+        "screen": {
+          "correct": [
+            14,
+            11
+          ],
+          "gain": 1,
+          "matched": false
+        },
+        "ties": 10,
+        "wins": 5
+      },
+      "trim/median": {
+        "controls": false,
+        "difference_pp": -12.5,
+        "improved": false,
+        "interval_pp": [
+          -31.25,
+          0.0
+        ],
+        "loss_upper_pp": 40.21705538581245,
+        "losses": 2,
+        "one_sided": 1.0,
+        "screen": {
+          "correct": [
+            13,
+            15
+          ],
+          "gain": 0,
+          "matched": false
+        },
+        "ties": 14,
+        "wins": 0
+      }
+    }
+  }
+}

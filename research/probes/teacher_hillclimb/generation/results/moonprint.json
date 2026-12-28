@@ -1,0 +1,847 @@
+{
+  "controls": {
+    "0.0": {
+      "by_group": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "dose_high": 0,
+      "dose_low": 64,
+      "excess": 0,
+      "passing": 0,
+      "weak": 0,
+      "working": false
+    },
+    "0.5": {
+      "by_group": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "dose_high": 0,
+      "dose_low": 64,
+      "excess": 0,
+      "passing": 0,
+      "weak": 0,
+      "working": false
+    },
+    "1.0": {
+      "by_group": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "dose_high": 0,
+      "dose_low": 0,
+      "excess": 0,
+      "passing": 64,
+      "weak": 0,
+      "working": true
+    },
+    "2.0": {
+      "by_group": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "dose_high": 64,
+      "dose_low": 0,
+      "excess": 28,
+      "passing": 0,
+      "weak": 0,
+      "working": false
+    }
+  },
+  "decision": {
+    "numerical": {
+      "clean": true,
+      "enough": false,
+      "gain": false,
+      "reference": true,
+      "specific": true
+    },
+    "passes": false,
+    "visual": {
+      "clean": true,
+      "enough": false,
+      "gain": false,
+      "identity": true
+    }
+  },
+  "fits": {
+    "fast": {
+      "consensus": {
+        "fits": [
+          {
+            "by_group": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dose_high": 6,
+            "dose_low": 49,
+            "excess": 64,
+            "passing": 0,
+            "seed": null,
+            "weak": 0,
+            "working": false,
+            "wrong": []
+          }
+        ],
+        "other": 0,
+        "passing": 0,
+        "working": 0
+      },
+      "direct": {
+        "fits": [
+          {
+            "by_group": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dose_high": 9,
+            "dose_low": 4,
+            "excess": 64,
+            "passing": 0,
+            "seed": null,
+            "weak": 0,
+            "working": false,
+            "wrong": []
+          }
+        ],
+        "other": 0,
+        "passing": 0,
+        "working": 0
+      },
+      "exact": {
+        "fits": [
+          {
+            "by_group": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "dose_high": 0,
+            "dose_low": 0,
+            "excess": 0,
+            "passing": 64,
+            "seed": null,
+            "weak": 0,
+            "working": true,
+            "wrong": []
+          }
+        ],
+        "other": 0,
+        "passing": 64,
+        "working": 1
+      },
+      "mean": {
+        "fits": [
+          {
+            "by_group": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dose_high": 0,
+            "dose_low": 45,
+            "excess": 60,
+            "passing": 0,
+            "seed": null,
+            "weak": 0,
+            "working": false,
+            "wrong": []
+          }
+        ],
+        "other": 0,
+        "passing": 0,
+        "working": 0
+      },
+      "mean_neutral": {
+        "fits": [
+          {
+            "by_group": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dose_high": 0,
+            "dose_low": 64,
+            "excess": 47,
+            "passing": 0,
+            "seed": null,
+            "weak": 0,
+            "working": false,
+            "wrong": []
+          }
+        ],
+        "other": 0,
+        "passing": 0,
+        "working": 0
+      },
+      "palette": {
+        "fits": [
+          {
+            "by_group": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dose_high": 0,
+            "dose_low": 54,
+            "excess": 62,
+            "passing": 0,
+            "seed": null,
+            "weak": 0,
+            "working": false,
+            "wrong": []
+          }
+        ],
+        "other": 0,
+        "passing": 0,
+        "working": 0
+      },
+      "rotate": {
+        "fits": [
+          {
+            "by_group": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dose_high": 0,
+            "dose_low": 33,
+            "excess": 60,
+            "passing": 0,
+            "seed": null,
+            "weak": 0,
+            "working": false,
+            "wrong": []
+          }
+        ],
+        "other": 0,
+        "passing": 0,
+        "working": 0
+      },
+      "shared": {
+        "fits": [
+          {
+            "by_group": [
+              7,
+              10,
+              4,
+              4
+            ],
+            "dose_high": 0,
+            "dose_low": 3,
+            "excess": 39,
+            "passing": 25,
+            "seed": null,
+            "weak": 0,
+            "working": false,
+            "wrong": []
+          }
+        ],
+        "other": 0,
+        "passing": 25,
+        "working": 0
+      }
+    },
+    "stock": {
+      "consensus": {
+        "fits": [
+          {
+            "by_group": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dose_high": 1,
+            "dose_low": 58,
+            "excess": 64,
+            "passing": 0,
+            "seed": 900000,
+            "weak": 0,
+            "working": false,
+            "wrong": []
+          },
+          {
+            "by_group": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dose_high": 1,
+            "dose_low": 57,
+            "excess": 64,
+            "passing": 0,
+            "seed": 900001,
+            "weak": 0,
+            "working": false,
+            "wrong": []
+          },
+          {
+            "by_group": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dose_high": 1,
+            "dose_low": 58,
+            "excess": 64,
+            "passing": 0,
+            "seed": 900002,
+            "weak": 0,
+            "working": false,
+            "wrong": []
+          }
+        ],
+        "other": 0,
+        "passing": 0,
+        "working": 0
+      },
+      "direct": {
+        "fits": [
+          {
+            "by_group": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dose_high": 8,
+            "dose_low": 6,
+            "excess": 64,
+            "passing": 0,
+            "seed": 900000,
+            "weak": 0,
+            "working": false,
+            "wrong": []
+          },
+          {
+            "by_group": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dose_high": 7,
+            "dose_low": 9,
+            "excess": 64,
+            "passing": 0,
+            "seed": 900001,
+            "weak": 0,
+            "working": false,
+            "wrong": []
+          },
+          {
+            "by_group": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dose_high": 6,
+            "dose_low": 4,
+            "excess": 64,
+            "passing": 0,
+            "seed": 900002,
+            "weak": 0,
+            "working": false,
+            "wrong": []
+          }
+        ],
+        "other": 0,
+        "passing": 0,
+        "working": 0
+      },
+      "exact": {
+        "fits": [
+          {
+            "by_group": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "dose_high": 0,
+            "dose_low": 0,
+            "excess": 0,
+            "passing": 64,
+            "seed": 900000,
+            "weak": 0,
+            "working": true,
+            "wrong": []
+          },
+          {
+            "by_group": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "dose_high": 0,
+            "dose_low": 0,
+            "excess": 0,
+            "passing": 64,
+            "seed": 900001,
+            "weak": 0,
+            "working": true,
+            "wrong": []
+          },
+          {
+            "by_group": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "dose_high": 0,
+            "dose_low": 0,
+            "excess": 0,
+            "passing": 64,
+            "seed": 900002,
+            "weak": 0,
+            "working": true,
+            "wrong": []
+          }
+        ],
+        "other": 0,
+        "passing": 192,
+        "working": 3
+      },
+      "mean": {
+        "fits": [
+          {
+            "by_group": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dose_high": 0,
+            "dose_low": 64,
+            "excess": 47,
+            "passing": 0,
+            "seed": 900000,
+            "weak": 0,
+            "working": false,
+            "wrong": []
+          },
+          {
+            "by_group": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dose_high": 0,
+            "dose_low": 64,
+            "excess": 41,
+            "passing": 0,
+            "seed": 900001,
+            "weak": 0,
+            "working": false,
+            "wrong": []
+          },
+          {
+            "by_group": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dose_high": 0,
+            "dose_low": 63,
+            "excess": 53,
+            "passing": 0,
+            "seed": 900002,
+            "weak": 0,
+            "working": false,
+            "wrong": []
+          }
+        ],
+        "other": 0,
+        "passing": 0,
+        "working": 0
+      },
+      "mean_neutral": {
+        "fits": [
+          {
+            "by_group": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dose_high": 0,
+            "dose_low": 64,
+            "excess": 41,
+            "passing": 0,
+            "seed": 900000,
+            "weak": 0,
+            "working": false,
+            "wrong": []
+          },
+          {
+            "by_group": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dose_high": 0,
+            "dose_low": 64,
+            "excess": 35,
+            "passing": 0,
+            "seed": 900001,
+            "weak": 0,
+            "working": false,
+            "wrong": []
+          },
+          {
+            "by_group": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dose_high": 0,
+            "dose_low": 64,
+            "excess": 35,
+            "passing": 0,
+            "seed": 900002,
+            "weak": 0,
+            "working": false,
+            "wrong": []
+          }
+        ],
+        "other": 0,
+        "passing": 0,
+        "working": 0
+      },
+      "palette": {
+        "fits": [
+          {
+            "by_group": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dose_high": 0,
+            "dose_low": 64,
+            "excess": 61,
+            "passing": 0,
+            "seed": 900000,
+            "weak": 0,
+            "working": false,
+            "wrong": []
+          },
+          {
+            "by_group": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dose_high": 0,
+            "dose_low": 64,
+            "excess": 48,
+            "passing": 0,
+            "seed": 900001,
+            "weak": 0,
+            "working": false,
+            "wrong": []
+          },
+          {
+            "by_group": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dose_high": 0,
+            "dose_low": 64,
+            "excess": 55,
+            "passing": 0,
+            "seed": 900002,
+            "weak": 0,
+            "working": false,
+            "wrong": []
+          }
+        ],
+        "other": 0,
+        "passing": 0,
+        "working": 0
+      },
+      "rotate": {
+        "fits": [
+          {
+            "by_group": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dose_high": 0,
+            "dose_low": 58,
+            "excess": 51,
+            "passing": 0,
+            "seed": 900000,
+            "weak": 0,
+            "working": false,
+            "wrong": []
+          },
+          {
+            "by_group": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dose_high": 0,
+            "dose_low": 56,
+            "excess": 53,
+            "passing": 0,
+            "seed": 900001,
+            "weak": 0,
+            "working": false,
+            "wrong": []
+          },
+          {
+            "by_group": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dose_high": 0,
+            "dose_low": 57,
+            "excess": 49,
+            "passing": 0,
+            "seed": 900002,
+            "weak": 0,
+            "working": false,
+            "wrong": []
+          }
+        ],
+        "other": 0,
+        "passing": 0,
+        "working": 0
+      },
+      "shared": {
+        "fits": [
+          {
+            "by_group": [
+              3,
+              4,
+              4,
+              1
+            ],
+            "dose_high": 0,
+            "dose_low": 33,
+            "excess": 36,
+            "passing": 12,
+            "seed": 900000,
+            "weak": 0,
+            "working": false,
+            "wrong": []
+          },
+          {
+            "by_group": [
+              6,
+              5,
+              6,
+              1
+            ],
+            "dose_high": 0,
+            "dose_low": 29,
+            "excess": 32,
+            "passing": 18,
+            "seed": 900001,
+            "weak": 0,
+            "working": false,
+            "wrong": []
+          },
+          {
+            "by_group": [
+              5,
+              6,
+              4,
+              2
+            ],
+            "dose_high": 0,
+            "dose_low": 13,
+            "excess": 43,
+            "passing": 17,
+            "seed": 900002,
+            "weak": 0,
+            "working": false,
+            "wrong": []
+          }
+        ],
+        "other": 0,
+        "passing": 47,
+        "working": 0
+      }
+    }
+  },
+  "visual": {
+    "counts": {
+      "direct": {
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "intact": 63,
+        "match": 64,
+        "mean_losses": 0,
+        "mean_wins": 1,
+        "passing": 0,
+        "unknown": 0,
+        "useful": 0,
+        "visible": 0,
+        "working": false
+      },
+      "exact": {
+        "by_group": [
+          15,
+          15,
+          16,
+          16
+        ],
+        "intact": 63,
+        "match": 64,
+        "mean_losses": 61,
+        "mean_wins": 0,
+        "passing": 62,
+        "unknown": 0,
+        "useful": 62,
+        "visible": 63,
+        "working": true
+      },
+      "fast_mean": {
+        "by_group": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "intact": 63,
+        "match": 64,
+        "mean_losses": 1,
+        "mean_wins": 0,
+        "passing": 2,
+        "unknown": 0,
+        "useful": 2,
+        "visible": 2,
+        "working": false
+      },
+      "identity": {
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "intact": 63,
+        "match": 64,
+        "mean_losses": 0,
+        "mean_wins": 1,
+        "passing": 0,
+        "unknown": 0,
+        "useful": 0,
+        "visible": 0,
+        "working": false
+      },
+      "mean": {
+        "by_group": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "intact": 63,
+        "match": 64,
+        "mean_losses": 0,
+        "mean_wins": 0,
+        "passing": 1,
+        "unknown": 0,
+        "useful": 1,
+        "visible": 1,
+        "working": false
+      },
+      "mean_neutral": {
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "intact": 63,
+        "match": 64,
+        "mean_losses": 0,
+        "mean_wins": 1,
+        "passing": 0,
+        "unknown": 0,
+        "useful": 0,
+        "visible": 0,
+        "working": false
+      },
+      "palette": {
+        "by_group": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "intact": 63,
+        "match": 64,
+        "mean_losses": 0,
+        "mean_wins": 0,
+        "passing": 1,
+        "unknown": 0,
+        "useful": 1,
+        "visible": 1,
+        "working": false
+      },
+      "shared": {
+        "by_group": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "intact": 63,
+        "match": 64,
+        "mean_losses": 1,
+        "mean_wins": 0,
+        "passing": 2,
+        "unknown": 0,
+        "useful": 2,
+        "visible": 2,
+        "working": false
+      }
+    },
+    "distinct_pairs": 512
+  }
+}

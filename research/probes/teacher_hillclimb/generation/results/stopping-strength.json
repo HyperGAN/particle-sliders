@@ -1,0 +1,40 @@
+{
+  "certainty_net": 23,
+  "covered": true,
+  "full_pp": 8.4375,
+  "looks": [
+    {
+      "estimate_pp": 6.9921875,
+      "interval_pp": [
+        -3.125,
+        14.0625
+      ],
+      "largest_distance_pp": 10.1171875,
+      "paired_requests": 160,
+      "random_wins_losses_ties": [
+        1,
+        2,
+        37
+      ],
+      "stop": false
+    },
+    {
+      "estimate_pp": 8.511284722222221,
+      "interval_pp": [
+        5.625,
+        10.9375
+      ],
+      "largest_distance_pp": 2.8862847222222223,
+      "paired_requests": 240,
+      "random_wins_losses_ties": [
+        5,
+        3,
+        112
+      ],
+      "stop": true
+    }
+  ],
+  "pairs": 240,
+  "saved": 80,
+  "useful_stop": true
+}

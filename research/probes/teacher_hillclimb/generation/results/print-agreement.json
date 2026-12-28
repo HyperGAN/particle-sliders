@@ -1,0 +1,452 @@
+{
+  "anima": {
+    "fast_vs_game": {
+      "both": [
+        62,
+        63,
+        63,
+        63
+      ],
+      "first_only": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "neither": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "second_only": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "identical_displays": 0,
+    "majority_disagreements": 0,
+    "methods": {
+      "all": {
+        "majority": 59,
+        "readers": [
+          59,
+          59,
+          56
+        ],
+        "vote_counts": [
+          4,
+          1,
+          4,
+          55
+        ]
+      },
+      "approved": {
+        "majority": 63,
+        "readers": [
+          62,
+          63,
+          63
+        ],
+        "vote_counts": [
+          1,
+          0,
+          1,
+          62
+        ]
+      },
+      "exact": {
+        "majority": 51,
+        "readers": [
+          45,
+          57,
+          51
+        ],
+        "vote_counts": [
+          7,
+          6,
+          6,
+          45
+        ]
+      },
+      "fast_approved": {
+        "majority": 63,
+        "readers": [
+          63,
+          63,
+          63
+        ],
+        "vote_counts": [
+          1,
+          0,
+          0,
+          63
+        ]
+      },
+      "identity": {
+        "majority": 0,
+        "readers": [
+          0,
+          0,
+          0
+        ],
+        "vote_counts": [
+          64,
+          0,
+          0,
+          0
+        ]
+      },
+      "neutral": {
+        "majority": 0,
+        "readers": [
+          0,
+          0,
+          0
+        ],
+        "vote_counts": [
+          64,
+          0,
+          0,
+          0
+        ]
+      },
+      "shared": {
+        "majority": 1,
+        "readers": [
+          0,
+          3,
+          1
+        ],
+        "vote_counts": [
+          61,
+          2,
+          1,
+          0
+        ]
+      }
+    },
+    "reference": {
+      "all": {
+        "median_dose": 1.1971080600419228,
+        "median_spill": 0.2934328286789831,
+        "passing": 6,
+        "strong": 64
+      },
+      "approved": {
+        "median_dose": 1.5663647766197117,
+        "median_spill": 0.4657450321598355,
+        "passing": 0,
+        "strong": 64
+      },
+      "exact": {
+        "median_dose": 0.9640350125976869,
+        "median_spill": 0.0427687296337041,
+        "passing": 64,
+        "strong": 64
+      },
+      "fast_approved": {
+        "median_dose": 1.3306312436092917,
+        "median_spill": 0.3934788948769108,
+        "passing": 1,
+        "strong": 64
+      },
+      "neutral": {
+        "median_dose": 0.32459194594728,
+        "median_spill": 0.22875318377588305,
+        "passing": 0,
+        "strong": 64
+      },
+      "shared": {
+        "median_dose": 0.748378377952406,
+        "median_spill": 0.1745770733439907,
+        "passing": 12,
+        "strong": 64
+      }
+    },
+    "repeat": {
+      "exact": {
+        "first": {
+          "majority": 62,
+          "readers": [
+            62,
+            63,
+            54
+          ],
+          "vote_counts": [
+            1,
+            1,
+            8,
+            54
+          ]
+        },
+        "paired_majority": {
+          "both": 51,
+          "first_only": 11,
+          "neither": 2,
+          "second_only": 0
+        },
+        "second": {
+          "majority": 51,
+          "readers": [
+            45,
+            57,
+            51
+          ],
+          "vote_counts": [
+            7,
+            6,
+            6,
+            45
+          ]
+        }
+      },
+      "identity": {
+        "first": {
+          "majority": 0,
+          "readers": [
+            0,
+            0,
+            0
+          ],
+          "vote_counts": [
+            64,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_majority": {
+          "both": 0,
+          "first_only": 0,
+          "neither": 64,
+          "second_only": 0
+        },
+        "second": {
+          "majority": 0,
+          "readers": [
+            0,
+            0,
+            0
+          ],
+          "vote_counts": [
+            64,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "shared": {
+        "first": {
+          "majority": 2,
+          "readers": [
+            3,
+            7,
+            1
+          ],
+          "vote_counts": [
+            56,
+            6,
+            1,
+            1
+          ]
+        },
+        "paired_majority": {
+          "both": 1,
+          "first_only": 1,
+          "neither": 62,
+          "second_only": 0
+        },
+        "second": {
+          "majority": 1,
+          "readers": [
+            0,
+            3,
+            1
+          ],
+          "vote_counts": [
+            61,
+            2,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    "upper95": 0.04572970233076251,
+    "within_five_points": true
+  },
+  "heldout": {
+    "fast_vs_game": {
+      "both": [
+        59,
+        58,
+        59,
+        59
+      ],
+      "first_only": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "neither": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "second_only": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    "identical_displays": 0,
+    "majority_disagreements": 0,
+    "methods": {
+      "all": {
+        "majority": 55,
+        "readers": [
+          50,
+          56,
+          53
+        ],
+        "vote_counts": [
+          7,
+          2,
+          8,
+          47
+        ]
+      },
+      "approved": {
+        "majority": 59,
+        "readers": [
+          59,
+          59,
+          59
+        ],
+        "vote_counts": [
+          4,
+          1,
+          1,
+          58
+        ]
+      },
+      "exact": {
+        "majority": 56,
+        "readers": [
+          52,
+          56,
+          56
+        ],
+        "vote_counts": [
+          7,
+          1,
+          5,
+          51
+        ]
+      },
+      "fast_approved": {
+        "majority": 59,
+        "readers": [
+          59,
+          58,
+          59
+        ],
+        "vote_counts": [
+          5,
+          0,
+          1,
+          58
+        ]
+      },
+      "identity": {
+        "majority": 0,
+        "readers": [
+          0,
+          0,
+          0
+        ],
+        "vote_counts": [
+          64,
+          0,
+          0,
+          0
+        ]
+      },
+      "neutral": {
+        "majority": 0,
+        "readers": [
+          0,
+          0,
+          0
+        ],
+        "vote_counts": [
+          64,
+          0,
+          0,
+          0
+        ]
+      },
+      "shared": {
+        "majority": 10,
+        "readers": [
+          5,
+          12,
+          19
+        ],
+        "vote_counts": [
+          41,
+          13,
+          7,
+          3
+        ]
+      }
+    },
+    "reference": {
+      "all": {
+        "median_dose": 1.2691085085210747,
+        "median_spill": 0.17333007516027568,
+        "passing": 11,
+        "strong": 64
+      },
+      "approved": {
+        "median_dose": 1.7061478705533792,
+        "median_spill": 0.3114638585436935,
+        "passing": 0,
+        "strong": 64
+      },
+      "exact": {
+        "median_dose": 0.9647372384226871,
+        "median_spill": 0.03462238906662836,
+        "passing": 64,
+        "strong": 64
+      },
+      "fast_approved": {
+        "median_dose": 1.40630570385565,
+        "median_spill": 0.25541869634608194,
+        "passing": 2,
+        "strong": 64
+      },
+      "neutral": {
+        "median_dose": 0.27979492178189785,
+        "median_spill": 0.13912828677251254,
+        "passing": 0,
+        "strong": 64
+      },
+      "shared": {
+        "median_dose": 0.730934114503047,
+        "median_spill": 0.12456458681041052,
+        "passing": 8,
+        "strong": 64
+      }
+    },
+    "upper95": 0.04572970233076251,
+    "within_five_points": true
+  }
+}

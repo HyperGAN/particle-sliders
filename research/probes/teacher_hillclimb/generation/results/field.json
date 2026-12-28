@@ -1,0 +1,635 @@
+{
+  "cells": {
+    "first/cyan": {
+      "fits": [
+        "first-cyan-before",
+        "first-cyan-after"
+      ],
+      "learned": {
+        "after": {
+          "clear": 15,
+          "gain": 0.3816093687,
+          "success": 15,
+          "valid": 31
+        },
+        "assigned": 32,
+        "before": {
+          "clear": 15,
+          "gain": 0.3809535233,
+          "success": 15,
+          "valid": 31
+        },
+        "gain_change": 0.0006558454,
+        "losses": 0,
+        "net": 0,
+        "wins": 0
+      },
+      "teachers": {
+        "after": 6,
+        "before": 5,
+        "checks": 22,
+        "gained": 1,
+        "lost": 0,
+        "moved": 0,
+        "partition_changes": 0,
+        "replaced": 2,
+        "retained": 14
+      }
+    },
+    "first/sepia": {
+      "fits": [
+        "first-sepia-before",
+        "first-sepia-before"
+      ],
+      "learned": {
+        "after": {
+          "clear": 12,
+          "gain": 0.174326381,
+          "success": 7,
+          "valid": 22
+        },
+        "assigned": 32,
+        "before": {
+          "clear": 12,
+          "gain": 0.174326381,
+          "success": 7,
+          "valid": 22
+        },
+        "gain_change": 0.0,
+        "losses": 0,
+        "net": 0,
+        "wins": 0
+      },
+      "teachers": {
+        "after": 0,
+        "before": 0,
+        "checks": 23,
+        "gained": 0,
+        "lost": 0,
+        "moved": 0,
+        "partition_changes": 0,
+        "replaced": 0,
+        "retained": 16
+      }
+    },
+    "first/silver": {
+      "fits": [
+        "first-silver-before",
+        "first-silver-after"
+      ],
+      "learned": {
+        "after": {
+          "clear": 0,
+          "gain": 0.1126536467,
+          "success": 0,
+          "valid": 18
+        },
+        "assigned": 32,
+        "before": {
+          "clear": 1,
+          "gain": 0.0935011163,
+          "success": 0,
+          "valid": 17
+        },
+        "gain_change": 0.0191525304,
+        "losses": 0,
+        "net": 0,
+        "wins": 0
+      },
+      "teachers": {
+        "after": 12,
+        "before": 7,
+        "checks": 45,
+        "gained": 5,
+        "lost": 0,
+        "moved": 5,
+        "partition_changes": 3,
+        "replaced": 7,
+        "retained": 9
+      }
+    },
+    "second/cyan": {
+      "fits": [
+        "second-cyan-before",
+        "second-cyan-after"
+      ],
+      "learned": {
+        "after": {
+          "clear": 16,
+          "gain": 0.3855279319,
+          "success": 16,
+          "valid": 31
+        },
+        "assigned": 32,
+        "before": {
+          "clear": 17,
+          "gain": 0.3863859262,
+          "success": 17,
+          "valid": 31
+        },
+        "gain_change": -0.0008579943,
+        "losses": 1,
+        "net": -1,
+        "wins": 0
+      },
+      "teachers": {
+        "after": 8,
+        "before": 6,
+        "checks": 32,
+        "gained": 2,
+        "lost": 0,
+        "moved": 9,
+        "partition_changes": 5,
+        "replaced": 3,
+        "retained": 13
+      }
+    },
+    "second/sepia": {
+      "fits": [
+        "second-sepia-before",
+        "second-sepia-after"
+      ],
+      "learned": {
+        "after": {
+          "clear": 12,
+          "gain": 0.176139581,
+          "success": 7,
+          "valid": 20
+        },
+        "assigned": 32,
+        "before": {
+          "clear": 12,
+          "gain": 0.1761790645,
+          "success": 7,
+          "valid": 20
+        },
+        "gain_change": -3.94835e-05,
+        "losses": 0,
+        "net": 0,
+        "wins": 0
+      },
+      "teachers": {
+        "after": 5,
+        "before": 5,
+        "checks": 20,
+        "gained": 0,
+        "lost": 0,
+        "moved": 0,
+        "partition_changes": 0,
+        "replaced": 1,
+        "retained": 15
+      }
+    },
+    "second/silver": {
+      "fits": [
+        "second-silver-before",
+        "second-silver-after"
+      ],
+      "learned": {
+        "after": {
+          "clear": 1,
+          "gain": 0.0906990258,
+          "success": 0,
+          "valid": 16
+        },
+        "assigned": 32,
+        "before": {
+          "clear": 1,
+          "gain": 0.0762185775,
+          "success": 0,
+          "valid": 17
+        },
+        "gain_change": 0.0144804483,
+        "losses": 0,
+        "net": 0,
+        "wins": 0
+      },
+      "teachers": {
+        "after": 13,
+        "before": 10,
+        "checks": 49,
+        "gained": 3,
+        "lost": 0,
+        "moved": 6,
+        "partition_changes": 3,
+        "replaced": 3,
+        "retained": 13
+      }
+    }
+  },
+  "fits": {
+    "first-cyan-after": {
+      "development": [
+        {
+          "gain": 0.0015139708,
+          "strength": 0.25,
+          "success": 0
+        },
+        {
+          "gain": 0.0059371366,
+          "strength": 0.5,
+          "success": 0
+        },
+        {
+          "gain": 0.0443778074,
+          "strength": 1.0,
+          "success": 0
+        },
+        {
+          "gain": 0.1299551645,
+          "strength": 2.0,
+          "success": 0
+        }
+      ],
+      "status": "identity",
+      "strength": 2.0
+    },
+    "first-cyan-before": {
+      "development": [
+        {
+          "gain": 0.0015008944,
+          "strength": 0.25,
+          "success": 0
+        },
+        {
+          "gain": 0.0058529509,
+          "strength": 0.5,
+          "success": 0
+        },
+        {
+          "gain": 0.0438741496,
+          "strength": 1.0,
+          "success": 0
+        },
+        {
+          "gain": 0.1294462339,
+          "strength": 2.0,
+          "success": 0
+        }
+      ],
+      "status": "identity",
+      "strength": 2.0
+    },
+    "first-sepia-before": {
+      "development": [
+        {
+          "gain": 0.0205145461,
+          "strength": 0.25,
+          "success": 0
+        },
+        {
+          "gain": 0.03909177,
+          "strength": 0.5,
+          "success": 0
+        },
+        {
+          "gain": 0.0663757727,
+          "strength": 1.0,
+          "success": 0
+        },
+        {
+          "gain": 0.0895954704,
+          "strength": 2.0,
+          "success": 0
+        }
+      ],
+      "status": "identity",
+      "strength": 2.0
+    },
+    "first-silver-after": {
+      "development": [
+        {
+          "gain": 0.0062322719,
+          "strength": 0.25,
+          "success": 0
+        },
+        {
+          "gain": 0.0188689621,
+          "strength": 0.5,
+          "success": 0
+        },
+        {
+          "gain": 0.040758563,
+          "strength": 1.0,
+          "success": 0
+        },
+        {
+          "gain": 0.0162900436,
+          "strength": 2.0,
+          "success": 0
+        }
+      ],
+      "status": "identity",
+      "strength": 1.0
+    },
+    "first-silver-before": {
+      "development": [
+        {
+          "gain": 0.0050268908,
+          "strength": 0.25,
+          "success": 0
+        },
+        {
+          "gain": 0.0179326738,
+          "strength": 0.5,
+          "success": 0
+        },
+        {
+          "gain": 0.0461162736,
+          "strength": 1.0,
+          "success": 0
+        },
+        {
+          "gain": 0.0056128792,
+          "strength": 2.0,
+          "success": 0
+        }
+      ],
+      "status": "identity",
+      "strength": 1.0
+    },
+    "second-cyan-after": {
+      "development": [
+        {
+          "gain": 0.0013453473,
+          "strength": 0.25,
+          "success": 0
+        },
+        {
+          "gain": 0.0049721851,
+          "strength": 0.5,
+          "success": 0
+        },
+        {
+          "gain": 0.0406514693,
+          "strength": 1.0,
+          "success": 0
+        },
+        {
+          "gain": 0.1321222862,
+          "strength": 2.0,
+          "success": 0
+        }
+      ],
+      "status": "identity",
+      "strength": 2.0
+    },
+    "second-cyan-before": {
+      "development": [
+        {
+          "gain": 0.001375917,
+          "strength": 0.25,
+          "success": 0
+        },
+        {
+          "gain": 0.0051961383,
+          "strength": 0.5,
+          "success": 0
+        },
+        {
+          "gain": 0.0431377413,
+          "strength": 1.0,
+          "success": 0
+        },
+        {
+          "gain": 0.1363999256,
+          "strength": 2.0,
+          "success": 0
+        }
+      ],
+      "status": "identity",
+      "strength": 2.0
+    },
+    "second-sepia-after": {
+      "development": [
+        {
+          "gain": 0.0229007131,
+          "strength": 0.25,
+          "success": 0
+        },
+        {
+          "gain": 0.0446060474,
+          "strength": 0.5,
+          "success": 0
+        },
+        {
+          "gain": 0.0775014714,
+          "strength": 1.0,
+          "success": 0
+        },
+        {
+          "gain": 0.0985825866,
+          "strength": 2.0,
+          "success": 0
+        }
+      ],
+      "status": "identity",
+      "strength": 2.0
+    },
+    "second-sepia-before": {
+      "development": [
+        {
+          "gain": 0.0231402437,
+          "strength": 0.25,
+          "success": 0
+        },
+        {
+          "gain": 0.0450185441,
+          "strength": 0.5,
+          "success": 0
+        },
+        {
+          "gain": 0.0779547634,
+          "strength": 1.0,
+          "success": 0
+        },
+        {
+          "gain": 0.0985585793,
+          "strength": 2.0,
+          "success": 0
+        }
+      ],
+      "status": "identity",
+      "strength": 2.0
+    },
+    "second-silver-after": {
+      "development": [
+        {
+          "gain": 0.0050135737,
+          "strength": 0.25,
+          "success": 0
+        },
+        {
+          "gain": 0.0182838247,
+          "strength": 0.5,
+          "success": 0
+        },
+        {
+          "gain": 0.0466206383,
+          "strength": 1.0,
+          "success": 0
+        },
+        {
+          "gain": 0.003614187,
+          "strength": 2.0,
+          "success": 0
+        }
+      ],
+      "status": "identity",
+      "strength": 1.0
+    },
+    "second-silver-before": {
+      "development": [
+        {
+          "gain": 0.0045184956,
+          "strength": 0.25,
+          "success": 0
+        },
+        {
+          "gain": 0.0185970385,
+          "strength": 0.5,
+          "success": 0
+        },
+        {
+          "gain": 0.050129184,
+          "strength": 1.0,
+          "success": 0
+        },
+        {
+          "gain": 0.0077988063,
+          "strength": 2.0,
+          "success": 0
+        }
+      ],
+      "status": "identity",
+      "strength": 1.0
+    }
+  },
+  "pooled": {
+    "all": {
+      "after": {
+        "clear": 56,
+        "gain": 0.2201593225,
+        "success": 45,
+        "valid": 138
+      },
+      "assigned": 192,
+      "before": {
+        "clear": 58,
+        "gain": 0.2145940981,
+        "success": 46,
+        "valid": 138
+      },
+      "gain_change": 0.0055652244,
+      "losses": 1,
+      "net": -1,
+      "wins": 0
+    },
+    "cyan": {
+      "after": {
+        "clear": 31,
+        "gain": 0.3835686503,
+        "success": 31,
+        "valid": 62
+      },
+      "assigned": 64,
+      "before": {
+        "clear": 32,
+        "gain": 0.3836697247,
+        "success": 32,
+        "valid": 62
+      },
+      "gain_change": -0.0001010744,
+      "losses": 1,
+      "net": -1,
+      "wins": 0
+    },
+    "first": {
+      "after": {
+        "clear": 27,
+        "gain": 0.2228631321,
+        "success": 22,
+        "valid": 71
+      },
+      "assigned": 96,
+      "before": {
+        "clear": 28,
+        "gain": 0.2162603402,
+        "success": 22,
+        "valid": 70
+      },
+      "gain_change": 0.0066027919,
+      "losses": 0,
+      "net": 0,
+      "wins": 0
+    },
+    "second": {
+      "after": {
+        "clear": 29,
+        "gain": 0.2174555129,
+        "success": 23,
+        "valid": 67
+      },
+      "assigned": 96,
+      "before": {
+        "clear": 30,
+        "gain": 0.2129278561,
+        "success": 24,
+        "valid": 68
+      },
+      "gain_change": 0.0045276568,
+      "losses": 1,
+      "net": -1,
+      "wins": 0
+    },
+    "sepia": {
+      "after": {
+        "clear": 24,
+        "gain": 0.175232981,
+        "success": 14,
+        "valid": 42
+      },
+      "assigned": 64,
+      "before": {
+        "clear": 24,
+        "gain": 0.1752527227,
+        "success": 14,
+        "valid": 42
+      },
+      "gain_change": -1.97417e-05,
+      "losses": 0,
+      "net": 0,
+      "wins": 0
+    },
+    "silver": {
+      "after": {
+        "clear": 1,
+        "gain": 0.1016763363,
+        "success": 0,
+        "valid": 34
+      },
+      "assigned": 64,
+      "before": {
+        "clear": 2,
+        "gain": 0.0848598469,
+        "success": 0,
+        "valid": 34
+      },
+      "gain_change": 0.0168164894,
+      "losses": 0,
+      "net": 0,
+      "wins": 0
+    }
+  },
+  "teachers": {
+    "after": 44,
+    "before": 33,
+    "checks": 191,
+    "gained": 11,
+    "lost": 0,
+    "moved": 20,
+    "partition_changes": 11,
+    "replaced": 16,
+    "retained": 80
+  }
+}

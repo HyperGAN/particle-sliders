@@ -1,0 +1,1032 @@
+{
+  "before": {
+    "direct": [
+      313,
+      315,
+      313,
+      3
+    ],
+    "game": [
+      302,
+      310,
+      302,
+      3
+    ]
+  },
+  "ceiling": {
+    "direct": 316,
+    "game": 305
+  },
+  "clean": true,
+  "controls": {
+    "a": {
+      "exact": 16,
+      "same": 16
+    },
+    "b": {
+      "exact": 16,
+      "same": 16
+    },
+    "c": {
+      "exact": 16,
+      "same": 16
+    }
+  },
+  "inspected_before": 1076,
+  "primary": "a",
+  "readings": {
+    "a": {
+      "changed": 3,
+      "controls": true,
+      "direct": {
+        "change": {
+          "effects": {
+            "background": {
+              "difference_pp": 1.25,
+              "interval_pp": [
+                0.0,
+                3.75
+              ],
+              "losses": 0,
+              "ties": 79,
+              "wins": 1
+            },
+            "displaced": {
+              "difference_pp": 0.0,
+              "interval_pp": [
+                0.0,
+                0.0
+              ],
+              "losses": 0,
+              "ties": 80,
+              "wins": 0
+            },
+            "interior": {
+              "difference_pp": 2.5,
+              "interval_pp": [
+                0.0,
+                6.25
+              ],
+              "losses": 0,
+              "ties": 78,
+              "wins": 2
+            },
+            "rim": {
+              "difference_pp": 0.0,
+              "interval_pp": [
+                0.0,
+                0.0
+              ],
+              "losses": 0,
+              "ties": 80,
+              "wins": 0
+            }
+          },
+          "gain": false,
+          "metrics": {
+            "drawings": {
+              "difference_pp": 0.938,
+              "interval_pp": [
+                0.0,
+                2.188
+              ],
+              "loss_upper_pp": 0.9317979408884075,
+              "losses": 0,
+              "ties": 317,
+              "wins": 3,
+              "worst_cell_pp": 0.0
+            },
+            "joint": {
+              "difference_pp": 0.938,
+              "interval_pp": [
+                0.0,
+                2.188
+              ],
+              "loss_upper_pp": 0.9317979408884075,
+              "losses": 0,
+              "ties": 317,
+              "wins": 3,
+              "worst_cell_pp": 0.0
+            },
+            "photos": {
+              "difference_pp": 0.938,
+              "interval_pp": [
+                0.0,
+                2.188
+              ],
+              "loss_upper_pp": 0.9317979408884075,
+              "losses": 0,
+              "ties": 317,
+              "wins": 3,
+              "worst_cell_pp": 0.0
+            },
+            "wrong": {
+              "difference_pp": -0.938,
+              "interval_pp": [
+                -2.188,
+                0.0
+              ],
+              "losses": 3,
+              "ties": 317,
+              "wins": 0,
+              "worst_cell_pp": 0.0
+            }
+          },
+          "preserved": true
+        },
+        "joint_by_cell": [
+          40,
+          40,
+          39,
+          40,
+          38,
+          40,
+          39,
+          40
+        ],
+        "qualified": true,
+        "quality": true,
+        "totals": [
+          316,
+          318,
+          316,
+          0
+        ]
+      },
+      "game": {
+        "change": {
+          "effects": {
+            "background": {
+              "difference_pp": 1.25,
+              "interval_pp": [
+                0.0,
+                3.75
+              ],
+              "losses": 0,
+              "ties": 79,
+              "wins": 1
+            },
+            "displaced": {
+              "difference_pp": 0.0,
+              "interval_pp": [
+                0.0,
+                0.0
+              ],
+              "losses": 0,
+              "ties": 80,
+              "wins": 0
+            },
+            "interior": {
+              "difference_pp": 2.5,
+              "interval_pp": [
+                0.0,
+                6.25
+              ],
+              "losses": 0,
+              "ties": 78,
+              "wins": 2
+            },
+            "rim": {
+              "difference_pp": 0.0,
+              "interval_pp": [
+                0.0,
+                0.0
+              ],
+              "losses": 0,
+              "ties": 80,
+              "wins": 0
+            }
+          },
+          "gain": false,
+          "metrics": {
+            "drawings": {
+              "difference_pp": 0.938,
+              "interval_pp": [
+                0.0,
+                2.188
+              ],
+              "loss_upper_pp": 0.9317979408884075,
+              "losses": 0,
+              "ties": 317,
+              "wins": 3,
+              "worst_cell_pp": 0.0
+            },
+            "joint": {
+              "difference_pp": 0.938,
+              "interval_pp": [
+                0.0,
+                2.188
+              ],
+              "loss_upper_pp": 0.9317979408884075,
+              "losses": 0,
+              "ties": 317,
+              "wins": 3,
+              "worst_cell_pp": 0.0
+            },
+            "photos": {
+              "difference_pp": 0.938,
+              "interval_pp": [
+                0.0,
+                2.188
+              ],
+              "loss_upper_pp": 0.9317979408884075,
+              "losses": 0,
+              "ties": 317,
+              "wins": 3,
+              "worst_cell_pp": 0.0
+            },
+            "wrong": {
+              "difference_pp": -0.938,
+              "interval_pp": [
+                -2.188,
+                0.0
+              ],
+              "losses": 3,
+              "ties": 317,
+              "wins": 0,
+              "worst_cell_pp": 0.0
+            }
+          },
+          "preserved": true
+        },
+        "joint_by_cell": [
+          40,
+          40,
+          35,
+          40,
+          38,
+          40,
+          32,
+          40
+        ],
+        "qualified": true,
+        "quality": true,
+        "totals": [
+          305,
+          313,
+          305,
+          0
+        ]
+      },
+      "inspected": 640,
+      "missing": 0,
+      "prediction_error": {
+        "difference_pp": 0.0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "ties": 320,
+        "wins": 0,
+        "within_five_points": true
+      },
+      "saving": true
+    },
+    "b": {
+      "changed": 3,
+      "controls": true,
+      "direct": {
+        "change": {
+          "effects": {
+            "background": {
+              "difference_pp": 1.25,
+              "interval_pp": [
+                0.0,
+                3.75
+              ],
+              "losses": 0,
+              "ties": 79,
+              "wins": 1
+            },
+            "displaced": {
+              "difference_pp": 0.0,
+              "interval_pp": [
+                0.0,
+                0.0
+              ],
+              "losses": 0,
+              "ties": 80,
+              "wins": 0
+            },
+            "interior": {
+              "difference_pp": 2.5,
+              "interval_pp": [
+                0.0,
+                6.25
+              ],
+              "losses": 0,
+              "ties": 78,
+              "wins": 2
+            },
+            "rim": {
+              "difference_pp": 0.0,
+              "interval_pp": [
+                0.0,
+                0.0
+              ],
+              "losses": 0,
+              "ties": 80,
+              "wins": 0
+            }
+          },
+          "gain": false,
+          "metrics": {
+            "drawings": {
+              "difference_pp": 0.938,
+              "interval_pp": [
+                0.0,
+                2.188
+              ],
+              "loss_upper_pp": 0.9317979408884075,
+              "losses": 0,
+              "ties": 317,
+              "wins": 3,
+              "worst_cell_pp": 0.0
+            },
+            "joint": {
+              "difference_pp": 0.938,
+              "interval_pp": [
+                0.0,
+                2.188
+              ],
+              "loss_upper_pp": 0.9317979408884075,
+              "losses": 0,
+              "ties": 317,
+              "wins": 3,
+              "worst_cell_pp": 0.0
+            },
+            "photos": {
+              "difference_pp": 0.938,
+              "interval_pp": [
+                0.0,
+                2.188
+              ],
+              "loss_upper_pp": 0.9317979408884075,
+              "losses": 0,
+              "ties": 317,
+              "wins": 3,
+              "worst_cell_pp": 0.0
+            },
+            "wrong": {
+              "difference_pp": -0.938,
+              "interval_pp": [
+                -2.188,
+                0.0
+              ],
+              "losses": 3,
+              "ties": 317,
+              "wins": 0,
+              "worst_cell_pp": 0.0
+            }
+          },
+          "preserved": true
+        },
+        "joint_by_cell": [
+          40,
+          40,
+          39,
+          40,
+          38,
+          40,
+          39,
+          40
+        ],
+        "qualified": true,
+        "quality": true,
+        "totals": [
+          316,
+          318,
+          316,
+          0
+        ]
+      },
+      "game": {
+        "change": {
+          "effects": {
+            "background": {
+              "difference_pp": 1.25,
+              "interval_pp": [
+                0.0,
+                3.75
+              ],
+              "losses": 0,
+              "ties": 79,
+              "wins": 1
+            },
+            "displaced": {
+              "difference_pp": 0.0,
+              "interval_pp": [
+                0.0,
+                0.0
+              ],
+              "losses": 0,
+              "ties": 80,
+              "wins": 0
+            },
+            "interior": {
+              "difference_pp": 2.5,
+              "interval_pp": [
+                0.0,
+                6.25
+              ],
+              "losses": 0,
+              "ties": 78,
+              "wins": 2
+            },
+            "rim": {
+              "difference_pp": 0.0,
+              "interval_pp": [
+                0.0,
+                0.0
+              ],
+              "losses": 0,
+              "ties": 80,
+              "wins": 0
+            }
+          },
+          "gain": false,
+          "metrics": {
+            "drawings": {
+              "difference_pp": 0.938,
+              "interval_pp": [
+                0.0,
+                2.188
+              ],
+              "loss_upper_pp": 0.9317979408884075,
+              "losses": 0,
+              "ties": 317,
+              "wins": 3,
+              "worst_cell_pp": 0.0
+            },
+            "joint": {
+              "difference_pp": 0.938,
+              "interval_pp": [
+                0.0,
+                2.188
+              ],
+              "loss_upper_pp": 0.9317979408884075,
+              "losses": 0,
+              "ties": 317,
+              "wins": 3,
+              "worst_cell_pp": 0.0
+            },
+            "photos": {
+              "difference_pp": 0.938,
+              "interval_pp": [
+                0.0,
+                2.188
+              ],
+              "loss_upper_pp": 0.9317979408884075,
+              "losses": 0,
+              "ties": 317,
+              "wins": 3,
+              "worst_cell_pp": 0.0
+            },
+            "wrong": {
+              "difference_pp": -0.938,
+              "interval_pp": [
+                -2.188,
+                0.0
+              ],
+              "losses": 3,
+              "ties": 317,
+              "wins": 0,
+              "worst_cell_pp": 0.0
+            }
+          },
+          "preserved": true
+        },
+        "joint_by_cell": [
+          40,
+          40,
+          35,
+          40,
+          38,
+          40,
+          32,
+          40
+        ],
+        "qualified": true,
+        "quality": true,
+        "totals": [
+          305,
+          313,
+          305,
+          0
+        ]
+      },
+      "inspected": 640,
+      "missing": 0,
+      "prediction_error": {
+        "difference_pp": 0.0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "ties": 320,
+        "wins": 0,
+        "within_five_points": true
+      },
+      "saving": true
+    },
+    "c": {
+      "changed": 3,
+      "controls": true,
+      "direct": {
+        "change": {
+          "effects": {
+            "background": {
+              "difference_pp": 1.25,
+              "interval_pp": [
+                0.0,
+                3.75
+              ],
+              "losses": 0,
+              "ties": 79,
+              "wins": 1
+            },
+            "displaced": {
+              "difference_pp": 0.0,
+              "interval_pp": [
+                0.0,
+                0.0
+              ],
+              "losses": 0,
+              "ties": 80,
+              "wins": 0
+            },
+            "interior": {
+              "difference_pp": 2.5,
+              "interval_pp": [
+                0.0,
+                6.25
+              ],
+              "losses": 0,
+              "ties": 78,
+              "wins": 2
+            },
+            "rim": {
+              "difference_pp": 0.0,
+              "interval_pp": [
+                0.0,
+                0.0
+              ],
+              "losses": 0,
+              "ties": 80,
+              "wins": 0
+            }
+          },
+          "gain": false,
+          "metrics": {
+            "drawings": {
+              "difference_pp": 0.938,
+              "interval_pp": [
+                0.0,
+                2.188
+              ],
+              "loss_upper_pp": 0.9317979408884075,
+              "losses": 0,
+              "ties": 317,
+              "wins": 3,
+              "worst_cell_pp": 0.0
+            },
+            "joint": {
+              "difference_pp": 0.938,
+              "interval_pp": [
+                0.0,
+                2.188
+              ],
+              "loss_upper_pp": 0.9317979408884075,
+              "losses": 0,
+              "ties": 317,
+              "wins": 3,
+              "worst_cell_pp": 0.0
+            },
+            "photos": {
+              "difference_pp": 0.938,
+              "interval_pp": [
+                0.0,
+                2.188
+              ],
+              "loss_upper_pp": 0.9317979408884075,
+              "losses": 0,
+              "ties": 317,
+              "wins": 3,
+              "worst_cell_pp": 0.0
+            },
+            "wrong": {
+              "difference_pp": -0.938,
+              "interval_pp": [
+                -2.188,
+                0.0
+              ],
+              "losses": 3,
+              "ties": 317,
+              "wins": 0,
+              "worst_cell_pp": 0.0
+            }
+          },
+          "preserved": true
+        },
+        "joint_by_cell": [
+          40,
+          40,
+          39,
+          40,
+          38,
+          40,
+          39,
+          40
+        ],
+        "qualified": true,
+        "quality": true,
+        "totals": [
+          316,
+          318,
+          316,
+          0
+        ]
+      },
+      "game": {
+        "change": {
+          "effects": {
+            "background": {
+              "difference_pp": 1.25,
+              "interval_pp": [
+                0.0,
+                3.75
+              ],
+              "losses": 0,
+              "ties": 79,
+              "wins": 1
+            },
+            "displaced": {
+              "difference_pp": 0.0,
+              "interval_pp": [
+                0.0,
+                0.0
+              ],
+              "losses": 0,
+              "ties": 80,
+              "wins": 0
+            },
+            "interior": {
+              "difference_pp": 2.5,
+              "interval_pp": [
+                0.0,
+                6.25
+              ],
+              "losses": 0,
+              "ties": 78,
+              "wins": 2
+            },
+            "rim": {
+              "difference_pp": 0.0,
+              "interval_pp": [
+                0.0,
+                0.0
+              ],
+              "losses": 0,
+              "ties": 80,
+              "wins": 0
+            }
+          },
+          "gain": false,
+          "metrics": {
+            "drawings": {
+              "difference_pp": 0.938,
+              "interval_pp": [
+                0.0,
+                2.188
+              ],
+              "loss_upper_pp": 0.9317979408884075,
+              "losses": 0,
+              "ties": 317,
+              "wins": 3,
+              "worst_cell_pp": 0.0
+            },
+            "joint": {
+              "difference_pp": 0.938,
+              "interval_pp": [
+                0.0,
+                2.188
+              ],
+              "loss_upper_pp": 0.9317979408884075,
+              "losses": 0,
+              "ties": 317,
+              "wins": 3,
+              "worst_cell_pp": 0.0
+            },
+            "photos": {
+              "difference_pp": 0.938,
+              "interval_pp": [
+                0.0,
+                2.188
+              ],
+              "loss_upper_pp": 0.9317979408884075,
+              "losses": 0,
+              "ties": 317,
+              "wins": 3,
+              "worst_cell_pp": 0.0
+            },
+            "wrong": {
+              "difference_pp": -0.938,
+              "interval_pp": [
+                -2.188,
+                0.0
+              ],
+              "losses": 3,
+              "ties": 317,
+              "wins": 0,
+              "worst_cell_pp": 0.0
+            }
+          },
+          "preserved": true
+        },
+        "joint_by_cell": [
+          40,
+          40,
+          35,
+          40,
+          38,
+          40,
+          32,
+          40
+        ],
+        "qualified": true,
+        "quality": true,
+        "totals": [
+          305,
+          313,
+          305,
+          0
+        ]
+      },
+      "inspected": 640,
+      "missing": 0,
+      "prediction_error": {
+        "difference_pp": 0.0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "ties": 320,
+        "wins": 0,
+        "within_five_points": true
+      },
+      "saving": true
+    },
+    "majority": {
+      "changed": 3,
+      "controls": true,
+      "direct": {
+        "change": {
+          "effects": {
+            "background": {
+              "difference_pp": 1.25,
+              "interval_pp": [
+                0.0,
+                3.75
+              ],
+              "losses": 0,
+              "ties": 79,
+              "wins": 1
+            },
+            "displaced": {
+              "difference_pp": 0.0,
+              "interval_pp": [
+                0.0,
+                0.0
+              ],
+              "losses": 0,
+              "ties": 80,
+              "wins": 0
+            },
+            "interior": {
+              "difference_pp": 2.5,
+              "interval_pp": [
+                0.0,
+                6.25
+              ],
+              "losses": 0,
+              "ties": 78,
+              "wins": 2
+            },
+            "rim": {
+              "difference_pp": 0.0,
+              "interval_pp": [
+                0.0,
+                0.0
+              ],
+              "losses": 0,
+              "ties": 80,
+              "wins": 0
+            }
+          },
+          "gain": false,
+          "metrics": {
+            "drawings": {
+              "difference_pp": 0.938,
+              "interval_pp": [
+                0.0,
+                2.188
+              ],
+              "loss_upper_pp": 0.9317979408884075,
+              "losses": 0,
+              "ties": 317,
+              "wins": 3,
+              "worst_cell_pp": 0.0
+            },
+            "joint": {
+              "difference_pp": 0.938,
+              "interval_pp": [
+                0.0,
+                2.188
+              ],
+              "loss_upper_pp": 0.9317979408884075,
+              "losses": 0,
+              "ties": 317,
+              "wins": 3,
+              "worst_cell_pp": 0.0
+            },
+            "photos": {
+              "difference_pp": 0.938,
+              "interval_pp": [
+                0.0,
+                2.188
+              ],
+              "loss_upper_pp": 0.9317979408884075,
+              "losses": 0,
+              "ties": 317,
+              "wins": 3,
+              "worst_cell_pp": 0.0
+            },
+            "wrong": {
+              "difference_pp": -0.938,
+              "interval_pp": [
+                -2.188,
+                0.0
+              ],
+              "losses": 3,
+              "ties": 317,
+              "wins": 0,
+              "worst_cell_pp": 0.0
+            }
+          },
+          "preserved": true
+        },
+        "joint_by_cell": [
+          40,
+          40,
+          39,
+          40,
+          38,
+          40,
+          39,
+          40
+        ],
+        "qualified": false,
+        "quality": true,
+        "totals": [
+          316,
+          318,
+          316,
+          0
+        ]
+      },
+      "game": {
+        "change": {
+          "effects": {
+            "background": {
+              "difference_pp": 1.25,
+              "interval_pp": [
+                0.0,
+                3.75
+              ],
+              "losses": 0,
+              "ties": 79,
+              "wins": 1
+            },
+            "displaced": {
+              "difference_pp": 0.0,
+              "interval_pp": [
+                0.0,
+                0.0
+              ],
+              "losses": 0,
+              "ties": 80,
+              "wins": 0
+            },
+            "interior": {
+              "difference_pp": 2.5,
+              "interval_pp": [
+                0.0,
+                6.25
+              ],
+              "losses": 0,
+              "ties": 78,
+              "wins": 2
+            },
+            "rim": {
+              "difference_pp": 0.0,
+              "interval_pp": [
+                0.0,
+                0.0
+              ],
+              "losses": 0,
+              "ties": 80,
+              "wins": 0
+            }
+          },
+          "gain": false,
+          "metrics": {
+            "drawings": {
+              "difference_pp": 0.938,
+              "interval_pp": [
+                0.0,
+                2.188
+              ],
+              "loss_upper_pp": 0.9317979408884075,
+              "losses": 0,
+              "ties": 317,
+              "wins": 3,
+              "worst_cell_pp": 0.0
+            },
+            "joint": {
+              "difference_pp": 0.938,
+              "interval_pp": [
+                0.0,
+                2.188
+              ],
+              "loss_upper_pp": 0.9317979408884075,
+              "losses": 0,
+              "ties": 317,
+              "wins": 3,
+              "worst_cell_pp": 0.0
+            },
+            "photos": {
+              "difference_pp": 0.938,
+              "interval_pp": [
+                0.0,
+                2.188
+              ],
+              "loss_upper_pp": 0.9317979408884075,
+              "losses": 0,
+              "ties": 317,
+              "wins": 3,
+              "worst_cell_pp": 0.0
+            },
+            "wrong": {
+              "difference_pp": -0.938,
+              "interval_pp": [
+                -2.188,
+                0.0
+              ],
+              "losses": 3,
+              "ties": 317,
+              "wins": 0,
+              "worst_cell_pp": 0.0
+            }
+          },
+          "preserved": true
+        },
+        "joint_by_cell": [
+          40,
+          40,
+          35,
+          40,
+          38,
+          40,
+          32,
+          40
+        ],
+        "qualified": false,
+        "quality": true,
+        "totals": [
+          305,
+          313,
+          305,
+          0
+        ]
+      },
+      "inspected": 1920,
+      "missing": 0,
+      "prediction_error": {
+        "difference_pp": 0.0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "ties": 320,
+        "wins": 0,
+        "within_five_points": true
+      },
+      "saving": false
+    }
+  },
+  "unanimous_decisions": 320
+}

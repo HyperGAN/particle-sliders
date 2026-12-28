@@ -1,0 +1,550 @@
+{
+  "challenger": {
+    "cost": 32,
+    "keep": 1.0,
+    "statistic": "trim25"
+  },
+  "grid": [
+    {
+      "cost": 16,
+      "cyan": {
+        "passes": 607,
+        "scenes": 41929,
+        "wrong": 0
+      },
+      "keep": 1.0,
+      "sepia": {
+        "passes": 510,
+        "scenes": 40094,
+        "wrong": 0
+      },
+      "statistic": "median"
+    },
+    {
+      "cost": 16,
+      "cyan": {
+        "passes": 457,
+        "scenes": 38663,
+        "wrong": 0
+      },
+      "keep": 0.75,
+      "sepia": {
+        "passes": 394,
+        "scenes": 38362,
+        "wrong": 0
+      },
+      "statistic": "median"
+    },
+    {
+      "cost": 16,
+      "cyan": {
+        "passes": 59,
+        "scenes": 29958,
+        "wrong": 0
+      },
+      "keep": 0.5,
+      "sepia": {
+        "passes": 39,
+        "scenes": 25615,
+        "wrong": 0
+      },
+      "statistic": "median"
+    },
+    {
+      "cost": 16,
+      "cyan": {
+        "passes": 674,
+        "scenes": 43499,
+        "wrong": 0
+      },
+      "keep": 1.0,
+      "sepia": {
+        "passes": 594,
+        "scenes": 42236,
+        "wrong": 0
+      },
+      "statistic": "mean"
+    },
+    {
+      "cost": 16,
+      "cyan": {
+        "passes": 478,
+        "scenes": 40111,
+        "wrong": 0
+      },
+      "keep": 0.75,
+      "sepia": {
+        "passes": 461,
+        "scenes": 39113,
+        "wrong": 0
+      },
+      "statistic": "mean"
+    },
+    {
+      "cost": 16,
+      "cyan": {
+        "passes": 106,
+        "scenes": 31238,
+        "wrong": 0
+      },
+      "keep": 0.5,
+      "sepia": {
+        "passes": 3,
+        "scenes": 24631,
+        "wrong": 0
+      },
+      "statistic": "mean"
+    },
+    {
+      "cost": 16,
+      "cyan": {
+        "passes": 672,
+        "scenes": 43453,
+        "wrong": 0
+      },
+      "keep": 1.0,
+      "sepia": {
+        "passes": 621,
+        "scenes": 42988,
+        "wrong": 0
+      },
+      "statistic": "trim10"
+    },
+    {
+      "cost": 16,
+      "cyan": {
+        "passes": 475,
+        "scenes": 40040,
+        "wrong": 0
+      },
+      "keep": 0.75,
+      "sepia": {
+        "passes": 503,
+        "scenes": 40392,
+        "wrong": 0
+      },
+      "statistic": "trim10"
+    },
+    {
+      "cost": 16,
+      "cyan": {
+        "passes": 105,
+        "scenes": 31174,
+        "wrong": 0
+      },
+      "keep": 0.5,
+      "sepia": {
+        "passes": 4,
+        "scenes": 25950,
+        "wrong": 0
+      },
+      "statistic": "trim10"
+    },
+    {
+      "cost": 16,
+      "cyan": {
+        "passes": 666,
+        "scenes": 43429,
+        "wrong": 0
+      },
+      "keep": 1.0,
+      "sepia": {
+        "passes": 608,
+        "scenes": 42409,
+        "wrong": 0
+      },
+      "statistic": "trim25"
+    },
+    {
+      "cost": 16,
+      "cyan": {
+        "passes": 486,
+        "scenes": 39963,
+        "wrong": 0
+      },
+      "keep": 0.75,
+      "sepia": {
+        "passes": 481,
+        "scenes": 40362,
+        "wrong": 0
+      },
+      "statistic": "trim25"
+    },
+    {
+      "cost": 16,
+      "cyan": {
+        "passes": 91,
+        "scenes": 31030,
+        "wrong": 0
+      },
+      "keep": 0.5,
+      "sepia": {
+        "passes": 12,
+        "scenes": 26425,
+        "wrong": 0
+      },
+      "statistic": "trim25"
+    },
+    {
+      "cost": 24,
+      "cyan": {
+        "passes": 642,
+        "scenes": 44046,
+        "wrong": 0
+      },
+      "keep": 1.0,
+      "sepia": {
+        "passes": 622,
+        "scenes": 42602,
+        "wrong": 0
+      },
+      "statistic": "median"
+    },
+    {
+      "cost": 24,
+      "cyan": {
+        "passes": 531,
+        "scenes": 40676,
+        "wrong": 0
+      },
+      "keep": 0.75,
+      "sepia": {
+        "passes": 452,
+        "scenes": 40180,
+        "wrong": 0
+      },
+      "statistic": "median"
+    },
+    {
+      "cost": 24,
+      "cyan": {
+        "passes": 75,
+        "scenes": 31549,
+        "wrong": 0
+      },
+      "keep": 0.5,
+      "sepia": {
+        "passes": 31,
+        "scenes": 26268,
+        "wrong": 0
+      },
+      "statistic": "median"
+    },
+    {
+      "cost": 24,
+      "cyan": {
+        "passes": 758,
+        "scenes": 45802,
+        "wrong": 0
+      },
+      "keep": 1.0,
+      "sepia": {
+        "passes": 685,
+        "scenes": 43738,
+        "wrong": 0
+      },
+      "statistic": "mean"
+    },
+    {
+      "cost": 24,
+      "cyan": {
+        "passes": 589,
+        "scenes": 42418,
+        "wrong": 0
+      },
+      "keep": 0.75,
+      "sepia": {
+        "passes": 560,
+        "scenes": 40715,
+        "wrong": 0
+      },
+      "statistic": "mean"
+    },
+    {
+      "cost": 24,
+      "cyan": {
+        "passes": 102,
+        "scenes": 33179,
+        "wrong": 0
+      },
+      "keep": 0.5,
+      "sepia": {
+        "passes": 0,
+        "scenes": 25341,
+        "wrong": 0
+      },
+      "statistic": "mean"
+    },
+    {
+      "cost": 24,
+      "cyan": {
+        "passes": 757,
+        "scenes": 45644,
+        "wrong": 0
+      },
+      "keep": 1.0,
+      "sepia": {
+        "passes": 711,
+        "scenes": 44495,
+        "wrong": 0
+      },
+      "statistic": "trim10"
+    },
+    {
+      "cost": 24,
+      "cyan": {
+        "passes": 583,
+        "scenes": 42354,
+        "wrong": 0
+      },
+      "keep": 0.75,
+      "sepia": {
+        "passes": 581,
+        "scenes": 42050,
+        "wrong": 0
+      },
+      "statistic": "trim10"
+    },
+    {
+      "cost": 24,
+      "cyan": {
+        "passes": 99,
+        "scenes": 33073,
+        "wrong": 0
+      },
+      "keep": 0.5,
+      "sepia": {
+        "passes": 1,
+        "scenes": 27069,
+        "wrong": 0
+      },
+      "statistic": "trim10"
+    },
+    {
+      "cost": 24,
+      "cyan": {
+        "passes": 748,
+        "scenes": 45927,
+        "wrong": 0
+      },
+      "keep": 1.0,
+      "sepia": {
+        "passes": 701,
+        "scenes": 44048,
+        "wrong": 0
+      },
+      "statistic": "trim25"
+    },
+    {
+      "cost": 24,
+      "cyan": {
+        "passes": 584,
+        "scenes": 42399,
+        "wrong": 0
+      },
+      "keep": 0.75,
+      "sepia": {
+        "passes": 567,
+        "scenes": 41836,
+        "wrong": 0
+      },
+      "statistic": "trim25"
+    },
+    {
+      "cost": 24,
+      "cyan": {
+        "passes": 106,
+        "scenes": 33187,
+        "wrong": 0
+      },
+      "keep": 0.5,
+      "sepia": {
+        "passes": 2,
+        "scenes": 27213,
+        "wrong": 0
+      },
+      "statistic": "trim25"
+    },
+    {
+      "cost": 32,
+      "cyan": {
+        "passes": 640,
+        "scenes": 44416,
+        "wrong": 0
+      },
+      "keep": 1.0,
+      "sepia": {
+        "passes": 640,
+        "scenes": 43904,
+        "wrong": 0
+      },
+      "statistic": "median"
+    },
+    {
+      "cost": 32,
+      "cyan": {
+        "passes": 640,
+        "scenes": 40960,
+        "wrong": 0
+      },
+      "keep": 0.75,
+      "sepia": {
+        "passes": 384,
+        "scenes": 41088,
+        "wrong": 0
+      },
+      "statistic": "median"
+    },
+    {
+      "cost": 32,
+      "cyan": {
+        "passes": 0,
+        "scenes": 31744,
+        "wrong": 0
+      },
+      "keep": 0.5,
+      "sepia": {
+        "passes": 0,
+        "scenes": 26624,
+        "wrong": 0
+      },
+      "statistic": "median"
+    },
+    {
+      "cost": 32,
+      "cyan": {
+        "passes": 768,
+        "scenes": 46976,
+        "wrong": 0
+      },
+      "keep": 1.0,
+      "sepia": {
+        "passes": 768,
+        "scenes": 44160,
+        "wrong": 0
+      },
+      "statistic": "mean"
+    },
+    {
+      "cost": 32,
+      "cyan": {
+        "passes": 768,
+        "scenes": 43392,
+        "wrong": 0
+      },
+      "keep": 0.75,
+      "sepia": {
+        "passes": 640,
+        "scenes": 41856,
+        "wrong": 0
+      },
+      "statistic": "mean"
+    },
+    {
+      "cost": 32,
+      "cyan": {
+        "passes": 128,
+        "scenes": 34048,
+        "wrong": 0
+      },
+      "keep": 0.5,
+      "sepia": {
+        "passes": 0,
+        "scenes": 26240,
+        "wrong": 0
+      },
+      "statistic": "mean"
+    },
+    {
+      "cost": 32,
+      "cyan": {
+        "passes": 768,
+        "scenes": 46720,
+        "wrong": 0
+      },
+      "keep": 1.0,
+      "sepia": {
+        "passes": 768,
+        "scenes": 44928,
+        "wrong": 0
+      },
+      "statistic": "trim10"
+    },
+    {
+      "cost": 32,
+      "cyan": {
+        "passes": 768,
+        "scenes": 43520,
+        "wrong": 0
+      },
+      "keep": 0.75,
+      "sepia": {
+        "passes": 640,
+        "scenes": 43520,
+        "wrong": 0
+      },
+      "statistic": "trim10"
+    },
+    {
+      "cost": 32,
+      "cyan": {
+        "passes": 128,
+        "scenes": 34816,
+        "wrong": 0
+      },
+      "keep": 0.5,
+      "sepia": {
+        "passes": 0,
+        "scenes": 28160,
+        "wrong": 0
+      },
+      "statistic": "trim10"
+    },
+    {
+      "cost": 32,
+      "cyan": {
+        "passes": 768,
+        "scenes": 46976,
+        "wrong": 0
+      },
+      "keep": 1.0,
+      "sepia": {
+        "passes": 768,
+        "scenes": 45184,
+        "wrong": 0
+      },
+      "statistic": "trim25"
+    },
+    {
+      "cost": 32,
+      "cyan": {
+        "passes": 640,
+        "scenes": 43136,
+        "wrong": 0
+      },
+      "keep": 0.75,
+      "sepia": {
+        "passes": 640,
+        "scenes": 43392,
+        "wrong": 0
+      },
+      "statistic": "trim25"
+    },
+    {
+      "cost": 32,
+      "cyan": {
+        "passes": 256,
+        "scenes": 34432,
+        "wrong": 0
+      },
+      "keep": 0.5,
+      "sepia": {
+        "passes": 0,
+        "scenes": 27776,
+        "wrong": 0
+      },
+      "statistic": "trim25"
+    }
+  ],
+  "per_tint": 768
+}

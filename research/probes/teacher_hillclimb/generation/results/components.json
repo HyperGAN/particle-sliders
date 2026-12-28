@@ -1,0 +1,81 @@
+{
+  "both_new": {
+    "increase": {
+      "ceiling_with_valid": 28,
+      "effect": 8,
+      "intact": 39,
+      "match": 25,
+      "options": 39,
+      "preserved": 25,
+      "useful": 8
+    },
+    "increase+match": {
+      "ceiling_with_valid": 26,
+      "effect": 1,
+      "intact": 6,
+      "match": 1,
+      "options": 6,
+      "preserved": 1,
+      "useful": 0
+    },
+    "match": {
+      "ceiling_with_valid": 28,
+      "effect": 17,
+      "intact": 137,
+      "match": 82,
+      "options": 158,
+      "preserved": 63,
+      "useful": 3
+    },
+    "on+increase": {
+      "ceiling_with_valid": 27,
+      "effect": 3,
+      "intact": 4,
+      "match": 3,
+      "options": 4,
+      "preserved": 3,
+      "useful": 3
+    }
+  },
+  "majority": {
+    "increase": {
+      "ceiling_with_valid": 34,
+      "effect": 12,
+      "intact": 39,
+      "match": 25,
+      "options": 39,
+      "preserved": 25,
+      "useful": 11
+    },
+    "increase+match": {
+      "ceiling_with_valid": 29,
+      "effect": 1,
+      "intact": 6,
+      "match": 1,
+      "options": 6,
+      "preserved": 1,
+      "useful": 0
+    },
+    "match": {
+      "ceiling_with_valid": 33,
+      "effect": 21,
+      "intact": 158,
+      "match": 86,
+      "options": 158,
+      "preserved": 86,
+      "useful": 5
+    },
+    "on+increase": {
+      "ceiling_with_valid": 30,
+      "effect": 3,
+      "intact": 4,
+      "match": 3,
+      "options": 4,
+      "preserved": 3,
+      "useful": 3
+    }
+  },
+  "span": 0.3,
+  "threshold": 0.5,
+  "verified": 702
+}

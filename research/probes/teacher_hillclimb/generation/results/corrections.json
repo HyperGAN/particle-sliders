@@ -1,0 +1,1370 @@
+{
+  "drawings/fixed_paid/calibration": {
+    "actual_pp": 47.8125,
+    "complete_cost": 640,
+    "covered": true,
+    "error_pp": -2.03125,
+    "estimate_pp": 45.78125,
+    "fits": 343,
+    "history": [
+      {
+        "fits": 234,
+        "look": 25,
+        "negative": [
+          436,
+          109,
+          0
+        ],
+        "net_interval": [
+          132,
+          180
+        ],
+        "positive": [
+          106,
+          27,
+          2
+        ]
+      },
+      {
+        "fits": 343,
+        "look": 45,
+        "negative": [
+          436,
+          197,
+          3
+        ],
+        "net_interval": [
+          132,
+          161
+        ],
+        "positive": [
+          106,
+          48,
+          3
+        ]
+      }
+    ],
+    "inexpensive": true,
+    "interval_pp": [
+      41.25,
+      50.3125
+    ],
+    "priority": 98,
+    "with_calibration": 351
+  },
+  "drawings/fixed_paid/direct": {
+    "actual_pp": 47.8125,
+    "complete_cost": 640,
+    "covered": true,
+    "error_pp": 0.0,
+    "estimate_pp": 47.8125,
+    "fits": 640,
+    "history": [
+      {
+        "fits": 160,
+        "look": 25,
+        "negative": [
+          320,
+          80,
+          3
+        ],
+        "net_interval": [
+          107,
+          202
+        ],
+        "positive": [
+          320,
+          80,
+          42
+        ]
+      },
+      {
+        "fits": 288,
+        "look": 45,
+        "negative": [
+          320,
+          144,
+          5
+        ],
+        "net_interval": [
+          127,
+          187
+        ],
+        "positive": [
+          320,
+          144,
+          76
+        ]
+      },
+      {
+        "fits": 416,
+        "look": 65,
+        "negative": [
+          320,
+          208,
+          10
+        ],
+        "net_interval": [
+          140,
+          180
+        ],
+        "positive": [
+          320,
+          208,
+          114
+        ]
+      },
+      {
+        "fits": 640,
+        "look": 100,
+        "negative": [
+          320,
+          320,
+          14
+        ],
+        "net_interval": [
+          153,
+          153
+        ],
+        "positive": [
+          320,
+          320,
+          167
+        ]
+      }
+    ],
+    "inexpensive": false,
+    "interval_pp": [
+      47.8125,
+      47.8125
+    ],
+    "priority": 0,
+    "with_calibration": 640
+  },
+  "drawings/fixed_paid/none": {
+    "actual_pp": 47.8125,
+    "complete_cost": 640,
+    "covered": true,
+    "error_pp": 0.0,
+    "estimate_pp": 47.8125,
+    "fits": 640,
+    "history": [
+      {
+        "fits": 160,
+        "look": 25,
+        "negative": [
+          320,
+          80,
+          36
+        ],
+        "net_interval": [
+          86,
+          189
+        ],
+        "positive": [
+          320,
+          80,
+          71
+        ]
+      },
+      {
+        "fits": 288,
+        "look": 45,
+        "negative": [
+          320,
+          144,
+          58
+        ],
+        "net_interval": [
+          132,
+          189
+        ],
+        "positive": [
+          320,
+          144,
+          132
+        ]
+      },
+      {
+        "fits": 416,
+        "look": 65,
+        "negative": [
+          320,
+          208,
+          87
+        ],
+        "net_interval": [
+          144,
+          184
+        ],
+        "positive": [
+          320,
+          208,
+          194
+        ]
+      },
+      {
+        "fits": 640,
+        "look": 100,
+        "negative": [
+          320,
+          320,
+          142
+        ],
+        "net_interval": [
+          153,
+          153
+        ],
+        "positive": [
+          320,
+          320,
+          295
+        ]
+      }
+    ],
+    "inexpensive": false,
+    "interval_pp": [
+      47.8125,
+      47.8125
+    ],
+    "priority": 0,
+    "with_calibration": 640
+  },
+  "drawings/full/calibration": {
+    "actual_pp": 12.8125,
+    "complete_cost": 640,
+    "covered": true,
+    "error_pp": -0.46875,
+    "estimate_pp": 12.34375,
+    "fits": 437,
+    "history": [
+      {
+        "fits": 205,
+        "look": 25,
+        "negative": [
+          326,
+          82,
+          3
+        ],
+        "net_interval": [
+          8,
+          72
+        ],
+        "positive": [
+          255,
+          64,
+          4
+        ]
+      },
+      {
+        "fits": 321,
+        "look": 45,
+        "negative": [
+          326,
+          147,
+          4
+        ],
+        "net_interval": [
+          25,
+          61
+        ],
+        "positive": [
+          255,
+          115,
+          7
+        ]
+      },
+      {
+        "fits": 437,
+        "look": 65,
+        "negative": [
+          326,
+          212,
+          5
+        ],
+        "net_interval": [
+          29,
+          50
+        ],
+        "positive": [
+          255,
+          166,
+          7
+        ]
+      }
+    ],
+    "inexpensive": true,
+    "interval_pp": [
+      9.0625,
+      15.625
+    ],
+    "priority": 59,
+    "with_calibration": 441
+  },
+  "drawings/full/direct": {
+    "actual_pp": 12.8125,
+    "complete_cost": 640,
+    "covered": true,
+    "error_pp": -0.625,
+    "estimate_pp": 12.1875,
+    "fits": 417,
+    "history": [
+      {
+        "fits": 161,
+        "look": 25,
+        "negative": [
+          309,
+          78,
+          4
+        ],
+        "net_interval": [
+          3,
+          91
+        ],
+        "positive": [
+          331,
+          83,
+          18
+        ]
+      },
+      {
+        "fits": 289,
+        "look": 45,
+        "negative": [
+          309,
+          140,
+          6
+        ],
+        "net_interval": [
+          4,
+          53
+        ],
+        "positive": [
+          331,
+          149,
+          23
+        ]
+      },
+      {
+        "fits": 417,
+        "look": 65,
+        "negative": [
+          309,
+          201,
+          7
+        ],
+        "net_interval": [
+          25,
+          53
+        ],
+        "positive": [
+          331,
+          216,
+          41
+        ]
+      }
+    ],
+    "inexpensive": true,
+    "interval_pp": [
+      7.8125,
+      16.5625
+    ],
+    "priority": 0,
+    "with_calibration": 417
+  },
+  "drawings/full/none": {
+    "actual_pp": 12.8125,
+    "complete_cost": 640,
+    "covered": true,
+    "error_pp": -0.78125,
+    "estimate_pp": 12.03125,
+    "fits": 416,
+    "history": [
+      {
+        "fits": 160,
+        "look": 25,
+        "negative": [
+          320,
+          80,
+          62
+        ],
+        "net_interval": [
+          14,
+          102
+        ],
+        "positive": [
+          320,
+          80,
+          76
+        ]
+      },
+      {
+        "fits": 288,
+        "look": 45,
+        "negative": [
+          320,
+          144,
+          117
+        ],
+        "net_interval": [
+          23,
+          74
+        ],
+        "positive": [
+          320,
+          144,
+          138
+        ]
+      },
+      {
+        "fits": 416,
+        "look": 65,
+        "negative": [
+          320,
+          208,
+          169
+        ],
+        "net_interval": [
+          23,
+          54
+        ],
+        "positive": [
+          320,
+          208,
+          192
+        ]
+      }
+    ],
+    "inexpensive": true,
+    "interval_pp": [
+      7.1875,
+      16.875
+    ],
+    "priority": 0,
+    "with_calibration": 416
+  },
+  "drawings/full_all/calibration": {
+    "actual_pp": 16.875,
+    "complete_cost": 640,
+    "covered": true,
+    "error_pp": 1.875,
+    "estimate_pp": 18.75,
+    "fits": 442,
+    "history": [
+      {
+        "fits": 215,
+        "look": 25,
+        "negative": [
+          329,
+          83,
+          3
+        ],
+        "net_interval": [
+          23,
+          91
+        ],
+        "positive": [
+          239,
+          60,
+          6
+        ]
+      },
+      {
+        "fits": 329,
+        "look": 45,
+        "negative": [
+          329,
+          149,
+          3
+        ],
+        "net_interval": [
+          36,
+          71
+        ],
+        "positive": [
+          239,
+          108,
+          7
+        ]
+      },
+      {
+        "fits": 442,
+        "look": 65,
+        "negative": [
+          329,
+          214,
+          3
+        ],
+        "net_interval": [
+          49,
+          71
+        ],
+        "positive": [
+          239,
+          156,
+          13
+        ]
+      }
+    ],
+    "inexpensive": true,
+    "interval_pp": [
+      15.3125,
+      22.1875
+    ],
+    "priority": 72,
+    "with_calibration": 446
+  },
+  "drawings/full_all/direct": {
+    "actual_pp": 16.875,
+    "complete_cost": 640,
+    "covered": true,
+    "error_pp": 0.0,
+    "estimate_pp": 16.875,
+    "fits": 640,
+    "history": [
+      {
+        "fits": 161,
+        "look": 25,
+        "negative": [
+          311,
+          78,
+          2
+        ],
+        "net_interval": [
+          22,
+          108
+        ],
+        "positive": [
+          329,
+          83,
+          20
+        ]
+      },
+      {
+        "fits": 289,
+        "look": 45,
+        "negative": [
+          311,
+          140,
+          5
+        ],
+        "net_interval": [
+          28,
+          81
+        ],
+        "positive": [
+          329,
+          149,
+          33
+        ]
+      },
+      {
+        "fits": 417,
+        "look": 65,
+        "negative": [
+          311,
+          203,
+          6
+        ],
+        "net_interval": [
+          39,
+          74
+        ],
+        "positive": [
+          329,
+          214,
+          48
+        ]
+      },
+      {
+        "fits": 640,
+        "look": 100,
+        "negative": [
+          311,
+          311,
+          14
+        ],
+        "net_interval": [
+          54,
+          54
+        ],
+        "positive": [
+          329,
+          329,
+          77
+        ]
+      }
+    ],
+    "inexpensive": false,
+    "interval_pp": [
+      16.875,
+      16.875
+    ],
+    "priority": 0,
+    "with_calibration": 640
+  },
+  "drawings/full_all/none": {
+    "actual_pp": 16.875,
+    "complete_cost": 640,
+    "covered": true,
+    "error_pp": 0.0,
+    "estimate_pp": 16.875,
+    "fits": 640,
+    "history": [
+      {
+        "fits": 160,
+        "look": 25,
+        "negative": [
+          320,
+          80,
+          64
+        ],
+        "net_interval": [
+          -13,
+          79
+        ],
+        "positive": [
+          320,
+          80,
+          72
+        ]
+      },
+      {
+        "fits": 288,
+        "look": 45,
+        "negative": [
+          320,
+          144,
+          110
+        ],
+        "net_interval": [
+          26,
+          79
+        ],
+        "positive": [
+          320,
+          144,
+          134
+        ]
+      },
+      {
+        "fits": 416,
+        "look": 65,
+        "negative": [
+          320,
+          208,
+          159
+        ],
+        "net_interval": [
+          33,
+          70
+        ],
+        "positive": [
+          320,
+          208,
+          192
+        ]
+      },
+      {
+        "fits": 640,
+        "look": 100,
+        "negative": [
+          320,
+          320,
+          241
+        ],
+        "net_interval": [
+          54,
+          54
+        ],
+        "positive": [
+          320,
+          320,
+          295
+        ]
+      }
+    ],
+    "inexpensive": false,
+    "interval_pp": [
+      16.875,
+      16.875
+    ],
+    "priority": 0,
+    "with_calibration": 640
+  },
+  "drawings/stopped_all/calibration": {
+    "actual_pp": 41.5625,
+    "complete_cost": 640,
+    "covered": true,
+    "error_pp": -1.09375,
+    "estimate_pp": 40.46875,
+    "fits": 448,
+    "history": [
+      {
+        "fits": 227,
+        "look": 25,
+        "negative": [
+          384,
+          96,
+          4
+        ],
+        "net_interval": [
+          93,
+          163
+        ],
+        "positive": [
+          167,
+          42,
+          7
+        ]
+      },
+      {
+        "fits": 338,
+        "look": 45,
+        "negative": [
+          384,
+          173,
+          6
+        ],
+        "net_interval": [
+          108,
+          148
+        ],
+        "positive": [
+          167,
+          76,
+          11
+        ]
+      },
+      {
+        "fits": 448,
+        "look": 65,
+        "negative": [
+          384,
+          250,
+          8
+        ],
+        "net_interval": [
+          117,
+          142
+        ],
+        "positive": [
+          167,
+          109,
+          16
+        ]
+      }
+    ],
+    "inexpensive": true,
+    "interval_pp": [
+      36.5625,
+      44.375
+    ],
+    "priority": 89,
+    "with_calibration": 452
+  },
+  "drawings/stopped_all/direct": {
+    "actual_pp": 41.5625,
+    "complete_cost": 640,
+    "covered": true,
+    "error_pp": -0.46875,
+    "estimate_pp": 41.09375,
+    "fits": 417,
+    "history": [
+      {
+        "fits": 160,
+        "look": 25,
+        "negative": [
+          408,
+          102,
+          6
+        ],
+        "net_interval": [
+          71,
+          153
+        ],
+        "positive": [
+          232,
+          58,
+          12
+        ]
+      },
+      {
+        "fits": 289,
+        "look": 45,
+        "negative": [
+          408,
+          184,
+          8
+        ],
+        "net_interval": [
+          107,
+          153
+        ],
+        "positive": [
+          232,
+          105,
+          28
+        ]
+      },
+      {
+        "fits": 417,
+        "look": 65,
+        "negative": [
+          408,
+          266,
+          8
+        ],
+        "net_interval": [
+          116,
+          147
+        ],
+        "positive": [
+          232,
+          151,
+          36
+        ]
+      }
+    ],
+    "inexpensive": true,
+    "interval_pp": [
+      36.25,
+      45.9375
+    ],
+    "priority": 0,
+    "with_calibration": 417
+  },
+  "drawings/stopped_all/none": {
+    "actual_pp": 41.5625,
+    "complete_cost": 640,
+    "covered": true,
+    "error_pp": 0.0,
+    "estimate_pp": 41.5625,
+    "fits": 640,
+    "history": [
+      {
+        "fits": 160,
+        "look": 25,
+        "negative": [
+          320,
+          80,
+          37
+        ],
+        "net_interval": [
+          101,
+          199
+        ],
+        "positive": [
+          320,
+          80,
+          75
+        ]
+      },
+      {
+        "fits": 288,
+        "look": 45,
+        "negative": [
+          320,
+          144,
+          73
+        ],
+        "net_interval": [
+          101,
+          162
+        ],
+        "positive": [
+          320,
+          144,
+          132
+        ]
+      },
+      {
+        "fits": 416,
+        "look": 65,
+        "negative": [
+          320,
+          208,
+          101
+        ],
+        "net_interval": [
+          120,
+          162
+        ],
+        "positive": [
+          320,
+          208,
+          193
+        ]
+      },
+      {
+        "fits": 640,
+        "look": 100,
+        "negative": [
+          320,
+          320,
+          162
+        ],
+        "net_interval": [
+          133,
+          133
+        ],
+        "positive": [
+          320,
+          320,
+          295
+        ]
+      }
+    ],
+    "inexpensive": false,
+    "interval_pp": [
+      41.5625,
+      41.5625
+    ],
+    "priority": 0,
+    "with_calibration": 640
+  },
+  "location/fixed_paid/calibration": {
+    "actual_pp": 93.75,
+    "complete_cost": 320,
+    "covered": true,
+    "error_pp": -3.75,
+    "estimate_pp": 90.0,
+    "fits": 210,
+    "history": [
+      {
+        "fits": 83,
+        "look": 25,
+        "negative": [
+          316,
+          79,
+          2
+        ],
+        "net_interval": [
+          120,
+          155
+        ],
+        "positive": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "fits": 147,
+        "look": 45,
+        "negative": [
+          316,
+          143,
+          4
+        ],
+        "net_interval": [
+          132,
+          153
+        ],
+        "positive": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "fits": 210,
+        "look": 65,
+        "negative": [
+          316,
+          206,
+          6
+        ],
+        "net_interval": [
+          137,
+          151
+        ],
+        "positive": [
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    "inexpensive": true,
+    "interval_pp": [
+      85.625,
+      94.375
+    ],
+    "priority": 3,
+    "with_calibration": 226
+  },
+  "location/fixed_paid/direct": {
+    "actual_pp": 93.75,
+    "complete_cost": 320,
+    "covered": true,
+    "error_pp": -4.0625,
+    "estimate_pp": 89.6875,
+    "fits": 208,
+    "history": [
+      {
+        "fits": 80,
+        "look": 25,
+        "negative": [
+          160,
+          40,
+          1
+        ],
+        "net_interval": [
+          103,
+          152
+        ],
+        "positive": [
+          160,
+          40,
+          35
+        ]
+      },
+      {
+        "fits": 144,
+        "look": 45,
+        "negative": [
+          160,
+          72,
+          2
+        ],
+        "net_interval": [
+          124,
+          152
+        ],
+        "positive": [
+          160,
+          72,
+          66
+        ]
+      },
+      {
+        "fits": 208,
+        "look": 65,
+        "negative": [
+          160,
+          104,
+          3
+        ],
+        "net_interval": [
+          136,
+          151
+        ],
+        "positive": [
+          160,
+          104,
+          98
+        ]
+      }
+    ],
+    "inexpensive": true,
+    "interval_pp": [
+      85.0,
+      94.375
+    ],
+    "priority": 0,
+    "with_calibration": 208
+  },
+  "location/fixed_paid/none": {
+    "actual_pp": 93.75,
+    "complete_cost": 320,
+    "covered": true,
+    "error_pp": -2.5,
+    "estimate_pp": 91.25,
+    "fits": 208,
+    "history": [
+      {
+        "fits": 80,
+        "look": 25,
+        "negative": [
+          160,
+          40,
+          0
+        ],
+        "net_interval": [
+          124,
+          158
+        ],
+        "positive": [
+          160,
+          40,
+          38
+        ]
+      },
+      {
+        "fits": 144,
+        "look": 45,
+        "negative": [
+          160,
+          72,
+          1
+        ],
+        "net_interval": [
+          136,
+          156
+        ],
+        "positive": [
+          160,
+          72,
+          69
+        ]
+      },
+      {
+        "fits": 208,
+        "look": 65,
+        "negative": [
+          160,
+          104,
+          3
+        ],
+        "net_interval": [
+          139,
+          153
+        ],
+        "positive": [
+          160,
+          104,
+          100
+        ]
+      }
+    ],
+    "inexpensive": true,
+    "interval_pp": [
+      86.875,
+      95.625
+    ],
+    "priority": 0,
+    "with_calibration": 208
+  },
+  "location/full/calibration": {
+    "actual_pp": 20.0,
+    "complete_cost": 320,
+    "covered": true,
+    "error_pp": 0.625,
+    "estimate_pp": 20.625,
+    "fits": 213,
+    "history": [
+      {
+        "fits": 89,
+        "look": 25,
+        "negative": [
+          185,
+          47,
+          0
+        ],
+        "net_interval": [
+          10,
+          52
+        ],
+        "positive": [
+          124,
+          31,
+          0
+        ]
+      },
+      {
+        "fits": 151,
+        "look": 45,
+        "negative": [
+          185,
+          84,
+          0
+        ],
+        "net_interval": [
+          23,
+          45
+        ],
+        "positive": [
+          124,
+          56,
+          1
+        ]
+      },
+      {
+        "fits": 213,
+        "look": 65,
+        "negative": [
+          185,
+          121,
+          0
+        ],
+        "net_interval": [
+          27,
+          39
+        ],
+        "positive": [
+          124,
+          81,
+          1
+        ]
+      }
+    ],
+    "inexpensive": true,
+    "interval_pp": [
+      16.875,
+      24.375
+    ],
+    "priority": 11,
+    "with_calibration": 221
+  },
+  "location/full/direct": {
+    "actual_pp": 20.0,
+    "complete_cost": 320,
+    "covered": true,
+    "error_pp": -1.5625,
+    "estimate_pp": 18.4375,
+    "fits": 209,
+    "history": [
+      {
+        "fits": 80,
+        "look": 25,
+        "negative": [
+          188,
+          47,
+          0
+        ],
+        "net_interval": [
+          11,
+          56
+        ],
+        "positive": [
+          132,
+          33,
+          1
+        ]
+      },
+      {
+        "fits": 145,
+        "look": 45,
+        "negative": [
+          188,
+          85,
+          0
+        ],
+        "net_interval": [
+          22,
+          46
+        ],
+        "positive": [
+          132,
+          60,
+          2
+        ]
+      },
+      {
+        "fits": 209,
+        "look": 65,
+        "negative": [
+          188,
+          123,
+          3
+        ],
+        "net_interval": [
+          22,
+          37
+        ],
+        "positive": [
+          132,
+          86,
+          3
+        ]
+      }
+    ],
+    "inexpensive": true,
+    "interval_pp": [
+      13.75,
+      23.125
+    ],
+    "priority": 0,
+    "with_calibration": 209
+  },
+  "location/full/none": {
+    "actual_pp": 20.0,
+    "complete_cost": 320,
+    "covered": true,
+    "error_pp": 0.0,
+    "estimate_pp": 20.0,
+    "fits": 320,
+    "history": [
+      {
+        "fits": 80,
+        "look": 25,
+        "negative": [
+          160,
+          40,
+          29
+        ],
+        "net_interval": [
+          9,
+          74
+        ],
+        "positive": [
+          160,
+          40,
+          39
+        ]
+      },
+      {
+        "fits": 144,
+        "look": 45,
+        "negative": [
+          160,
+          72,
+          52
+        ],
+        "net_interval": [
+          24,
+          63
+        ],
+        "positive": [
+          160,
+          72,
+          71
+        ]
+      },
+      {
+        "fits": 208,
+        "look": 65,
+        "negative": [
+          160,
+          104,
+          75
+        ],
+        "net_interval": [
+          28,
+          54
+        ],
+        "positive": [
+          160,
+          104,
+          101
+        ]
+      },
+      {
+        "fits": 320,
+        "look": 100,
+        "negative": [
+          160,
+          160,
+          123
+        ],
+        "net_interval": [
+          32,
+          32
+        ],
+        "positive": [
+          160,
+          160,
+          155
+        ]
+      }
+    ],
+    "inexpensive": false,
+    "interval_pp": [
+      20.0,
+      20.0
+    ],
+    "priority": 0,
+    "with_calibration": 320
+  }
+}

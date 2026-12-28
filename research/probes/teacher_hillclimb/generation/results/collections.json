@@ -1,0 +1,504 @@
+{
+  "decision": {
+    "direct": {
+      "cheaper": false,
+      "checks": false,
+      "losses": 1,
+      "stronger": false,
+      "wins": 1
+    },
+    "stock": {
+      "cheaper": false,
+      "checks": false,
+      "losses": 0,
+      "stronger": false,
+      "wins": 0
+    }
+  },
+  "styles": {
+    "cyan": {
+      "change": {
+        "direct": {
+          "gained": 1,
+          "loss_upper_pp": 31.23439780663679,
+          "lost": 0
+        },
+        "stock": {
+          "gained": 0,
+          "loss_upper_pp": 31.23439780663679,
+          "lost": 0
+        }
+      },
+      "doses": true,
+      "methods": {
+        "exact": {
+          "direct": {
+            "bank_change": {
+              "gained": 0,
+              "lost": 0
+            },
+            "banks": {
+              "heldout": {
+                "failed_by_group": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "passed": 8,
+                "scenes": 512,
+                "wrong": 0
+              },
+              "subjects": {
+                "failed_by_group": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "passed": 8,
+                "scenes": 512,
+                "wrong": 0
+              }
+            },
+            "both": 8,
+            "passes": true
+          },
+          "direct_to_game": {
+            "gained": 0,
+            "lost": 0
+          },
+          "fast": 8,
+          "fast_to_game": {
+            "gained": 0,
+            "lost": 0
+          },
+          "stock": {
+            "bank_change": {
+              "gained": 0,
+              "lost": 0
+            },
+            "banks": {
+              "heldout": {
+                "failed_by_group": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "passed": 8,
+                "scenes": 512,
+                "wrong": 0
+              },
+              "subjects": {
+                "failed_by_group": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "passed": 8,
+                "scenes": 512,
+                "wrong": 0
+              }
+            },
+            "both": 8,
+            "passes": true
+          }
+        },
+        "median": {
+          "direct": {
+            "bank_change": {
+              "gained": 0,
+              "lost": 0
+            },
+            "banks": {
+              "heldout": {
+                "failed_by_group": [
+                  5,
+                  9,
+                  22,
+                  19
+                ],
+                "passed": 6,
+                "scenes": 457,
+                "wrong": 0
+              },
+              "subjects": {
+                "failed_by_group": [
+                  9,
+                  9,
+                  17,
+                  22
+                ],
+                "passed": 6,
+                "scenes": 455,
+                "wrong": 0
+              }
+            },
+            "both": 6,
+            "passes": true
+          },
+          "direct_to_game": {
+            "gained": 1,
+            "lost": 0
+          },
+          "fast": 7,
+          "fast_to_game": {
+            "gained": 0,
+            "lost": 0
+          },
+          "stock": {
+            "bank_change": {
+              "gained": 0,
+              "lost": 0
+            },
+            "banks": {
+              "heldout": {
+                "failed_by_group": [
+                  2,
+                  8,
+                  19,
+                  20
+                ],
+                "passed": 7,
+                "scenes": 463,
+                "wrong": 0
+              },
+              "subjects": {
+                "failed_by_group": [
+                  6,
+                  7,
+                  16,
+                  22
+                ],
+                "passed": 7,
+                "scenes": 461,
+                "wrong": 0
+              }
+            },
+            "both": 7,
+            "passes": true
+          }
+        },
+        "trim25": {
+          "direct": {
+            "bank_change": {
+              "gained": 0,
+              "lost": 0
+            },
+            "banks": {
+              "heldout": {
+                "failed_by_group": [
+                  5,
+                  9,
+                  19,
+                  17
+                ],
+                "passed": 7,
+                "scenes": 462,
+                "wrong": 0
+              },
+              "subjects": {
+                "failed_by_group": [
+                  9,
+                  9,
+                  17,
+                  20
+                ],
+                "passed": 7,
+                "scenes": 457,
+                "wrong": 0
+              }
+            },
+            "both": 7,
+            "passes": true
+          },
+          "direct_to_game": {
+            "gained": 0,
+            "lost": 0
+          },
+          "fast": 7,
+          "fast_to_game": {
+            "gained": 0,
+            "lost": 0
+          },
+          "stock": {
+            "bank_change": {
+              "gained": 0,
+              "lost": 0
+            },
+            "banks": {
+              "heldout": {
+                "failed_by_group": [
+                  3,
+                  7,
+                  20,
+                  17
+                ],
+                "passed": 7,
+                "scenes": 465,
+                "wrong": 0
+              },
+              "subjects": {
+                "failed_by_group": [
+                  6,
+                  6,
+                  13,
+                  16
+                ],
+                "passed": 7,
+                "scenes": 471,
+                "wrong": 0
+              }
+            },
+            "both": 7,
+            "passes": true
+          }
+        }
+      }
+    },
+    "sepia": {
+      "change": {
+        "direct": {
+          "gained": 0,
+          "loss_upper_pp": 53.684448252599026,
+          "lost": 1
+        },
+        "stock": {
+          "gained": 0,
+          "loss_upper_pp": 31.23439780663679,
+          "lost": 0
+        }
+      },
+      "doses": true,
+      "methods": {
+        "exact": {
+          "direct": {
+            "bank_change": {
+              "gained": 0,
+              "lost": 0
+            },
+            "banks": {
+              "heldout": {
+                "failed_by_group": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "passed": 8,
+                "scenes": 512,
+                "wrong": 0
+              },
+              "subjects": {
+                "failed_by_group": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "passed": 8,
+                "scenes": 512,
+                "wrong": 0
+              }
+            },
+            "both": 8,
+            "passes": true
+          },
+          "direct_to_game": {
+            "gained": 0,
+            "lost": 0
+          },
+          "fast": 8,
+          "fast_to_game": {
+            "gained": 0,
+            "lost": 0
+          },
+          "stock": {
+            "bank_change": {
+              "gained": 0,
+              "lost": 0
+            },
+            "banks": {
+              "heldout": {
+                "failed_by_group": [
+                  0,
+                  2,
+                  0,
+                  1
+                ],
+                "passed": 8,
+                "scenes": 509,
+                "wrong": 0
+              },
+              "subjects": {
+                "failed_by_group": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "passed": 8,
+                "scenes": 512,
+                "wrong": 0
+              }
+            },
+            "both": 8,
+            "passes": true
+          }
+        },
+        "median": {
+          "direct": {
+            "bank_change": {
+              "gained": 3,
+              "lost": 0
+            },
+            "banks": {
+              "heldout": {
+                "failed_by_group": [
+                  31,
+                  31,
+                  8,
+                  25
+                ],
+                "passed": 4,
+                "scenes": 417,
+                "wrong": 0
+              },
+              "subjects": {
+                "failed_by_group": [
+                  10,
+                  14,
+                  4,
+                  7
+                ],
+                "passed": 7,
+                "scenes": 477,
+                "wrong": 0
+              }
+            },
+            "both": 4,
+            "passes": false
+          },
+          "direct_to_game": {
+            "gained": 0,
+            "lost": 1
+          },
+          "fast": 7,
+          "fast_to_game": {
+            "gained": 0,
+            "lost": 4
+          },
+          "stock": {
+            "bank_change": {
+              "gained": 4,
+              "lost": 0
+            },
+            "banks": {
+              "heldout": {
+                "failed_by_group": [
+                  34,
+                  36,
+                  9,
+                  31
+                ],
+                "passed": 3,
+                "scenes": 402,
+                "wrong": 0
+              },
+              "subjects": {
+                "failed_by_group": [
+                  11,
+                  16,
+                  6,
+                  8
+                ],
+                "passed": 7,
+                "scenes": 471,
+                "wrong": 0
+              }
+            },
+            "both": 3,
+            "passes": false
+          }
+        },
+        "trim25": {
+          "direct": {
+            "bank_change": {
+              "gained": 5,
+              "lost": 0
+            },
+            "banks": {
+              "heldout": {
+                "failed_by_group": [
+                  29,
+                  33,
+                  8,
+                  29
+                ],
+                "passed": 3,
+                "scenes": 413,
+                "wrong": 0
+              },
+              "subjects": {
+                "failed_by_group": [
+                  6,
+                  17,
+                  2,
+                  5
+                ],
+                "passed": 8,
+                "scenes": 482,
+                "wrong": 0
+              }
+            },
+            "both": 3,
+            "passes": false
+          },
+          "direct_to_game": {
+            "gained": 0,
+            "lost": 0
+          },
+          "fast": 7,
+          "fast_to_game": {
+            "gained": 0,
+            "lost": 4
+          },
+          "stock": {
+            "bank_change": {
+              "gained": 4,
+              "lost": 0
+            },
+            "banks": {
+              "heldout": {
+                "failed_by_group": [
+                  33,
+                  37,
+                  9,
+                  30
+                ],
+                "passed": 3,
+                "scenes": 403,
+                "wrong": 0
+              },
+              "subjects": {
+                "failed_by_group": [
+                  11,
+                  17,
+                  3,
+                  6
+                ],
+                "passed": 7,
+                "scenes": 475,
+                "wrong": 0
+              }
+            },
+            "both": 3,
+            "passes": false
+          }
+        }
+      }
+    }
+  }
+}

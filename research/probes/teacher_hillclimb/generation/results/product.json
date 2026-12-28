@@ -1,0 +1,1168 @@
+{
+  "main": {
+    "accurate": {
+      "clean": false,
+      "direct": false,
+      "pilot": false,
+      "product": false
+    },
+    "counts": {
+      "eight": {
+        "by_edit_pp": {
+          "cyanotype": 95.4,
+          "prismatic": 99.4
+        },
+        "drawings": 979,
+        "forecasts": {
+          "clean": {
+            "brier": 0.026,
+            "error_by_edit_pp": {
+              "cyanotype": -4.6,
+              "prismatic": -0.6
+            },
+            "expected": 1000.0,
+            "false_negative": 0,
+            "false_positive": 26,
+            "game_minus_prediction_pp": -2.6,
+            "half": 0
+          },
+          "direct": {
+            "brier": 0.023,
+            "error_by_edit_pp": {
+              "cyanotype": -3.6,
+              "prismatic": -0.2
+            },
+            "expected": 993.0,
+            "false_negative": 2,
+            "false_positive": 21,
+            "game_minus_prediction_pp": -1.9,
+            "half": 0
+          },
+          "pilot": {
+            "brier": 0.0245,
+            "error_by_edit_pp": {
+              "cyanotype": -0.6,
+              "prismatic": -0.6
+            },
+            "expected": 980.0,
+            "false_negative": 26,
+            "false_positive": 17,
+            "game_minus_prediction_pp": -0.6,
+            "half": 30
+          },
+          "product": {
+            "brier": 0.023,
+            "error_by_edit_pp": {
+              "cyanotype": -3.6,
+              "prismatic": -0.2
+            },
+            "expected": 993.0,
+            "false_negative": 2,
+            "false_positive": 21,
+            "game_minus_prediction_pp": -1.9,
+            "half": 0
+          }
+        },
+        "joint": 974,
+        "photos": 988,
+        "short": 0,
+        "wrong": 0
+      },
+      "fixed_eight": {
+        "by_edit_pp": {
+          "cyanotype": 87.2,
+          "prismatic": 0.0
+        },
+        "drawings": 436,
+        "forecasts": {
+          "clean": {
+            "brier": 0.064,
+            "error_by_edit_pp": {
+              "cyanotype": -12.8,
+              "prismatic": 0.0
+            },
+            "expected": 500.0,
+            "false_negative": 0,
+            "false_positive": 64,
+            "game_minus_prediction_pp": -6.4,
+            "half": 0
+          },
+          "direct": {
+            "brier": 0.563,
+            "error_by_edit_pp": {
+              "cyanotype": -11.8,
+              "prismatic": -99.6
+            },
+            "expected": 993.0,
+            "false_negative": 3,
+            "false_positive": 560,
+            "game_minus_prediction_pp": -55.7,
+            "half": 0
+          },
+          "pilot": {
+            "brier": 0.17075,
+            "error_by_edit_pp": {
+              "cyanotype": 35.3,
+              "prismatic": 0.0
+            },
+            "expected": 259.5,
+            "false_negative": 344,
+            "false_positive": 12,
+            "game_minus_prediction_pp": 17.65,
+            "half": 311
+          },
+          "product": {
+            "brier": 0.065,
+            "error_by_edit_pp": {
+              "cyanotype": -11.8,
+              "prismatic": 0.0
+            },
+            "expected": 495.0,
+            "false_negative": 3,
+            "false_positive": 62,
+            "game_minus_prediction_pp": -5.9,
+            "half": 0
+          }
+        },
+        "joint": 436,
+        "photos": 496,
+        "short": 0,
+        "wrong": 0
+      },
+      "fixed_ungraded": {
+        "by_edit_pp": {
+          "cyanotype": 78.4,
+          "prismatic": 0.0
+        },
+        "drawings": 392,
+        "forecasts": {
+          "clean": {
+            "brier": 0.108,
+            "error_by_edit_pp": {
+              "cyanotype": -21.6,
+              "prismatic": 0.0
+            },
+            "expected": 500.0,
+            "false_negative": 0,
+            "false_positive": 108,
+            "game_minus_prediction_pp": -10.8,
+            "half": 0
+          },
+          "direct": {
+            "brier": 0.496,
+            "error_by_edit_pp": {
+              "cyanotype": -10.2,
+              "prismatic": -87.8
+            },
+            "expected": 882.0,
+            "false_negative": 3,
+            "false_positive": 493,
+            "game_minus_prediction_pp": -49.0,
+            "half": 0
+          },
+          "pilot": {
+            "brier": 0.14875,
+            "error_by_edit_pp": {
+              "cyanotype": 31.1,
+              "prismatic": 0.0
+            },
+            "expected": 236.5,
+            "false_negative": 309,
+            "false_positive": 12,
+            "game_minus_prediction_pp": 15.55,
+            "half": 283
+          },
+          "product": {
+            "brier": 0.057,
+            "error_by_edit_pp": {
+              "cyanotype": -10.2,
+              "prismatic": 0.0
+            },
+            "expected": 443.0,
+            "false_negative": 3,
+            "false_positive": 54,
+            "game_minus_prediction_pp": -5.1,
+            "half": 0
+          }
+        },
+        "joint": 392,
+        "photos": 444,
+        "short": 0,
+        "wrong": 0
+      },
+      "ungraded": {
+        "by_edit_pp": {
+          "cyanotype": 85.4,
+          "prismatic": 87.8
+        },
+        "drawings": 869,
+        "forecasts": {
+          "clean": {
+            "brier": 0.134,
+            "error_by_edit_pp": {
+              "cyanotype": -14.6,
+              "prismatic": -12.2
+            },
+            "expected": 1000.0,
+            "false_negative": 0,
+            "false_positive": 134,
+            "game_minus_prediction_pp": -13.4,
+            "half": 0
+          },
+          "direct": {
+            "brier": 0.02,
+            "error_by_edit_pp": {
+              "cyanotype": -3.2,
+              "prismatic": 0.0
+            },
+            "expected": 882.0,
+            "false_negative": 2,
+            "false_positive": 18,
+            "game_minus_prediction_pp": -1.6,
+            "half": 0
+          },
+          "pilot": {
+            "brier": 0.02125,
+            "error_by_edit_pp": {
+              "cyanotype": -0.3,
+              "prismatic": -0.4
+            },
+            "expected": 869.5,
+            "false_negative": 25,
+            "false_positive": 14,
+            "game_minus_prediction_pp": -0.35,
+            "half": 29
+          },
+          "product": {
+            "brier": 0.02,
+            "error_by_edit_pp": {
+              "cyanotype": -3.2,
+              "prismatic": 0.0
+            },
+            "expected": 882.0,
+            "false_negative": 2,
+            "false_positive": 18,
+            "game_minus_prediction_pp": -1.6,
+            "half": 0
+          }
+        },
+        "joint": 866,
+        "photos": 880,
+        "short": 0,
+        "wrong": 0
+      }
+    },
+    "reused": 882,
+    "tests": {
+      "asking": {
+        "forecasts": {
+          "clean": {
+            "accurate": false,
+            "error_by_edit_pp": {
+              "cyanotype": 10.0,
+              "prismatic": 11.6
+            },
+            "false_changes": 0,
+            "game_minus_prediction": {
+              "difference_pp": 10.8,
+              "interval_pp": [
+                8.9,
+                12.7
+              ],
+              "losses": 0,
+              "ties": 892,
+              "wins": 108
+            },
+            "predicted_pp": 0.0,
+            "sign_including_ties": 892,
+            "sign_on_changes": 0
+          },
+          "direct": {
+            "accurate": true,
+            "error_by_edit_pp": {
+              "cyanotype": -0.4,
+              "prismatic": -0.2
+            },
+            "false_changes": 3,
+            "game_minus_prediction": {
+              "difference_pp": -0.3,
+              "interval_pp": [
+                -0.7,
+                0.0
+              ],
+              "losses": 3,
+              "ties": 997,
+              "wins": 0
+            },
+            "predicted_pp": 11.1,
+            "sign_including_ties": 997,
+            "sign_on_changes": 108
+          },
+          "pilot": {
+            "accurate": true,
+            "error_by_edit_pp": {
+              "cyanotype": -0.3,
+              "prismatic": -0.2
+            },
+            "false_changes": 3,
+            "game_minus_prediction": {
+              "difference_pp": -0.25,
+              "interval_pp": [
+                -0.65,
+                0.05
+              ],
+              "losses": 3,
+              "ties": 996,
+              "wins": 1
+            },
+            "predicted_pp": 11.05,
+            "sign_including_ties": 997,
+            "sign_on_changes": 108
+          },
+          "product": {
+            "accurate": true,
+            "error_by_edit_pp": {
+              "cyanotype": -0.4,
+              "prismatic": -0.2
+            },
+            "false_changes": 3,
+            "game_minus_prediction": {
+              "difference_pp": -0.3,
+              "interval_pp": [
+                -0.7,
+                0.0
+              ],
+              "losses": 3,
+              "ties": 997,
+              "wins": 0
+            },
+            "predicted_pp": 11.1,
+            "sign_including_ties": 997,
+            "sign_on_changes": 108
+          }
+        },
+        "game": {
+          "difference_pp": 10.8,
+          "interval_pp": [
+            8.9,
+            12.7
+          ],
+          "losses": 0,
+          "ties": 892,
+          "wins": 108
+        },
+        "game_by_edit_pp": {
+          "cyanotype": 10.0,
+          "prismatic": 11.6
+        }
+      },
+      "both": {
+        "forecasts": {
+          "clean": {
+            "accurate": false,
+            "error_by_edit_pp": {
+              "cyanotype": 17.0,
+              "prismatic": -0.6
+            },
+            "false_changes": 3,
+            "game_minus_prediction": {
+              "difference_pp": 8.2,
+              "interval_pp": [
+                6.3,
+                10.1
+              ],
+              "losses": 15,
+              "ties": 888,
+              "wins": 97
+            },
+            "predicted_pp": 50.0,
+            "sign_including_ties": 888,
+            "sign_on_changes": 497
+          },
+          "direct": {
+            "accurate": false,
+            "error_by_edit_pp": {
+              "cyanotype": 6.6,
+              "prismatic": 87.6
+            },
+            "false_changes": 4,
+            "game_minus_prediction": {
+              "difference_pp": 47.1,
+              "interval_pp": [
+                44.9,
+                49.2
+              ],
+              "losses": 16,
+              "ties": 497,
+              "wins": 487
+            },
+            "predicted_pp": 11.1,
+            "sign_including_ties": 497,
+            "sign_on_changes": 107
+          },
+          "pilot": {
+            "accurate": false,
+            "error_by_edit_pp": {
+              "cyanotype": -31.7,
+              "prismatic": -0.6
+            },
+            "false_changes": 288,
+            "game_minus_prediction": {
+              "difference_pp": -16.15,
+              "interval_pp": [
+                -18.3,
+                -14.05
+              ],
+              "losses": 300,
+              "ties": 652,
+              "wins": 48
+            },
+            "predicted_pp": 74.35,
+            "sign_including_ties": 683,
+            "sign_on_changes": 577
+          },
+          "product": {
+            "accurate": true,
+            "error_by_edit_pp": {
+              "cyanotype": 6.6,
+              "prismatic": -0.2
+            },
+            "false_changes": 6,
+            "game_minus_prediction": {
+              "difference_pp": 3.2,
+              "interval_pp": [
+                1.6,
+                4.8
+              ],
+              "losses": 18,
+              "ties": 932,
+              "wins": 50
+            },
+            "predicted_pp": 55.0,
+            "sign_including_ties": 932,
+            "sign_on_changes": 544
+          }
+        },
+        "game": {
+          "difference_pp": 58.2,
+          "interval_pp": [
+            56.3,
+            60.1
+          ],
+          "losses": 12,
+          "ties": 394,
+          "wins": 594
+        },
+        "game_by_edit_pp": {
+          "cyanotype": 17.0,
+          "prismatic": 99.4
+        }
+      },
+      "fixed_asking": {
+        "forecasts": {
+          "clean": {
+            "accurate": false,
+            "error_by_edit_pp": {
+              "cyanotype": 8.8,
+              "prismatic": 0.0
+            },
+            "false_changes": 0,
+            "game_minus_prediction": {
+              "difference_pp": 4.4,
+              "interval_pp": [
+                3.2,
+                5.7
+              ],
+              "losses": 0,
+              "ties": 956,
+              "wins": 44
+            },
+            "predicted_pp": 0.0,
+            "sign_including_ties": 956,
+            "sign_on_changes": 0
+          },
+          "direct": {
+            "accurate": false,
+            "error_by_edit_pp": {
+              "cyanotype": -1.6,
+              "prismatic": -11.8
+            },
+            "false_changes": 68,
+            "game_minus_prediction": {
+              "difference_pp": -6.7,
+              "interval_pp": [
+                -8.3,
+                -5.2
+              ],
+              "losses": 68,
+              "ties": 931,
+              "wins": 1
+            },
+            "predicted_pp": 11.1,
+            "sign_including_ties": 931,
+            "sign_on_changes": 43
+          },
+          "pilot": {
+            "accurate": false,
+            "error_by_edit_pp": {
+              "cyanotype": 4.2,
+              "prismatic": 0.0
+            },
+            "false_changes": 10,
+            "game_minus_prediction": {
+              "difference_pp": 2.1,
+              "interval_pp": [
+                1.25,
+                3.05
+              ],
+              "losses": 9,
+              "ties": 956,
+              "wins": 35
+            },
+            "predicted_pp": 2.3,
+            "sign_including_ties": 974,
+            "sign_on_changes": 28
+          },
+          "product": {
+            "accurate": false,
+            "error_by_edit_pp": {
+              "cyanotype": -1.6,
+              "prismatic": 0.0
+            },
+            "false_changes": 9,
+            "game_minus_prediction": {
+              "difference_pp": -0.8,
+              "interval_pp": [
+                -1.4,
+                -0.2
+              ],
+              "losses": 9,
+              "ties": 990,
+              "wins": 1
+            },
+            "predicted_pp": 5.2,
+            "sign_including_ties": 990,
+            "sign_on_changes": 43
+          }
+        },
+        "game": {
+          "difference_pp": 4.4,
+          "interval_pp": [
+            3.2,
+            5.7
+          ],
+          "losses": 0,
+          "ties": 956,
+          "wins": 44
+        },
+        "game_by_edit_pp": {
+          "cyanotype": 8.8,
+          "prismatic": 0.0
+        }
+      },
+      "interaction": {
+        "forecasts": {
+          "clean": {
+            "accurate": false,
+            "error_by_edit_pp": {
+              "cyanotype": 1.2,
+              "prismatic": 11.6
+            },
+            "false_changes": 0,
+            "game_minus_prediction": {
+              "difference_pp": 6.4,
+              "interval_pp": [
+                4.9,
+                8.0
+              ],
+              "losses": 3,
+              "ties": 930,
+              "wins": 67
+            },
+            "predicted_pp": 0.0,
+            "sign_including_ties": 930,
+            "sign_on_changes": 0
+          },
+          "direct": {
+            "accurate": false,
+            "error_by_edit_pp": {
+              "cyanotype": 1.2,
+              "prismatic": 11.6
+            },
+            "false_changes": 0,
+            "game_minus_prediction": {
+              "difference_pp": 6.4,
+              "interval_pp": [
+                4.9,
+                8.0
+              ],
+              "losses": 3,
+              "ties": 930,
+              "wins": 67
+            },
+            "predicted_pp": 0.0,
+            "sign_including_ties": 930,
+            "sign_on_changes": 0
+          },
+          "pilot": {
+            "accurate": true,
+            "error_by_edit_pp": {
+              "cyanotype": -4.5,
+              "prismatic": -0.2
+            },
+            "false_changes": 32,
+            "game_minus_prediction": {
+              "difference_pp": -2.35,
+              "interval_pp": [
+                -3.45,
+                -1.35
+              ],
+              "losses": 35,
+              "ties": 956,
+              "wins": 9
+            },
+            "predicted_pp": 8.75,
+            "sign_including_ties": 965,
+            "sign_on_changes": 67
+          },
+          "product": {
+            "accurate": true,
+            "error_by_edit_pp": {
+              "cyanotype": 1.2,
+              "prismatic": -0.2
+            },
+            "false_changes": 1,
+            "game_minus_prediction": {
+              "difference_pp": 0.5,
+              "interval_pp": [
+                -0.2,
+                1.2
+              ],
+              "losses": 4,
+              "ties": 987,
+              "wins": 9
+            },
+            "predicted_pp": 5.9,
+            "sign_including_ties": 987,
+            "sign_on_changes": 58
+          }
+        },
+        "game": {
+          "difference_pp": 6.4,
+          "interval_pp": [
+            4.9,
+            8.0
+          ],
+          "losses": 3,
+          "ties": 930,
+          "wins": 67
+        },
+        "game_by_edit_pp": {
+          "cyanotype": 1.2,
+          "prismatic": 11.6
+        }
+      },
+      "teaching": {
+        "forecasts": {
+          "clean": {
+            "accurate": false,
+            "error_by_edit_pp": {
+              "cyanotype": 8.2,
+              "prismatic": -0.6
+            },
+            "false_changes": 3,
+            "game_minus_prediction": {
+              "difference_pp": 3.8,
+              "interval_pp": [
+                2.2,
+                5.4
+              ],
+              "losses": 18,
+              "ties": 926,
+              "wins": 56
+            },
+            "predicted_pp": 50.0,
+            "sign_including_ties": 926,
+            "sign_on_changes": 497
+          },
+          "direct": {
+            "accurate": false,
+            "error_by_edit_pp": {
+              "cyanotype": 8.2,
+              "prismatic": 99.4
+            },
+            "false_changes": 0,
+            "game_minus_prediction": {
+              "difference_pp": 53.8,
+              "interval_pp": [
+                52.2,
+                55.4
+              ],
+              "losses": 15,
+              "ties": 432,
+              "wins": 553
+            },
+            "predicted_pp": 0.0,
+            "sign_including_ties": 432,
+            "sign_on_changes": 0
+          },
+          "pilot": {
+            "accurate": false,
+            "error_by_edit_pp": {
+              "cyanotype": -35.9,
+              "prismatic": -0.6
+            },
+            "false_changes": 317,
+            "game_minus_prediction": {
+              "difference_pp": -18.25,
+              "interval_pp": [
+                -20.45,
+                -16.05
+              ],
+              "losses": 332,
+              "ties": 613,
+              "wins": 55
+            },
+            "predicted_pp": 72.05,
+            "sign_including_ties": 651,
+            "sign_on_changes": 536
+          },
+          "product": {
+            "accurate": false,
+            "error_by_edit_pp": {
+              "cyanotype": 8.2,
+              "prismatic": -0.2
+            },
+            "false_changes": 3,
+            "game_minus_prediction": {
+              "difference_pp": 4.0,
+              "interval_pp": [
+                2.3,
+                5.7
+              ],
+              "losses": 18,
+              "ties": 924,
+              "wins": 58
+            },
+            "predicted_pp": 49.8,
+            "sign_including_ties": 924,
+            "sign_on_changes": 495
+          }
+        },
+        "game": {
+          "difference_pp": 53.8,
+          "interval_pp": [
+            52.2,
+            55.4
+          ],
+          "losses": 15,
+          "ties": 432,
+          "wins": 553
+        },
+        "game_by_edit_pp": {
+          "cyanotype": 8.2,
+          "prismatic": 99.4
+        }
+      },
+      "ungraded_teaching": {
+        "forecasts": {
+          "clean": {
+            "accurate": true,
+            "error_by_edit_pp": {
+              "cyanotype": 7.0,
+              "prismatic": -12.2
+            },
+            "false_changes": 61,
+            "game_minus_prediction": {
+              "difference_pp": -2.6,
+              "interval_pp": [
+                -4.7,
+                -0.5
+              ],
+              "losses": 74,
+              "ties": 878,
+              "wins": 48
+            },
+            "predicted_pp": 50.0,
+            "sign_including_ties": 878,
+            "sign_on_changes": 439
+          },
+          "direct": {
+            "accurate": false,
+            "error_by_edit_pp": {
+              "cyanotype": 7.0,
+              "prismatic": 87.8
+            },
+            "false_changes": 0,
+            "game_minus_prediction": {
+              "difference_pp": 47.4,
+              "interval_pp": [
+                45.3,
+                49.5
+              ],
+              "losses": 13,
+              "ties": 500,
+              "wins": 487
+            },
+            "predicted_pp": 0.0,
+            "sign_including_ties": 500,
+            "sign_on_changes": 0
+          },
+          "pilot": {
+            "accurate": false,
+            "error_by_edit_pp": {
+              "cyanotype": -31.4,
+              "prismatic": -0.4
+            },
+            "false_changes": 284,
+            "game_minus_prediction": {
+              "difference_pp": -15.9,
+              "interval_pp": [
+                -18.0,
+                -13.8
+              ],
+              "losses": 297,
+              "ties": 656,
+              "wins": 47
+            },
+            "predicted_pp": 63.3,
+            "sign_including_ties": 686,
+            "sign_on_changes": 470
+          },
+          "product": {
+            "accurate": false,
+            "error_by_edit_pp": {
+              "cyanotype": 7.0,
+              "prismatic": 0.0
+            },
+            "false_changes": 2,
+            "game_minus_prediction": {
+              "difference_pp": 3.5,
+              "interval_pp": [
+                2.0,
+                5.1
+              ],
+              "losses": 15,
+              "ties": 935,
+              "wins": 50
+            },
+            "predicted_pp": 43.9,
+            "sign_including_ties": 935,
+            "sign_on_changes": 437
+          }
+        },
+        "game": {
+          "difference_pp": 47.4,
+          "interval_pp": [
+            45.3,
+            49.5
+          ],
+          "losses": 13,
+          "ties": 500,
+          "wins": 487
+        },
+        "game_by_edit_pp": {
+          "cyanotype": 7.0,
+          "prismatic": 87.8
+        }
+      }
+    }
+  },
+  "stress": {
+    "accurate": {
+      "clean": false,
+      "direct": false,
+      "pilot": true,
+      "product": false
+    },
+    "counts": {
+      "agreement": {
+        "by_edit_pp": {
+          "cyanotype": 96.8,
+          "prismatic": 85.6
+        },
+        "drawings": 939,
+        "forecasts": {
+          "clean": {
+            "brier": 0.085,
+            "error_by_edit_pp": {
+              "cyanotype": -2.8,
+              "prismatic": -14.2
+            },
+            "expected": 997.0,
+            "false_negative": 0,
+            "false_positive": 85,
+            "game_minus_prediction_pp": -8.5,
+            "half": 0
+          },
+          "direct": {
+            "brier": 0.046,
+            "error_by_edit_pp": {
+              "cyanotype": 0.0,
+              "prismatic": -8.4
+            },
+            "expected": 954.0,
+            "false_negative": 2,
+            "false_positive": 44,
+            "game_minus_prediction_pp": -4.2,
+            "half": 0
+          },
+          "pilot": {
+            "brier": 0.0395,
+            "error_by_edit_pp": {
+              "cyanotype": 5.2,
+              "prismatic": -5.6
+            },
+            "expected": 914.0,
+            "false_negative": 52,
+            "false_positive": 23,
+            "game_minus_prediction_pp": -0.2,
+            "half": 62
+          },
+          "product": {
+            "brier": 0.046,
+            "error_by_edit_pp": {
+              "cyanotype": 0.0,
+              "prismatic": -8.4
+            },
+            "expected": 954.0,
+            "false_negative": 2,
+            "false_positive": 44,
+            "game_minus_prediction_pp": -4.2,
+            "half": 0
+          }
+        },
+        "joint": 912,
+        "photos": 914,
+        "short": 3,
+        "wrong": 0
+      },
+      "balanced": {
+        "by_edit_pp": {
+          "cyanotype": 82.2,
+          "prismatic": 28.0
+        },
+        "drawings": 632,
+        "forecasts": {
+          "clean": {
+            "brier": 0.39,
+            "error_by_edit_pp": {
+              "cyanotype": -12.6,
+              "prismatic": -65.4
+            },
+            "expected": 941.0,
+            "false_negative": 0,
+            "false_positive": 390,
+            "game_minus_prediction_pp": -39.0,
+            "half": 0
+          },
+          "direct": {
+            "brier": 0.124,
+            "error_by_edit_pp": {
+              "cyanotype": -4.6,
+              "prismatic": -19.8
+            },
+            "expected": 673.0,
+            "false_negative": 1,
+            "false_positive": 123,
+            "game_minus_prediction_pp": -12.2,
+            "half": 0
+          },
+          "pilot": {
+            "brier": 0.0975,
+            "error_by_edit_pp": {
+              "cyanotype": 11.0,
+              "prismatic": -12.8
+            },
+            "expected": 560.0,
+            "false_negative": 107,
+            "false_positive": 49,
+            "game_minus_prediction_pp": -0.9,
+            "half": 134
+          },
+          "product": {
+            "brier": 0.124,
+            "error_by_edit_pp": {
+              "cyanotype": -4.6,
+              "prismatic": -19.8
+            },
+            "expected": 673.0,
+            "false_negative": 1,
+            "false_positive": 123,
+            "game_minus_prediction_pp": -12.2,
+            "half": 0
+          }
+        },
+        "joint": 551,
+        "photos": 579,
+        "short": 59,
+        "wrong": 0
+      },
+      "breadth": {
+        "by_edit_pp": {
+          "cyanotype": 86.8,
+          "prismatic": 29.2
+        },
+        "drawings": 667,
+        "forecasts": {
+          "clean": {
+            "brier": 0.417,
+            "error_by_edit_pp": {
+              "cyanotype": -12.8,
+              "prismatic": -70.6
+            },
+            "expected": 997.0,
+            "false_negative": 0,
+            "false_positive": 417,
+            "game_minus_prediction_pp": -41.7,
+            "half": 0
+          },
+          "direct": {
+            "brier": 0.127,
+            "error_by_edit_pp": {
+              "cyanotype": -4.6,
+              "prismatic": -20.4
+            },
+            "expected": 705.0,
+            "false_negative": 1,
+            "false_positive": 126,
+            "game_minus_prediction_pp": -12.5,
+            "half": 0
+          },
+          "pilot": {
+            "brier": 0.1005,
+            "error_by_edit_pp": {
+              "cyanotype": 11.5,
+              "prismatic": -12.9
+            },
+            "expected": 587.0,
+            "false_negative": 114,
+            "false_positive": 50,
+            "game_minus_prediction_pp": -0.7,
+            "half": 142
+          },
+          "product": {
+            "brier": 0.127,
+            "error_by_edit_pp": {
+              "cyanotype": -4.6,
+              "prismatic": -20.4
+            },
+            "expected": 705.0,
+            "false_negative": 1,
+            "false_positive": 126,
+            "game_minus_prediction_pp": -12.5,
+            "half": 0
+          }
+        },
+        "joint": 580,
+        "photos": 606,
+        "short": 3,
+        "wrong": 0
+      }
+    },
+    "tests": {
+      "selection": {
+        "forecasts": {
+          "clean": {
+            "accurate": false,
+            "error_by_edit_pp": {
+              "cyanotype": 9.8,
+              "prismatic": 51.2
+            },
+            "false_changes": 10,
+            "game_minus_prediction": {
+              "difference_pp": 30.5,
+              "interval_pp": [
+                27.798,
+                33.3
+              ],
+              "losses": 20,
+              "ties": 655,
+              "wins": 325
+            },
+            "predicted_pp": 5.6,
+            "sign_including_ties": 655,
+            "sign_on_changes": 46
+          },
+          "direct": {
+            "accurate": false,
+            "error_by_edit_pp": {
+              "cyanotype": 4.6,
+              "prismatic": 11.4
+            },
+            "false_changes": 33,
+            "game_minus_prediction": {
+              "difference_pp": 8.0,
+              "interval_pp": [
+                5.7,
+                10.3
+              ],
+              "losses": 34,
+              "ties": 852,
+              "wins": 114
+            },
+            "predicted_pp": 28.1,
+            "sign_including_ties": 852,
+            "sign_on_changes": 266
+          },
+          "pilot": {
+            "accurate": true,
+            "error_by_edit_pp": {
+              "cyanotype": -5.8,
+              "prismatic": 7.2
+            },
+            "false_changes": 122,
+            "game_minus_prediction": {
+              "difference_pp": 0.7,
+              "interval_pp": [
+                -1.3,
+                2.7
+              ],
+              "losses": 115,
+              "ties": 771,
+              "wins": 114
+            },
+            "predicted_pp": 35.4,
+            "sign_including_ties": 833,
+            "sign_on_changes": 336
+          },
+          "product": {
+            "accurate": false,
+            "error_by_edit_pp": {
+              "cyanotype": 4.6,
+              "prismatic": 11.4
+            },
+            "false_changes": 33,
+            "game_minus_prediction": {
+              "difference_pp": 8.0,
+              "interval_pp": [
+                5.7,
+                10.3
+              ],
+              "losses": 34,
+              "ties": 852,
+              "wins": 114
+            },
+            "predicted_pp": 28.1,
+            "sign_including_ties": 852,
+            "sign_on_changes": 266
+          }
+        },
+        "game": {
+          "difference_pp": 36.1,
+          "interval_pp": [
+            33.3,
+            39.0
+          ],
+          "losses": 10,
+          "ties": 619,
+          "wins": 371
+        },
+        "game_by_edit_pp": {
+          "cyanotype": 14.6,
+          "prismatic": 57.6
+        }
+      }
+    }
+  }
+}

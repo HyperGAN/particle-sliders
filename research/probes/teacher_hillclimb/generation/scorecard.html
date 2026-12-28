@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>What does a first try cost?</title>
+<style>
+:root{--bg:#f6f5f0;--paper:#fffefa;--ink:#172e38;--muted:#48606a;--rule:#d7dddb;--teal:#006953;--mint:#e3f1e9;--rust:#985020;--sand:#f6eadd}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1100px,94%);margin:2rem auto 3rem}
+header{display:flex;gap:.6rem;align-items:center;color:var(--teal);font-size:.76rem;letter-spacing:.12em;font-weight:750;text-transform:uppercase}
+h1,h2,p{margin:0}
+h1{font:500 clamp(2.1rem,4vw,3.2rem)/1.1 Georgia,serif;letter-spacing:-.025em;margin:.6rem 0}
+p,summary{color:var(--muted)}
+h2{font:600 1.26rem/1.3 system-ui,sans-serif;letter-spacing:-.025em}
+.controls{display:grid;grid-template-columns:1.3fr .9fr 1.2fr 1fr;gap:1rem;margin:1.45rem 0}
+label{display:grid;gap:.3rem;font-weight:650;font-size:.86rem}
+select,input{color:var(--ink);background:var(--paper);border:1px solid #93a8a8;border-radius:6px;padding:.62rem .58rem;font:500 1rem/1.35 system-ui,sans-serif;width:100%;min-width:0}
+select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #259d8e;outline-offset:3px}
+.block{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:1.1rem}
+.title{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.title p,p.note{font-size:.87rem}
+.list{margin:1rem 0}
+.row{display:grid;grid-template-columns:1.04fr 2fr .78fr .65fr 1.6fr .66fr .62fr;gap:.8rem;align-items:center;border-bottom:1px solid var(--rule);padding:.68rem 0}
+.row:last-child{border-bottom:none}
+.row.head{padding:.22rem 0 .5rem;color:var(--muted);font-size:.8rem}
+.name{font-weight:660}
+.cell,.head span{text-align:right}
+.head span:first-child{text-align:left}
+.bar{display:flex;gap:.75rem;align-items:center;font-weight:650}
+.bar b{white-space:nowrap;min-width:5.2ch;flex-shrink:0;text-align:right;font-weight:650}
+.track{background:#e3e8e5;height:10px;width:100%;overflow:hidden}
+.track i{display:block;height:100%;background:currentColor}
+.cost{color:var(--rust)}.cost .track{background:var(--sand)}
+.work{color:var(--teal)}
+.cell small,.bar small{display:none}
+.pick{display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;align-items:center;max-width:640px;margin:1rem 0}
+.pick span{margin-top:1.4rem;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin:.9rem 0}
+.fact{border-left:3px solid currentColor;padding:.25rem 1rem}
+.fact span,.fact small{display:block;font-weight:500;font-size:.88rem;color:var(--muted)}
+.fact b{font-size:clamp(1.25rem,2.5vw,1.68rem);line-height:1.4;letter-spacing:-.03em}
+details{margin-top:1.2rem;padding-top:.85rem;border-top:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:650}
+details p{margin:.6rem 0;max-width:80ch}
+#status{font-weight:650;color:#853b1c}
+@media(max-width:850px){.controls{grid-template-columns:1fr 1fr;gap:.65rem}.row{gap:.6rem;font-size:.95rem}.block{padding:1rem}.facts{gap:.4rem}.fact{padding-left:.7rem}}
+@media(max-width:680px){
+main{margin-top:1.3rem}.controls{margin:1.1rem 0}.row.head{display:none}
+.row{grid-template-columns:1fr 1fr 1fr 1fr;padding:.75rem 0;gap:.5rem}
+.name{grid-column:1/-1}.bar{grid-column:span 2;gap:.5rem;display:grid;grid-template-columns:1fr auto}
+.bar small{grid-column:1/-1;font-size:.82rem}
+.bar small,.cell small{display:block}
+.cell{text-align:left}.cell small{color:var(--muted);font-size:.8rem}
+.row .work{grid-row:2}.row .cost{grid-row:2}
+.facts{grid-template-columns:1fr;gap:.9rem}.fact b{font-size:1.45rem}
+.pick{gap:.45rem}label{font-size:.8rem;min-width:0}
+}
+@media(max-width:400px){.block{padding:.85rem}select,input{padding-left:.3rem}.controls{column-gap:.5rem}.row{font-size:.88rem;gap:.4rem}.cell small{font-size:.73rem}.pick{grid-template-columns:1fr}.pick span{display:none}}
+</style>
+<main>
+<header><svg aria-hidden="true" width="36" height="20" viewBox="0 0 36 20"><g stroke="currentColor" stroke-width="2"><path d="M0 4H36M0 16H36"/><g fill="#fffefa"><circle cx="10" cy="4" r="3"/><circle cx="26" cy="16" r="3"/></g></g></svg>Particle Sliders · Teacher study</header>
+<h1>What does a first try cost?</h1>
+<p>Compare first fits on the same requests. Choose how many renders one targeted review is worth to you.</p>
+<div class="controls">
+<label>Experiment<select id="panel"><option value="selection">1 · Selection</option><option value="price" selected>2 · Fewer pairs</option><option value="teaching">3 · Teaching</option><option value="placement">4 · Placement</option></select></label>
+<label>Requested edit<select id="effect"><option value="">Both edits</option><option value="prismatic">Trails</option><option value="cyanotype">Cyanotype</option></select></label>
+<label>Proposal condition<select id="condition"><option value="">All five</option><option value="scarce">Scarce</option><option value="unmasked">No extra failures</option><option value="weak">Weak prompt</option><option value="null">Random prompt</option><option value="reversal">Reversed rank</option></select></label>
+<label>Renders per review<input type="number" id="price" step="any" min="0" value="0" inputmode="decimal"></label>
+</div>
+<p role="alert" id="status"></p>
+<section class="block" id="results">
+<div class="title"><h2 id="cohort"></h2><p id="controls"></p></div>
+<div class="list" id="table"></div>
+<p class="note" id="legend"></p>
+</section>
+<section class="block" id="comparison">
+<h2>How did the two plans compare?</h2>
+<div class="pick"><label>Candidate<select id="candidate"></select></label><span>vs</span><label>Reference<select id="reference"></select></label></div>
+<div aria-live="polite" id="findings"></div>
+<details>
+<summary>How to read this comparison</summary>
+<p><strong>Trained</strong> counts successful first fits. Each slider has to work at raw 1× on at least 52 of 64 drawings and 52 of 64 photographic shapes, including eight of 16 in every group. Each image needs 75–125% of the requested change and at most 15% error in other directions. <strong>Wrong</strong> counts passes for the competing edit on either bank.</p>
+<p><strong>Cost</strong> adds rendered images to your price times the number of targeted judgments. Neutral images, failed proposals and retries count. Routine scoring and training compute are excluded. The orange bars are relative to the most expensive plan shown. The green bars show successes out of all selected requests.</p>
+<p><strong>Cheap forecast</strong> uses earlier photographs. For Selection and Fewer pairs, add two earlier training errors to the estimate one at a time and average the results. For Teaching and Placement, check the estimate directly and multiply by the fraction of two clean training runs that worked. <strong>Direct</strong> applies the estimate on the actual test images without training.</p>
+<p>Fewer pairs and Teaching use the same 1,000 requests. Selection and Placement each use separate draws. All use the same 13 features and 16 teaching examples. The control count uses adaptive teaching on the known correct edit.</p>
+<p id="methods"></p>
+<p>Use this calculator for descriptive comparisons. A decision also depends on the paired uncertainty, both banks separately, controls and variation by condition. See the study for the preselected tests. These are simulated purchases and controlled image filters. No Anima slider was trained here.</p>
+</details>
+</section>
+<noscript>Enable JavaScript locally to read the embedded trial counts.</noscript>
+</main>
+<script>
+"use strict";
+const source=/*TABLES*/;
+const el=id=>document.getElementById(id);
+const value=id=>el(id).value;
+const number=(x,d=0)=>x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const signed=(x,d=2)=>(x>0?"+":x<0?"−":"")+number(Math.abs(x),d);
+const priceText=x=>Math.abs(x)>=1e5 ? x.toExponential(2) : number(x,2);
+const ordinary={};
+for(const key of ["condition","effect"]) ordinary[key]=[...el(key).options].map(o=>[o.value,o.text]);
+const locations={
+ effect:[["","All four"],["interior","Interior"],["rim","Thin rim"],["displaced","Shifted copy"],["background","Background"]],
+ condition:[["","Both rates"],["common","Common (⅔)"],["rare","Rare (⅓)"]]
+};
+const defaults={selection:["agreement","balanced"],price:["eight","reference"],teaching:["eight","fixed_eight"],placement:["both","sixteen"]};
+function options(){
+ const current=value("panel"), names=source[current].names;
+ const filters=current==="placement"?locations:ordinary;
+ for(const key of ["effect","condition"]){
+   const before=value(key);
+   el(key).replaceChildren(...filters[key].map(([v,t])=>new Option(t,v)));
+   if(filters[key].some(([v])=>v===before))el(key).value=before;
+ }
+ for(const key of ["candidate","reference"]){
+  el(key).replaceChildren(...Object.entries(names).map(([v,t])=>new Option(t,v)));
+ }
+ [el("candidate").value,el("reference").value]=defaults[current];
+ el("methods").textContent=current==="teaching" ?
+ "All four plans buy the same eight pairs. Fixed uses the original textures and scale. Adapt picks textures and units for the estimate. Graded plans ask up to four questions. The ungraded versions skip those judgments." :
+ current==="placement" ?
+ "Earlier 16 estimates the change from one of two groups. Pruned 16 removes small coefficients and changes the strength rule. Start at eight extends to ten if the vote is unresolved. Both strong waits for evidence of both locations and stops between six and sixteen. Fixed fields uses that same estimate on the original textures and scale. All allow up to nine questions." :
+ current==="selection" ?
+ "Original rank buys three attempts per subject. Wider buys two on more subjects. Agreement changes the ranking at that same price. All three train on new examples made with the estimated filter. Full review also changes the filter estimate. The 16- and 12-pair plans stop early and ask at most four targeted questions. Shrunk reduces coefficients when the examples disagree. Plain leaves them alone." :
+ "Shrunk reduces coefficients when examples disagree. Pruned 16, Pruned 12, Eight, Six and Four remove RGB feature rows below half the largest. Plain eight keeps them. Three plans change just the questions for Eight. Ask first stops at a top first grade. Selective can also skip every question when subject match and group sizes favor one group. No grades always skips. Adaptive uses early strength to choose four, six, eight or twelve pairs before asking.";
+}
+function bar(label,amount,ratio,kind){
+ return '<div class="bar '+kind+'"><small>'+label+'</small><span class="track" aria-hidden="true"><i style="width:'+(ratio*100)+'%"></i></span><b>'+amount+'</b></div>';
+}
+function cell(label,amount){return '<div class="cell"><small>'+label+'</small>'+amount+'</div>'}
+function fact(kind,title,amount,caption){
+ return '<div class="fact '+kind+'"><span>'+title+'</span><b>'+amount+'</b><small>'+caption+'</small></div>';
+}
+function render(){
+ const panel=source[value("panel")],cells=panel.cells.filter(c=>(!value("effect")||value("effect")===c.effect)&&(!value("condition")||value("condition")===c.condition));
+ const per=el("price").valueAsNumber,ok=Number.isFinite(per)&&per>=0&&per<=1e6;
+ el("status").textContent=ok?"":"Enter a price from zero to one million.";
+ el("results").hidden=el("comparison").hidden=!ok;
+ if(!ok)return;
+ const total=f=>cells.reduce((n,c)=>n+f(c),0),n=total(c=>c.n);
+ const rows={};
+ for(const key of Object.keys(panel.names)){
+  const get=i=>total(c=>c.totals[key][i]);
+  const [game,direct,fast,short,wrong,images,reviews]=[0,1,2,3,4,5,6].map(get);
+  rows[key]={game,direct,fast,short,wrong,images,reviews,cost:(images+per*reviews)/n};
+ }
+ const most=Math.max(...Object.values(rows).map(v=>v.cost));
+ el("cohort").textContent=number(n)+" matched requests";
+ el("controls").textContent="Adaptive control · "+number(total(c=>c.totals.clean[0]))+" passed";
+ let html='<div class="row head">'+["Plan","Trained","Renders","Reviews","Cost","Short","Wrong"].map(s=>"<span>"+s+"</span>").join("")+"</div>";
+ for(const [key,title] of Object.entries(panel.names)){
+  const v=rows[key];
+  html+='<div class="row"><div class="name">'+title+'</div>'+bar("Trained",number(v.game),v.game/n,"work")+cell("Renders",number(v.images/n,2))+cell("Reviews",number(v.reviews/n,2))+bar("Cost",priceText(v.cost),v.cost/most,"cost")+cell("Short",number(v.short))+cell("Wrong",number(v.wrong))+'</div>';
+ }
+ el("table").innerHTML=html;
+ el("legend").textContent="Renders, reviews and cost are per request. Trained, short and wrong are counts. A short collection fails.";
+ const a=value("candidate"),b=value("reference"),x=rows[a],y=rows[b];
+ const wins=total(c=>c.wins[a][b]),losses=total(c=>c.wins[b][a]),both=n-wins-losses;
+ const delta=(x.game-y.game)*100/n,forecast=(x.fast-y.fast)*100/n;
+ const dr=x.images-y.images,dq=x.reviews-y.reviews;
+ let cost=dq&&dr*dq<0 ? "The two plans cost the same at "+number(-dr/dq,2)+" renders per targeted judgment." :
+  dr===0&&dq===0 ? "Both use the same total number of renders and reviews." :
+  dr===0 ? "The plans use the same number of renders." :
+  dq===0 ? "The plans use the same number of targeted reviews." :
+  "One plan uses fewer renders and fewer reviews.";
+ el("findings").innerHTML='<div class="facts">'+
+   fact("work","Trained gain",signed(delta)+" points",number(wins)+" wins · "+number(losses)+" losses · "+number(both)+" ties")+
+   fact("cost","Cost change per request",signed(x.cost-y.cost),signed(dr/n,3)+" renders · "+signed(dq/n,3)+" reviews")+
+   fact("","Cheap forecast",signed(forecast)+" points","Direct gain · "+signed((x.direct-y.direct)*100/n)+" points")+'</div><p>'+cost+'</p>';
+}
+el("panel").addEventListener("change",()=>{options();render()});
+for(const id of ["effect","condition","candidate","reference"])el(id).addEventListener("change",render);
+el("price").addEventListener("input",render);
+options();render();
+</script>
+</html>

@@ -1,0 +1,5220 @@
+{
+  "blocks": {
+    "first": {
+      "arms": {
+        "ablation": {
+          "disagreement": 12,
+          "individual": {
+            "a": 17,
+            "b": 19,
+            "c": 12
+          },
+          "intact": 37,
+          "match": 24,
+          "selected": 44,
+          "slots": 48,
+          "unanimous": 10,
+          "unknowns": 0,
+          "useful": 16,
+          "visible": 31
+        },
+        "adaptive": {
+          "disagreement": 10,
+          "individual": {
+            "a": 19,
+            "b": 22,
+            "c": 20
+          },
+          "intact": 40,
+          "match": 32,
+          "selected": 46,
+          "slots": 48,
+          "unanimous": 15,
+          "unknowns": 0,
+          "useful": 21,
+          "visible": 35
+        },
+        "agreement": {
+          "disagreement": 13,
+          "individual": {
+            "a": 17,
+            "b": 19,
+            "c": 11
+          },
+          "intact": 38,
+          "match": 25,
+          "selected": 44,
+          "slots": 48,
+          "unanimous": 9,
+          "unknowns": 0,
+          "useful": 16,
+          "visible": 32
+        },
+        "agreement_rescue": {
+          "disagreement": 12,
+          "individual": {
+            "a": 16,
+            "b": 18,
+            "c": 11
+          },
+          "intact": 39,
+          "match": 26,
+          "selected": 45,
+          "slots": 48,
+          "unanimous": 9,
+          "unknowns": 0,
+          "useful": 15,
+          "visible": 31
+        },
+        "balanced": {
+          "disagreement": 11,
+          "individual": {
+            "a": 18,
+            "b": 20,
+            "c": 12
+          },
+          "intact": 39,
+          "match": 26,
+          "selected": 44,
+          "slots": 48,
+          "unanimous": 11,
+          "unknowns": 0,
+          "useful": 17,
+          "visible": 32
+        },
+        "balanced_rescue": {
+          "disagreement": 10,
+          "individual": {
+            "a": 17,
+            "b": 19,
+            "c": 12
+          },
+          "intact": 40,
+          "match": 27,
+          "selected": 45,
+          "slots": 48,
+          "unanimous": 11,
+          "unknowns": 0,
+          "useful": 16,
+          "visible": 30
+        },
+        "fixed": {
+          "disagreement": 13,
+          "individual": {
+            "a": 15,
+            "b": 19,
+            "c": 15
+          },
+          "intact": 39,
+          "match": 25,
+          "selected": 46,
+          "slots": 48,
+          "unanimous": 10,
+          "unknowns": 0,
+          "useful": 16,
+          "visible": 36
+        },
+        "flex": {
+          "disagreement": 12,
+          "individual": {
+            "a": 15,
+            "b": 18,
+            "c": 9
+          },
+          "intact": 37,
+          "match": 24,
+          "selected": 44,
+          "slots": 48,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 14,
+          "visible": 30
+        },
+        "middle": {
+          "disagreement": 11,
+          "individual": {
+            "a": 16,
+            "b": 19,
+            "c": 11
+          },
+          "intact": 37,
+          "match": 26,
+          "selected": 44,
+          "slots": 48,
+          "unanimous": 10,
+          "unknowns": 0,
+          "useful": 15,
+          "visible": 29
+        },
+        "minimum": {
+          "disagreement": 10,
+          "individual": {
+            "a": 18,
+            "b": 18,
+            "c": 13
+          },
+          "intact": 37,
+          "match": 28,
+          "selected": 44,
+          "slots": 48,
+          "unanimous": 11,
+          "unknowns": 0,
+          "useful": 17,
+          "visible": 29
+        },
+        "prefix": {
+          "disagreement": 11,
+          "individual": {
+            "a": 14,
+            "b": 19,
+            "c": 14
+          },
+          "intact": 40,
+          "match": 21,
+          "selected": 46,
+          "slots": 48,
+          "unanimous": 11,
+          "unknowns": 0,
+          "useful": 14,
+          "visible": 37
+        },
+        "retry": {
+          "disagreement": 11,
+          "individual": {
+            "a": 18,
+            "b": 20,
+            "c": 13
+          },
+          "intact": 39,
+          "match": 26,
+          "selected": 44,
+          "slots": 48,
+          "unanimous": 11,
+          "unknowns": 0,
+          "useful": 18,
+          "visible": 32
+        },
+        "scores": {
+          "disagreement": 12,
+          "individual": {
+            "a": 17,
+            "b": 19,
+            "c": 12
+          },
+          "intact": 37,
+          "match": 24,
+          "selected": 44,
+          "slots": 48,
+          "unanimous": 10,
+          "unknowns": 0,
+          "useful": 16,
+          "visible": 31
+        },
+        "sham": {
+          "disagreement": 10,
+          "individual": {
+            "a": 16,
+            "b": 20,
+            "c": 18
+          },
+          "intact": 39,
+          "match": 28,
+          "selected": 44,
+          "slots": 48,
+          "unanimous": 13,
+          "unknowns": 0,
+          "useful": 18,
+          "visible": 34
+        },
+        "suffix": {
+          "disagreement": 12,
+          "individual": {
+            "a": 20,
+            "b": 24,
+            "c": 17
+          },
+          "intact": 39,
+          "match": 31,
+          "selected": 45,
+          "slots": 48,
+          "unanimous": 14,
+          "unknowns": 0,
+          "useful": 21,
+          "visible": 34
+        },
+        "trim": {
+          "disagreement": 13,
+          "individual": {
+            "a": 15,
+            "b": 18,
+            "c": 10
+          },
+          "intact": 38,
+          "match": 24,
+          "selected": 44,
+          "slots": 48,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 14,
+          "visible": 32
+        },
+        "visual": {
+          "disagreement": 11,
+          "individual": {
+            "a": 16,
+            "b": 20,
+            "c": 12
+          },
+          "intact": 42,
+          "match": 25,
+          "selected": 48,
+          "slots": 48,
+          "unanimous": 11,
+          "unknowns": 0,
+          "useful": 15,
+          "visible": 37
+        },
+        "visual_agreement": {
+          "disagreement": 11,
+          "individual": {
+            "a": 15,
+            "b": 20,
+            "c": 14
+          },
+          "intact": 42,
+          "match": 28,
+          "selected": 48,
+          "slots": 48,
+          "unanimous": 11,
+          "unknowns": 0,
+          "useful": 16,
+          "visible": 32
+        },
+        "wide": {
+          "disagreement": 10,
+          "individual": {
+            "a": 18,
+            "b": 19,
+            "c": 12
+          },
+          "intact": 38,
+          "match": 25,
+          "selected": 44,
+          "slots": 48,
+          "unanimous": 11,
+          "unknowns": 0,
+          "useful": 17,
+          "visible": 32
+        }
+      },
+      "comparisons": {
+        "adaptive_vs_fixed": {
+          "added": 24,
+          "delta": 5,
+          "gained": 10,
+          "lost": 5,
+          "removed": 24
+        },
+        "agreement_rescue_vs_agreement": {
+          "added": 3,
+          "delta": -1,
+          "gained": 0,
+          "lost": 1,
+          "removed": 2
+        },
+        "agreement_vs_ablation": {
+          "added": 9,
+          "delta": 0,
+          "gained": 5,
+          "lost": 5,
+          "removed": 9
+        },
+        "agreement_vs_balanced": {
+          "added": 17,
+          "delta": -1,
+          "gained": 7,
+          "lost": 8,
+          "removed": 17
+        },
+        "agreement_vs_wide": {
+          "added": 12,
+          "delta": -1,
+          "gained": 7,
+          "lost": 8,
+          "removed": 12
+        },
+        "balanced_rescue_vs_balanced": {
+          "added": 3,
+          "delta": -1,
+          "gained": 0,
+          "lost": 1,
+          "removed": 2
+        },
+        "flex_vs_agreement": {
+          "added": 13,
+          "delta": -2,
+          "gained": 4,
+          "lost": 6,
+          "removed": 13
+        },
+        "middle_vs_agreement": {
+          "added": 20,
+          "delta": -1,
+          "gained": 9,
+          "lost": 10,
+          "removed": 20
+        },
+        "minimum_vs_agreement": {
+          "added": 21,
+          "delta": 1,
+          "gained": 10,
+          "lost": 9,
+          "removed": 21
+        },
+        "trim_vs_agreement": {
+          "added": 11,
+          "delta": -2,
+          "gained": 4,
+          "lost": 6,
+          "removed": 11
+        },
+        "visual_agreement_vs_agreement": {
+          "added": 40,
+          "delta": 0,
+          "gained": 14,
+          "lost": 14,
+          "removed": 36
+        },
+        "visual_agreement_vs_visual": {
+          "added": 21,
+          "delta": 1,
+          "gained": 8,
+          "lost": 7,
+          "removed": 21
+        },
+        "visual_vs_wide": {
+          "added": 37,
+          "delta": -2,
+          "gained": 10,
+          "lost": 12,
+          "removed": 33
+        },
+        "wide_vs_balanced": {
+          "added": 12,
+          "delta": 0,
+          "gained": 4,
+          "lost": 4,
+          "removed": 12
+        }
+      },
+      "union": {
+        "disagreement": 42,
+        "individual": {
+          "a": 60,
+          "b": 78,
+          "c": 58
+        },
+        "intact": 151,
+        "match": 100,
+        "selected": 174,
+        "unanimous": 45,
+        "unknowns": 0,
+        "useful": 64,
+        "visible": 130
+      }
+    },
+    "second": {
+      "arms": {
+        "ablation": {
+          "disagreement": 5,
+          "individual": {
+            "a": 23,
+            "b": 23,
+            "c": 21
+          },
+          "intact": 45,
+          "match": 30,
+          "selected": 48,
+          "slots": 48,
+          "unanimous": 20,
+          "unknowns": 0,
+          "useful": 22,
+          "visible": 36
+        },
+        "adaptive": {
+          "disagreement": 6,
+          "individual": {
+            "a": 21,
+            "b": 22,
+            "c": 19
+          },
+          "intact": 39,
+          "match": 26,
+          "selected": 44,
+          "slots": 48,
+          "unanimous": 18,
+          "unknowns": 0,
+          "useful": 20,
+          "visible": 36
+        },
+        "agreement": {
+          "disagreement": 4,
+          "individual": {
+            "a": 22,
+            "b": 23,
+            "c": 21
+          },
+          "intact": 43,
+          "match": 30,
+          "selected": 48,
+          "slots": 48,
+          "unanimous": 20,
+          "unknowns": 0,
+          "useful": 22,
+          "visible": 34
+        },
+        "agreement_rescue": {
+          "disagreement": 4,
+          "individual": {
+            "a": 22,
+            "b": 23,
+            "c": 21
+          },
+          "intact": 43,
+          "match": 30,
+          "selected": 48,
+          "slots": 48,
+          "unanimous": 20,
+          "unknowns": 0,
+          "useful": 22,
+          "visible": 34
+        },
+        "balanced": {
+          "disagreement": 5,
+          "individual": {
+            "a": 20,
+            "b": 21,
+            "c": 20
+          },
+          "intact": 40,
+          "match": 28,
+          "selected": 45,
+          "slots": 48,
+          "unanimous": 18,
+          "unknowns": 0,
+          "useful": 20,
+          "visible": 35
+        },
+        "balanced_rescue": {
+          "disagreement": 5,
+          "individual": {
+            "a": 20,
+            "b": 21,
+            "c": 20
+          },
+          "intact": 43,
+          "match": 30,
+          "selected": 48,
+          "slots": 48,
+          "unanimous": 18,
+          "unknowns": 0,
+          "useful": 20,
+          "visible": 35
+        },
+        "fixed": {
+          "disagreement": 6,
+          "individual": {
+            "a": 23,
+            "b": 24,
+            "c": 21
+          },
+          "intact": 41,
+          "match": 30,
+          "selected": 47,
+          "slots": 48,
+          "unanimous": 20,
+          "unknowns": 0,
+          "useful": 22,
+          "visible": 37
+        },
+        "flex": {
+          "disagreement": 4,
+          "individual": {
+            "a": 19,
+            "b": 22,
+            "c": 19
+          },
+          "intact": 43,
+          "match": 30,
+          "selected": 48,
+          "slots": 48,
+          "unanimous": 18,
+          "unknowns": 0,
+          "useful": 20,
+          "visible": 34
+        },
+        "middle": {
+          "disagreement": 4,
+          "individual": {
+            "a": 19,
+            "b": 20,
+            "c": 17
+          },
+          "intact": 42,
+          "match": 27,
+          "selected": 48,
+          "slots": 48,
+          "unanimous": 17,
+          "unknowns": 0,
+          "useful": 18,
+          "visible": 35
+        },
+        "minimum": {
+          "disagreement": 5,
+          "individual": {
+            "a": 18,
+            "b": 20,
+            "c": 17
+          },
+          "intact": 42,
+          "match": 27,
+          "selected": 48,
+          "slots": 48,
+          "unanimous": 16,
+          "unknowns": 0,
+          "useful": 18,
+          "visible": 34
+        },
+        "prefix": {
+          "disagreement": 7,
+          "individual": {
+            "a": 26,
+            "b": 28,
+            "c": 24
+          },
+          "intact": 41,
+          "match": 32,
+          "selected": 46,
+          "slots": 48,
+          "unanimous": 22,
+          "unknowns": 0,
+          "useful": 27,
+          "visible": 39
+        },
+        "retry": {
+          "disagreement": 7,
+          "individual": {
+            "a": 23,
+            "b": 23,
+            "c": 21
+          },
+          "intact": 43,
+          "match": 30,
+          "selected": 47,
+          "slots": 48,
+          "unanimous": 19,
+          "unknowns": 0,
+          "useful": 22,
+          "visible": 36
+        },
+        "scores": {
+          "disagreement": 5,
+          "individual": {
+            "a": 23,
+            "b": 23,
+            "c": 21
+          },
+          "intact": 45,
+          "match": 30,
+          "selected": 48,
+          "slots": 48,
+          "unanimous": 20,
+          "unknowns": 0,
+          "useful": 22,
+          "visible": 36
+        },
+        "sham": {
+          "disagreement": 7,
+          "individual": {
+            "a": 22,
+            "b": 22,
+            "c": 19
+          },
+          "intact": 41,
+          "match": 28,
+          "selected": 46,
+          "slots": 48,
+          "unanimous": 18,
+          "unknowns": 0,
+          "useful": 20,
+          "visible": 36
+        },
+        "suffix": {
+          "disagreement": 7,
+          "individual": {
+            "a": 23,
+            "b": 22,
+            "c": 21
+          },
+          "intact": 41,
+          "match": 29,
+          "selected": 46,
+          "slots": 48,
+          "unanimous": 19,
+          "unknowns": 0,
+          "useful": 21,
+          "visible": 37
+        },
+        "trim": {
+          "disagreement": 4,
+          "individual": {
+            "a": 21,
+            "b": 22,
+            "c": 19
+          },
+          "intact": 43,
+          "match": 30,
+          "selected": 48,
+          "slots": 48,
+          "unanimous": 19,
+          "unknowns": 0,
+          "useful": 20,
+          "visible": 34
+        },
+        "visual": {
+          "disagreement": 6,
+          "individual": {
+            "a": 24,
+            "b": 23,
+            "c": 21
+          },
+          "intact": 43,
+          "match": 29,
+          "selected": 48,
+          "slots": 48,
+          "unanimous": 20,
+          "unknowns": 0,
+          "useful": 22,
+          "visible": 39
+        },
+        "visual_agreement": {
+          "disagreement": 6,
+          "individual": {
+            "a": 23,
+            "b": 24,
+            "c": 21
+          },
+          "intact": 44,
+          "match": 30,
+          "selected": 48,
+          "slots": 48,
+          "unanimous": 20,
+          "unknowns": 0,
+          "useful": 22,
+          "visible": 39
+        },
+        "wide": {
+          "disagreement": 4,
+          "individual": {
+            "a": 25,
+            "b": 24,
+            "c": 23
+          },
+          "intact": 44,
+          "match": 32,
+          "selected": 48,
+          "slots": 48,
+          "unanimous": 22,
+          "unknowns": 0,
+          "useful": 24,
+          "visible": 37
+        }
+      },
+      "comparisons": {
+        "adaptive_vs_fixed": {
+          "added": 19,
+          "delta": -2,
+          "gained": 8,
+          "lost": 10,
+          "removed": 22
+        },
+        "agreement_rescue_vs_agreement": {
+          "added": 0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "removed": 0
+        },
+        "agreement_vs_ablation": {
+          "added": 12,
+          "delta": 0,
+          "gained": 3,
+          "lost": 3,
+          "removed": 12
+        },
+        "agreement_vs_balanced": {
+          "added": 25,
+          "delta": 2,
+          "gained": 10,
+          "lost": 8,
+          "removed": 22
+        },
+        "agreement_vs_wide": {
+          "added": 13,
+          "delta": -2,
+          "gained": 2,
+          "lost": 4,
+          "removed": 13
+        },
+        "balanced_rescue_vs_balanced": {
+          "added": 7,
+          "delta": 0,
+          "gained": 3,
+          "lost": 3,
+          "removed": 4
+        },
+        "flex_vs_agreement": {
+          "added": 12,
+          "delta": -2,
+          "gained": 5,
+          "lost": 7,
+          "removed": 12
+        },
+        "middle_vs_agreement": {
+          "added": 17,
+          "delta": -4,
+          "gained": 5,
+          "lost": 9,
+          "removed": 17
+        },
+        "minimum_vs_agreement": {
+          "added": 17,
+          "delta": -4,
+          "gained": 5,
+          "lost": 9,
+          "removed": 17
+        },
+        "trim_vs_agreement": {
+          "added": 9,
+          "delta": -2,
+          "gained": 3,
+          "lost": 5,
+          "removed": 9
+        },
+        "visual_agreement_vs_agreement": {
+          "added": 39,
+          "delta": 0,
+          "gained": 19,
+          "lost": 19,
+          "removed": 39
+        },
+        "visual_agreement_vs_visual": {
+          "added": 15,
+          "delta": 0,
+          "gained": 5,
+          "lost": 5,
+          "removed": 15
+        },
+        "visual_vs_wide": {
+          "added": 34,
+          "delta": -2,
+          "gained": 15,
+          "lost": 17,
+          "removed": 34
+        },
+        "wide_vs_balanced": {
+          "added": 25,
+          "delta": 4,
+          "gained": 12,
+          "lost": 8,
+          "removed": 22
+        }
+      },
+      "union": {
+        "disagreement": 22,
+        "individual": {
+          "a": 81,
+          "b": 84,
+          "c": 75
+        },
+        "intact": 155,
+        "match": 114,
+        "selected": 176,
+        "unanimous": 69,
+        "unknowns": 0,
+        "useful": 80,
+        "visible": 129
+      }
+    }
+  },
+  "cells": {
+    "first/cyan": {
+      "arms": {
+        "ablation": {
+          "disagreement": 2,
+          "individual": {
+            "a": 2,
+            "b": 2,
+            "c": 0
+          },
+          "intact": 9,
+          "match": 8,
+          "selected": 12,
+          "slots": 16,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 2,
+          "visible": 4
+        },
+        "adaptive": {
+          "disagreement": 3,
+          "individual": {
+            "a": 2,
+            "b": 2,
+            "c": 1
+          },
+          "intact": 11,
+          "match": 8,
+          "selected": 14,
+          "slots": 16,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 2,
+          "visible": 7
+        },
+        "agreement": {
+          "disagreement": 2,
+          "individual": {
+            "a": 2,
+            "b": 2,
+            "c": 0
+          },
+          "intact": 9,
+          "match": 8,
+          "selected": 12,
+          "slots": 16,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 2,
+          "visible": 4
+        },
+        "agreement_rescue": {
+          "disagreement": 1,
+          "individual": {
+            "a": 1,
+            "b": 1,
+            "c": 0
+          },
+          "intact": 10,
+          "match": 9,
+          "selected": 13,
+          "slots": 16,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 1,
+          "visible": 3
+        },
+        "balanced": {
+          "disagreement": 2,
+          "individual": {
+            "a": 2,
+            "b": 2,
+            "c": 0
+          },
+          "intact": 9,
+          "match": 7,
+          "selected": 12,
+          "slots": 16,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 2,
+          "visible": 5
+        },
+        "balanced_rescue": {
+          "disagreement": 1,
+          "individual": {
+            "a": 1,
+            "b": 1,
+            "c": 0
+          },
+          "intact": 10,
+          "match": 8,
+          "selected": 13,
+          "slots": 16,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 1,
+          "visible": 3
+        },
+        "fixed": {
+          "disagreement": 4,
+          "individual": {
+            "a": 4,
+            "b": 4,
+            "c": 2
+          },
+          "intact": 12,
+          "match": 7,
+          "selected": 14,
+          "slots": 16,
+          "unanimous": 1,
+          "unknowns": 0,
+          "useful": 4,
+          "visible": 8
+        },
+        "flex": {
+          "disagreement": 2,
+          "individual": {
+            "a": 2,
+            "b": 2,
+            "c": 0
+          },
+          "intact": 9,
+          "match": 8,
+          "selected": 12,
+          "slots": 16,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 2,
+          "visible": 4
+        },
+        "middle": {
+          "disagreement": 1,
+          "individual": {
+            "a": 1,
+            "b": 1,
+            "c": 0
+          },
+          "intact": 9,
+          "match": 8,
+          "selected": 12,
+          "slots": 16,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 1,
+          "visible": 3
+        },
+        "minimum": {
+          "disagreement": 1,
+          "individual": {
+            "a": 1,
+            "b": 1,
+            "c": 0
+          },
+          "intact": 9,
+          "match": 8,
+          "selected": 12,
+          "slots": 16,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 1,
+          "visible": 3
+        },
+        "prefix": {
+          "disagreement": 1,
+          "individual": {
+            "a": 1,
+            "b": 2,
+            "c": 1
+          },
+          "intact": 11,
+          "match": 5,
+          "selected": 14,
+          "slots": 16,
+          "unanimous": 1,
+          "unknowns": 0,
+          "useful": 1,
+          "visible": 7
+        },
+        "retry": {
+          "disagreement": 2,
+          "individual": {
+            "a": 2,
+            "b": 2,
+            "c": 0
+          },
+          "intact": 9,
+          "match": 7,
+          "selected": 12,
+          "slots": 16,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 2,
+          "visible": 4
+        },
+        "scores": {
+          "disagreement": 2,
+          "individual": {
+            "a": 2,
+            "b": 2,
+            "c": 0
+          },
+          "intact": 9,
+          "match": 8,
+          "selected": 12,
+          "slots": 16,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 2,
+          "visible": 4
+        },
+        "sham": {
+          "disagreement": 2,
+          "individual": {
+            "a": 1,
+            "b": 1,
+            "c": 1
+          },
+          "intact": 10,
+          "match": 6,
+          "selected": 12,
+          "slots": 16,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 1,
+          "visible": 5
+        },
+        "suffix": {
+          "disagreement": 4,
+          "individual": {
+            "a": 4,
+            "b": 4,
+            "c": 2
+          },
+          "intact": 11,
+          "match": 8,
+          "selected": 13,
+          "slots": 16,
+          "unanimous": 1,
+          "unknowns": 0,
+          "useful": 4,
+          "visible": 7
+        },
+        "trim": {
+          "disagreement": 1,
+          "individual": {
+            "a": 1,
+            "b": 1,
+            "c": 0
+          },
+          "intact": 9,
+          "match": 8,
+          "selected": 12,
+          "slots": 16,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 1,
+          "visible": 3
+        },
+        "visual": {
+          "disagreement": 4,
+          "individual": {
+            "a": 5,
+            "b": 5,
+            "c": 3
+          },
+          "intact": 14,
+          "match": 11,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 2,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 9
+        },
+        "visual_agreement": {
+          "disagreement": 3,
+          "individual": {
+            "a": 4,
+            "b": 4,
+            "c": 3
+          },
+          "intact": 14,
+          "match": 10,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 2,
+          "unknowns": 0,
+          "useful": 4,
+          "visible": 7
+        },
+        "wide": {
+          "disagreement": 2,
+          "individual": {
+            "a": 2,
+            "b": 2,
+            "c": 0
+          },
+          "intact": 9,
+          "match": 8,
+          "selected": 12,
+          "slots": 16,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 2,
+          "visible": 4
+        }
+      },
+      "comparisons": {
+        "adaptive_vs_fixed": {
+          "added": 8,
+          "delta": -2,
+          "gained": 0,
+          "lost": 2,
+          "removed": 8
+        },
+        "agreement_rescue_vs_agreement": {
+          "added": 3,
+          "delta": -1,
+          "gained": 0,
+          "lost": 1,
+          "removed": 2
+        },
+        "agreement_vs_ablation": {
+          "added": 0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "removed": 0
+        },
+        "agreement_vs_balanced": {
+          "added": 3,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "removed": 3
+        },
+        "agreement_vs_wide": {
+          "added": 0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "removed": 0
+        },
+        "balanced_rescue_vs_balanced": {
+          "added": 3,
+          "delta": -1,
+          "gained": 0,
+          "lost": 1,
+          "removed": 2
+        },
+        "flex_vs_agreement": {
+          "added": 0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "removed": 0
+        },
+        "middle_vs_agreement": {
+          "added": 2,
+          "delta": -1,
+          "gained": 0,
+          "lost": 1,
+          "removed": 2
+        },
+        "minimum_vs_agreement": {
+          "added": 2,
+          "delta": -1,
+          "gained": 0,
+          "lost": 1,
+          "removed": 2
+        },
+        "trim_vs_agreement": {
+          "added": 2,
+          "delta": -1,
+          "gained": 0,
+          "lost": 1,
+          "removed": 2
+        },
+        "visual_agreement_vs_agreement": {
+          "added": 14,
+          "delta": 2,
+          "gained": 3,
+          "lost": 1,
+          "removed": 10
+        },
+        "visual_agreement_vs_visual": {
+          "added": 7,
+          "delta": -1,
+          "gained": 1,
+          "lost": 2,
+          "removed": 7
+        },
+        "visual_vs_wide": {
+          "added": 13,
+          "delta": 3,
+          "gained": 3,
+          "lost": 0,
+          "removed": 9
+        },
+        "wide_vs_balanced": {
+          "added": 3,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "removed": 3
+        }
+      },
+      "union": {
+        "disagreement": 5,
+        "individual": {
+          "a": 6,
+          "b": 7,
+          "c": 4
+        },
+        "intact": 31,
+        "match": 22,
+        "selected": 39,
+        "unanimous": 3,
+        "unknowns": 0,
+        "useful": 6,
+        "visible": 15
+      }
+    },
+    "first/sepia": {
+      "arms": {
+        "ablation": {
+          "disagreement": 2,
+          "individual": {
+            "a": 10,
+            "b": 9,
+            "c": 8
+          },
+          "intact": 14,
+          "match": 10,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 9,
+          "visible": 14
+        },
+        "adaptive": {
+          "disagreement": 1,
+          "individual": {
+            "a": 11,
+            "b": 11,
+            "c": 10
+          },
+          "intact": 14,
+          "match": 14,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 10,
+          "unknowns": 0,
+          "useful": 11,
+          "visible": 14
+        },
+        "agreement": {
+          "disagreement": 3,
+          "individual": {
+            "a": 9,
+            "b": 8,
+            "c": 6
+          },
+          "intact": 15,
+          "match": 10,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 8,
+          "visible": 14
+        },
+        "agreement_rescue": {
+          "disagreement": 3,
+          "individual": {
+            "a": 9,
+            "b": 8,
+            "c": 6
+          },
+          "intact": 15,
+          "match": 10,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 8,
+          "visible": 14
+        },
+        "balanced": {
+          "disagreement": 3,
+          "individual": {
+            "a": 11,
+            "b": 10,
+            "c": 8
+          },
+          "intact": 15,
+          "match": 11,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 10,
+          "visible": 15
+        },
+        "balanced_rescue": {
+          "disagreement": 3,
+          "individual": {
+            "a": 11,
+            "b": 10,
+            "c": 8
+          },
+          "intact": 15,
+          "match": 11,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 10,
+          "visible": 15
+        },
+        "fixed": {
+          "disagreement": 4,
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 13,
+          "match": 10,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 14
+        },
+        "flex": {
+          "disagreement": 3,
+          "individual": {
+            "a": 9,
+            "b": 8,
+            "c": 6
+          },
+          "intact": 14,
+          "match": 10,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 8,
+          "visible": 13
+        },
+        "middle": {
+          "disagreement": 3,
+          "individual": {
+            "a": 11,
+            "b": 10,
+            "c": 8
+          },
+          "intact": 14,
+          "match": 12,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 10,
+          "visible": 13
+        },
+        "minimum": {
+          "disagreement": 3,
+          "individual": {
+            "a": 10,
+            "b": 9,
+            "c": 7
+          },
+          "intact": 14,
+          "match": 11,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 9,
+          "visible": 13
+        },
+        "prefix": {
+          "disagreement": 4,
+          "individual": {
+            "a": 8,
+            "b": 9,
+            "c": 6
+          },
+          "intact": 14,
+          "match": 8,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 15
+        },
+        "retry": {
+          "disagreement": 3,
+          "individual": {
+            "a": 11,
+            "b": 10,
+            "c": 8
+          },
+          "intact": 15,
+          "match": 11,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 10,
+          "visible": 15
+        },
+        "scores": {
+          "disagreement": 2,
+          "individual": {
+            "a": 10,
+            "b": 9,
+            "c": 8
+          },
+          "intact": 14,
+          "match": 10,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 9,
+          "visible": 14
+        },
+        "sham": {
+          "disagreement": 1,
+          "individual": {
+            "a": 11,
+            "b": 11,
+            "c": 10
+          },
+          "intact": 14,
+          "match": 14,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 10,
+          "unknowns": 0,
+          "useful": 11,
+          "visible": 14
+        },
+        "suffix": {
+          "disagreement": 2,
+          "individual": {
+            "a": 10,
+            "b": 11,
+            "c": 9
+          },
+          "intact": 13,
+          "match": 14,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 9,
+          "unknowns": 0,
+          "useful": 10,
+          "visible": 14
+        },
+        "trim": {
+          "disagreement": 3,
+          "individual": {
+            "a": 9,
+            "b": 8,
+            "c": 6
+          },
+          "intact": 15,
+          "match": 10,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 8,
+          "visible": 14
+        },
+        "visual": {
+          "disagreement": 4,
+          "individual": {
+            "a": 7,
+            "b": 8,
+            "c": 5
+          },
+          "intact": 14,
+          "match": 8,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 13
+        },
+        "visual_agreement": {
+          "disagreement": 3,
+          "individual": {
+            "a": 8,
+            "b": 8,
+            "c": 6
+          },
+          "intact": 14,
+          "match": 10,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 11
+        },
+        "wide": {
+          "disagreement": 3,
+          "individual": {
+            "a": 10,
+            "b": 9,
+            "c": 7
+          },
+          "intact": 15,
+          "match": 10,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 9,
+          "visible": 15
+        }
+      },
+      "comparisons": {
+        "adaptive_vs_fixed": {
+          "added": 10,
+          "delta": 4,
+          "gained": 7,
+          "lost": 3,
+          "removed": 10
+        },
+        "agreement_rescue_vs_agreement": {
+          "added": 0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "removed": 0
+        },
+        "agreement_vs_ablation": {
+          "added": 6,
+          "delta": -1,
+          "gained": 4,
+          "lost": 5,
+          "removed": 6
+        },
+        "agreement_vs_balanced": {
+          "added": 8,
+          "delta": -2,
+          "gained": 4,
+          "lost": 6,
+          "removed": 8
+        },
+        "agreement_vs_wide": {
+          "added": 7,
+          "delta": -1,
+          "gained": 5,
+          "lost": 6,
+          "removed": 7
+        },
+        "balanced_rescue_vs_balanced": {
+          "added": 0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "removed": 0
+        },
+        "flex_vs_agreement": {
+          "added": 3,
+          "delta": 0,
+          "gained": 2,
+          "lost": 2,
+          "removed": 3
+        },
+        "middle_vs_agreement": {
+          "added": 8,
+          "delta": 2,
+          "gained": 7,
+          "lost": 5,
+          "removed": 8
+        },
+        "minimum_vs_agreement": {
+          "added": 7,
+          "delta": 1,
+          "gained": 5,
+          "lost": 4,
+          "removed": 7
+        },
+        "trim_vs_agreement": {
+          "added": 2,
+          "delta": 0,
+          "gained": 2,
+          "lost": 2,
+          "removed": 2
+        },
+        "visual_agreement_vs_agreement": {
+          "added": 12,
+          "delta": -1,
+          "gained": 6,
+          "lost": 7,
+          "removed": 12
+        },
+        "visual_agreement_vs_visual": {
+          "added": 8,
+          "delta": 1,
+          "gained": 4,
+          "lost": 3,
+          "removed": 8
+        },
+        "visual_vs_wide": {
+          "added": 11,
+          "delta": -3,
+          "gained": 3,
+          "lost": 6,
+          "removed": 11
+        },
+        "wide_vs_balanced": {
+          "added": 4,
+          "delta": -1,
+          "gained": 2,
+          "lost": 3,
+          "removed": 4
+        }
+      },
+      "union": {
+        "disagreement": 12,
+        "individual": {
+          "a": 33,
+          "b": 36,
+          "c": 29
+        },
+        "intact": 60,
+        "match": 42,
+        "selected": 67,
+        "unanimous": 27,
+        "unknowns": 0,
+        "useful": 32,
+        "visible": 56
+      }
+    },
+    "first/silver": {
+      "arms": {
+        "ablation": {
+          "disagreement": 8,
+          "individual": {
+            "a": 5,
+            "b": 8,
+            "c": 4
+          },
+          "intact": 14,
+          "match": 6,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 2,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 13
+        },
+        "adaptive": {
+          "disagreement": 6,
+          "individual": {
+            "a": 6,
+            "b": 9,
+            "c": 9
+          },
+          "intact": 15,
+          "match": 10,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 8,
+          "visible": 14
+        },
+        "agreement": {
+          "disagreement": 8,
+          "individual": {
+            "a": 6,
+            "b": 9,
+            "c": 5
+          },
+          "intact": 14,
+          "match": 7,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 3,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 14
+        },
+        "agreement_rescue": {
+          "disagreement": 8,
+          "individual": {
+            "a": 6,
+            "b": 9,
+            "c": 5
+          },
+          "intact": 14,
+          "match": 7,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 3,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 14
+        },
+        "balanced": {
+          "disagreement": 6,
+          "individual": {
+            "a": 5,
+            "b": 8,
+            "c": 4
+          },
+          "intact": 15,
+          "match": 8,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 3,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 12
+        },
+        "balanced_rescue": {
+          "disagreement": 6,
+          "individual": {
+            "a": 5,
+            "b": 8,
+            "c": 4
+          },
+          "intact": 15,
+          "match": 8,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 3,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 12
+        },
+        "fixed": {
+          "disagreement": 5,
+          "individual": {
+            "a": 4,
+            "b": 8,
+            "c": 6
+          },
+          "intact": 14,
+          "match": 8,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 4,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 14
+        },
+        "flex": {
+          "disagreement": 7,
+          "individual": {
+            "a": 4,
+            "b": 8,
+            "c": 3
+          },
+          "intact": 14,
+          "match": 6,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 2,
+          "unknowns": 0,
+          "useful": 4,
+          "visible": 13
+        },
+        "middle": {
+          "disagreement": 7,
+          "individual": {
+            "a": 4,
+            "b": 8,
+            "c": 3
+          },
+          "intact": 14,
+          "match": 6,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 2,
+          "unknowns": 0,
+          "useful": 4,
+          "visible": 13
+        },
+        "minimum": {
+          "disagreement": 6,
+          "individual": {
+            "a": 7,
+            "b": 8,
+            "c": 6
+          },
+          "intact": 14,
+          "match": 9,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 4,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 13
+        },
+        "prefix": {
+          "disagreement": 6,
+          "individual": {
+            "a": 5,
+            "b": 8,
+            "c": 7
+          },
+          "intact": 15,
+          "match": 8,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 4,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 15
+        },
+        "retry": {
+          "disagreement": 6,
+          "individual": {
+            "a": 5,
+            "b": 8,
+            "c": 5
+          },
+          "intact": 15,
+          "match": 8,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 3,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 13
+        },
+        "scores": {
+          "disagreement": 8,
+          "individual": {
+            "a": 5,
+            "b": 8,
+            "c": 4
+          },
+          "intact": 14,
+          "match": 6,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 2,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 13
+        },
+        "sham": {
+          "disagreement": 7,
+          "individual": {
+            "a": 4,
+            "b": 8,
+            "c": 7
+          },
+          "intact": 15,
+          "match": 8,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 3,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 15
+        },
+        "suffix": {
+          "disagreement": 6,
+          "individual": {
+            "a": 6,
+            "b": 9,
+            "c": 6
+          },
+          "intact": 15,
+          "match": 9,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 4,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 13
+        },
+        "trim": {
+          "disagreement": 9,
+          "individual": {
+            "a": 5,
+            "b": 9,
+            "c": 4
+          },
+          "intact": 14,
+          "match": 6,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 2,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 15
+        },
+        "visual": {
+          "disagreement": 3,
+          "individual": {
+            "a": 4,
+            "b": 7,
+            "c": 4
+          },
+          "intact": 14,
+          "match": 6,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 4,
+          "unknowns": 0,
+          "useful": 4,
+          "visible": 15
+        },
+        "visual_agreement": {
+          "disagreement": 5,
+          "individual": {
+            "a": 3,
+            "b": 8,
+            "c": 5
+          },
+          "intact": 14,
+          "match": 8,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 3,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 14
+        },
+        "wide": {
+          "disagreement": 5,
+          "individual": {
+            "a": 6,
+            "b": 8,
+            "c": 5
+          },
+          "intact": 14,
+          "match": 7,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 4,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 13
+        }
+      },
+      "comparisons": {
+        "adaptive_vs_fixed": {
+          "added": 6,
+          "delta": 3,
+          "gained": 3,
+          "lost": 0,
+          "removed": 6
+        },
+        "agreement_rescue_vs_agreement": {
+          "added": 0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "removed": 0
+        },
+        "agreement_vs_ablation": {
+          "added": 3,
+          "delta": 1,
+          "gained": 1,
+          "lost": 0,
+          "removed": 3
+        },
+        "agreement_vs_balanced": {
+          "added": 6,
+          "delta": 1,
+          "gained": 3,
+          "lost": 2,
+          "removed": 6
+        },
+        "agreement_vs_wide": {
+          "added": 5,
+          "delta": 0,
+          "gained": 2,
+          "lost": 2,
+          "removed": 5
+        },
+        "balanced_rescue_vs_balanced": {
+          "added": 0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "removed": 0
+        },
+        "flex_vs_agreement": {
+          "added": 10,
+          "delta": -2,
+          "gained": 2,
+          "lost": 4,
+          "removed": 10
+        },
+        "middle_vs_agreement": {
+          "added": 10,
+          "delta": -2,
+          "gained": 2,
+          "lost": 4,
+          "removed": 10
+        },
+        "minimum_vs_agreement": {
+          "added": 12,
+          "delta": 1,
+          "gained": 5,
+          "lost": 4,
+          "removed": 12
+        },
+        "trim_vs_agreement": {
+          "added": 7,
+          "delta": -1,
+          "gained": 2,
+          "lost": 3,
+          "removed": 7
+        },
+        "visual_agreement_vs_agreement": {
+          "added": 14,
+          "delta": -1,
+          "gained": 5,
+          "lost": 6,
+          "removed": 14
+        },
+        "visual_agreement_vs_visual": {
+          "added": 6,
+          "delta": 1,
+          "gained": 3,
+          "lost": 2,
+          "removed": 6
+        },
+        "visual_vs_wide": {
+          "added": 13,
+          "delta": -2,
+          "gained": 4,
+          "lost": 6,
+          "removed": 13
+        },
+        "wide_vs_balanced": {
+          "added": 5,
+          "delta": 1,
+          "gained": 2,
+          "lost": 1,
+          "removed": 5
+        }
+      },
+      "union": {
+        "disagreement": 25,
+        "individual": {
+          "a": 21,
+          "b": 35,
+          "c": 25
+        },
+        "intact": 60,
+        "match": 36,
+        "selected": 68,
+        "unanimous": 15,
+        "unknowns": 0,
+        "useful": 26,
+        "visible": 59
+      }
+    },
+    "second/cyan": {
+      "arms": {
+        "ablation": {
+          "disagreement": 0,
+          "individual": {
+            "a": 5,
+            "b": 5,
+            "c": 5
+          },
+          "intact": 16,
+          "match": 10,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 7
+        },
+        "adaptive": {
+          "disagreement": 0,
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 12,
+          "match": 9,
+          "selected": 13,
+          "slots": 16,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 10
+        },
+        "agreement": {
+          "disagreement": 0,
+          "individual": {
+            "a": 5,
+            "b": 5,
+            "c": 5
+          },
+          "intact": 15,
+          "match": 9,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 7
+        },
+        "agreement_rescue": {
+          "disagreement": 0,
+          "individual": {
+            "a": 5,
+            "b": 5,
+            "c": 5
+          },
+          "intact": 15,
+          "match": 9,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 7
+        },
+        "balanced": {
+          "disagreement": 0,
+          "individual": {
+            "a": 5,
+            "b": 5,
+            "c": 5
+          },
+          "intact": 12,
+          "match": 9,
+          "selected": 13,
+          "slots": 16,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 7
+        },
+        "balanced_rescue": {
+          "disagreement": 0,
+          "individual": {
+            "a": 5,
+            "b": 5,
+            "c": 5
+          },
+          "intact": 15,
+          "match": 11,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 7
+        },
+        "fixed": {
+          "disagreement": 1,
+          "individual": {
+            "a": 8,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 15,
+          "match": 12,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 10
+        },
+        "flex": {
+          "disagreement": 0,
+          "individual": {
+            "a": 5,
+            "b": 5,
+            "c": 5
+          },
+          "intact": 15,
+          "match": 9,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 7
+        },
+        "middle": {
+          "disagreement": 0,
+          "individual": {
+            "a": 5,
+            "b": 5,
+            "c": 5
+          },
+          "intact": 14,
+          "match": 9,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 7
+        },
+        "minimum": {
+          "disagreement": 0,
+          "individual": {
+            "a": 5,
+            "b": 5,
+            "c": 5
+          },
+          "intact": 14,
+          "match": 9,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 7
+        },
+        "prefix": {
+          "disagreement": 1,
+          "individual": {
+            "a": 9,
+            "b": 9,
+            "c": 8
+          },
+          "intact": 13,
+          "match": 11,
+          "selected": 14,
+          "slots": 16,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 9,
+          "visible": 10
+        },
+        "retry": {
+          "disagreement": 1,
+          "individual": {
+            "a": 6,
+            "b": 5,
+            "c": 5
+          },
+          "intact": 15,
+          "match": 11,
+          "selected": 15,
+          "slots": 16,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 7
+        },
+        "scores": {
+          "disagreement": 0,
+          "individual": {
+            "a": 5,
+            "b": 5,
+            "c": 5
+          },
+          "intact": 16,
+          "match": 10,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 7
+        },
+        "sham": {
+          "disagreement": 1,
+          "individual": {
+            "a": 8,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 14,
+          "match": 11,
+          "selected": 15,
+          "slots": 16,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 10
+        },
+        "suffix": {
+          "disagreement": 2,
+          "individual": {
+            "a": 9,
+            "b": 7,
+            "c": 8
+          },
+          "intact": 15,
+          "match": 13,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 8,
+          "visible": 10
+        },
+        "trim": {
+          "disagreement": 0,
+          "individual": {
+            "a": 5,
+            "b": 5,
+            "c": 5
+          },
+          "intact": 15,
+          "match": 9,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 7
+        },
+        "visual": {
+          "disagreement": 0,
+          "individual": {
+            "a": 6,
+            "b": 6,
+            "c": 6
+          },
+          "intact": 14,
+          "match": 11,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 9
+        },
+        "visual_agreement": {
+          "disagreement": 0,
+          "individual": {
+            "a": 6,
+            "b": 6,
+            "c": 6
+          },
+          "intact": 15,
+          "match": 11,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 10
+        },
+        "wide": {
+          "disagreement": 0,
+          "individual": {
+            "a": 5,
+            "b": 5,
+            "c": 5
+          },
+          "intact": 15,
+          "match": 11,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 7
+        }
+      },
+      "comparisons": {
+        "adaptive_vs_fixed": {
+          "added": 2,
+          "delta": 0,
+          "gained": 1,
+          "lost": 1,
+          "removed": 5
+        },
+        "agreement_rescue_vs_agreement": {
+          "added": 0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "removed": 0
+        },
+        "agreement_vs_ablation": {
+          "added": 1,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "removed": 1
+        },
+        "agreement_vs_balanced": {
+          "added": 10,
+          "delta": 0,
+          "gained": 3,
+          "lost": 3,
+          "removed": 7
+        },
+        "agreement_vs_wide": {
+          "added": 2,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "removed": 2
+        },
+        "balanced_rescue_vs_balanced": {
+          "added": 7,
+          "delta": 0,
+          "gained": 3,
+          "lost": 3,
+          "removed": 4
+        },
+        "flex_vs_agreement": {
+          "added": 1,
+          "delta": 0,
+          "gained": 1,
+          "lost": 1,
+          "removed": 1
+        },
+        "middle_vs_agreement": {
+          "added": 3,
+          "delta": 0,
+          "gained": 1,
+          "lost": 1,
+          "removed": 3
+        },
+        "minimum_vs_agreement": {
+          "added": 3,
+          "delta": 0,
+          "gained": 1,
+          "lost": 1,
+          "removed": 3
+        },
+        "trim_vs_agreement": {
+          "added": 2,
+          "delta": 0,
+          "gained": 1,
+          "lost": 1,
+          "removed": 2
+        },
+        "visual_agreement_vs_agreement": {
+          "added": 12,
+          "delta": 1,
+          "gained": 5,
+          "lost": 4,
+          "removed": 12
+        },
+        "visual_agreement_vs_visual": {
+          "added": 6,
+          "delta": 0,
+          "gained": 1,
+          "lost": 1,
+          "removed": 6
+        },
+        "visual_vs_wide": {
+          "added": 12,
+          "delta": 1,
+          "gained": 4,
+          "lost": 3,
+          "removed": 12
+        },
+        "wide_vs_balanced": {
+          "added": 10,
+          "delta": 0,
+          "gained": 3,
+          "lost": 3,
+          "removed": 7
+        }
+      },
+      "union": {
+        "disagreement": 3,
+        "individual": {
+          "a": 22,
+          "b": 20,
+          "c": 20
+        },
+        "intact": 50,
+        "match": 40,
+        "selected": 55,
+        "unanimous": 19,
+        "unknowns": 0,
+        "useful": 21,
+        "visible": 26
+      }
+    },
+    "second/sepia": {
+      "arms": {
+        "ablation": {
+          "disagreement": 3,
+          "individual": {
+            "a": 11,
+            "b": 9,
+            "c": 8
+          },
+          "intact": 15,
+          "match": 10,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 9,
+          "visible": 15
+        },
+        "adaptive": {
+          "disagreement": 3,
+          "individual": {
+            "a": 8,
+            "b": 6,
+            "c": 5
+          },
+          "intact": 14,
+          "match": 8,
+          "selected": 15,
+          "slots": 16,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 13
+        },
+        "agreement": {
+          "disagreement": 2,
+          "individual": {
+            "a": 11,
+            "b": 10,
+            "c": 9
+          },
+          "intact": 14,
+          "match": 11,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 9,
+          "unknowns": 0,
+          "useful": 10,
+          "visible": 15
+        },
+        "agreement_rescue": {
+          "disagreement": 2,
+          "individual": {
+            "a": 11,
+            "b": 10,
+            "c": 9
+          },
+          "intact": 14,
+          "match": 11,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 9,
+          "unknowns": 0,
+          "useful": 10,
+          "visible": 15
+        },
+        "balanced": {
+          "disagreement": 2,
+          "individual": {
+            "a": 10,
+            "b": 8,
+            "c": 8
+          },
+          "intact": 15,
+          "match": 9,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 8,
+          "visible": 15
+        },
+        "balanced_rescue": {
+          "disagreement": 2,
+          "individual": {
+            "a": 10,
+            "b": 8,
+            "c": 8
+          },
+          "intact": 15,
+          "match": 9,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 8,
+          "visible": 15
+        },
+        "fixed": {
+          "disagreement": 2,
+          "individual": {
+            "a": 8,
+            "b": 7,
+            "c": 6
+          },
+          "intact": 13,
+          "match": 9,
+          "selected": 15,
+          "slots": 16,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 13
+        },
+        "flex": {
+          "disagreement": 1,
+          "individual": {
+            "a": 9,
+            "b": 9,
+            "c": 8
+          },
+          "intact": 14,
+          "match": 11,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 9,
+          "visible": 14
+        },
+        "middle": {
+          "disagreement": 2,
+          "individual": {
+            "a": 8,
+            "b": 7,
+            "c": 6
+          },
+          "intact": 14,
+          "match": 9,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 14
+        },
+        "minimum": {
+          "disagreement": 2,
+          "individual": {
+            "a": 8,
+            "b": 7,
+            "c": 6
+          },
+          "intact": 14,
+          "match": 9,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 14
+        },
+        "prefix": {
+          "disagreement": 2,
+          "individual": {
+            "a": 10,
+            "b": 9,
+            "c": 8
+          },
+          "intact": 14,
+          "match": 10,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 9,
+          "visible": 15
+        },
+        "retry": {
+          "disagreement": 3,
+          "individual": {
+            "a": 11,
+            "b": 9,
+            "c": 8
+          },
+          "intact": 15,
+          "match": 10,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 9,
+          "visible": 15
+        },
+        "scores": {
+          "disagreement": 3,
+          "individual": {
+            "a": 11,
+            "b": 9,
+            "c": 8
+          },
+          "intact": 15,
+          "match": 10,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 9,
+          "visible": 15
+        },
+        "sham": {
+          "disagreement": 3,
+          "individual": {
+            "a": 8,
+            "b": 6,
+            "c": 5
+          },
+          "intact": 14,
+          "match": 8,
+          "selected": 15,
+          "slots": 16,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 13
+        },
+        "suffix": {
+          "disagreement": 2,
+          "individual": {
+            "a": 8,
+            "b": 6,
+            "c": 6
+          },
+          "intact": 13,
+          "match": 7,
+          "selected": 14,
+          "slots": 16,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 13
+        },
+        "trim": {
+          "disagreement": 2,
+          "individual": {
+            "a": 10,
+            "b": 9,
+            "c": 8
+          },
+          "intact": 14,
+          "match": 11,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 9,
+          "visible": 14
+        },
+        "visual": {
+          "disagreement": 5,
+          "individual": {
+            "a": 10,
+            "b": 8,
+            "c": 7
+          },
+          "intact": 15,
+          "match": 9,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 8,
+          "visible": 15
+        },
+        "visual_agreement": {
+          "disagreement": 4,
+          "individual": {
+            "a": 9,
+            "b": 8,
+            "c": 7
+          },
+          "intact": 15,
+          "match": 10,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 8,
+          "visible": 14
+        },
+        "wide": {
+          "disagreement": 3,
+          "individual": {
+            "a": 12,
+            "b": 10,
+            "c": 9
+          },
+          "intact": 15,
+          "match": 10,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 9,
+          "unknowns": 0,
+          "useful": 10,
+          "visible": 16
+        }
+      },
+      "comparisons": {
+        "adaptive_vs_fixed": {
+          "added": 11,
+          "delta": -1,
+          "gained": 3,
+          "lost": 4,
+          "removed": 11
+        },
+        "agreement_rescue_vs_agreement": {
+          "added": 0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "removed": 0
+        },
+        "agreement_vs_ablation": {
+          "added": 4,
+          "delta": 1,
+          "gained": 2,
+          "lost": 1,
+          "removed": 4
+        },
+        "agreement_vs_balanced": {
+          "added": 7,
+          "delta": 2,
+          "gained": 4,
+          "lost": 2,
+          "removed": 7
+        },
+        "agreement_vs_wide": {
+          "added": 4,
+          "delta": 0,
+          "gained": 1,
+          "lost": 1,
+          "removed": 4
+        },
+        "balanced_rescue_vs_balanced": {
+          "added": 0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "removed": 0
+        },
+        "flex_vs_agreement": {
+          "added": 4,
+          "delta": -1,
+          "gained": 2,
+          "lost": 3,
+          "removed": 4
+        },
+        "middle_vs_agreement": {
+          "added": 6,
+          "delta": -3,
+          "gained": 2,
+          "lost": 5,
+          "removed": 6
+        },
+        "minimum_vs_agreement": {
+          "added": 6,
+          "delta": -3,
+          "gained": 2,
+          "lost": 5,
+          "removed": 6
+        },
+        "trim_vs_agreement": {
+          "added": 3,
+          "delta": -1,
+          "gained": 2,
+          "lost": 3,
+          "removed": 3
+        },
+        "visual_agreement_vs_agreement": {
+          "added": 14,
+          "delta": -2,
+          "gained": 7,
+          "lost": 9,
+          "removed": 14
+        },
+        "visual_agreement_vs_visual": {
+          "added": 3,
+          "delta": 0,
+          "gained": 1,
+          "lost": 1,
+          "removed": 3
+        },
+        "visual_vs_wide": {
+          "added": 13,
+          "delta": -2,
+          "gained": 7,
+          "lost": 9,
+          "removed": 13
+        },
+        "wide_vs_balanced": {
+          "added": 6,
+          "delta": 2,
+          "gained": 4,
+          "lost": 2,
+          "removed": 6
+        }
+      },
+      "union": {
+        "disagreement": 9,
+        "individual": {
+          "a": 34,
+          "b": 30,
+          "c": 27
+        },
+        "intact": 52,
+        "match": 36,
+        "selected": 58,
+        "unanimous": 26,
+        "unknowns": 0,
+        "useful": 30,
+        "visible": 52
+      }
+    },
+    "second/silver": {
+      "arms": {
+        "ablation": {
+          "disagreement": 2,
+          "individual": {
+            "a": 7,
+            "b": 9,
+            "c": 8
+          },
+          "intact": 14,
+          "match": 10,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 8,
+          "visible": 14
+        },
+        "adaptive": {
+          "disagreement": 3,
+          "individual": {
+            "a": 6,
+            "b": 9,
+            "c": 7
+          },
+          "intact": 13,
+          "match": 9,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 13
+        },
+        "agreement": {
+          "disagreement": 2,
+          "individual": {
+            "a": 6,
+            "b": 8,
+            "c": 7
+          },
+          "intact": 14,
+          "match": 10,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 12
+        },
+        "agreement_rescue": {
+          "disagreement": 2,
+          "individual": {
+            "a": 6,
+            "b": 8,
+            "c": 7
+          },
+          "intact": 14,
+          "match": 10,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 12
+        },
+        "balanced": {
+          "disagreement": 3,
+          "individual": {
+            "a": 5,
+            "b": 8,
+            "c": 7
+          },
+          "intact": 13,
+          "match": 10,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 13
+        },
+        "balanced_rescue": {
+          "disagreement": 3,
+          "individual": {
+            "a": 5,
+            "b": 8,
+            "c": 7
+          },
+          "intact": 13,
+          "match": 10,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 13
+        },
+        "fixed": {
+          "disagreement": 3,
+          "individual": {
+            "a": 7,
+            "b": 10,
+            "c": 8
+          },
+          "intact": 13,
+          "match": 9,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 8,
+          "visible": 14
+        },
+        "flex": {
+          "disagreement": 3,
+          "individual": {
+            "a": 5,
+            "b": 8,
+            "c": 6
+          },
+          "intact": 14,
+          "match": 10,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 13
+        },
+        "middle": {
+          "disagreement": 2,
+          "individual": {
+            "a": 6,
+            "b": 8,
+            "c": 6
+          },
+          "intact": 14,
+          "match": 9,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 14
+        },
+        "minimum": {
+          "disagreement": 3,
+          "individual": {
+            "a": 5,
+            "b": 8,
+            "c": 6
+          },
+          "intact": 14,
+          "match": 9,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 13
+        },
+        "prefix": {
+          "disagreement": 4,
+          "individual": {
+            "a": 7,
+            "b": 10,
+            "c": 8
+          },
+          "intact": 14,
+          "match": 11,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 9,
+          "visible": 14
+        },
+        "retry": {
+          "disagreement": 3,
+          "individual": {
+            "a": 6,
+            "b": 9,
+            "c": 8
+          },
+          "intact": 13,
+          "match": 9,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 8,
+          "visible": 14
+        },
+        "scores": {
+          "disagreement": 2,
+          "individual": {
+            "a": 7,
+            "b": 9,
+            "c": 8
+          },
+          "intact": 14,
+          "match": 10,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 8,
+          "visible": 14
+        },
+        "sham": {
+          "disagreement": 3,
+          "individual": {
+            "a": 6,
+            "b": 9,
+            "c": 7
+          },
+          "intact": 13,
+          "match": 9,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 13
+        },
+        "suffix": {
+          "disagreement": 3,
+          "individual": {
+            "a": 6,
+            "b": 9,
+            "c": 7
+          },
+          "intact": 13,
+          "match": 9,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 14
+        },
+        "trim": {
+          "disagreement": 2,
+          "individual": {
+            "a": 6,
+            "b": 8,
+            "c": 6
+          },
+          "intact": 14,
+          "match": 10,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 13
+        },
+        "visual": {
+          "disagreement": 1,
+          "individual": {
+            "a": 8,
+            "b": 9,
+            "c": 8
+          },
+          "intact": 14,
+          "match": 9,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 8,
+          "visible": 15
+        },
+        "visual_agreement": {
+          "disagreement": 2,
+          "individual": {
+            "a": 8,
+            "b": 10,
+            "c": 8
+          },
+          "intact": 14,
+          "match": 9,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 8,
+          "visible": 15
+        },
+        "wide": {
+          "disagreement": 1,
+          "individual": {
+            "a": 8,
+            "b": 9,
+            "c": 9
+          },
+          "intact": 14,
+          "match": 11,
+          "selected": 16,
+          "slots": 16,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 9,
+          "visible": 14
+        }
+      },
+      "comparisons": {
+        "adaptive_vs_fixed": {
+          "added": 6,
+          "delta": -1,
+          "gained": 4,
+          "lost": 5,
+          "removed": 6
+        },
+        "agreement_rescue_vs_agreement": {
+          "added": 0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "removed": 0
+        },
+        "agreement_vs_ablation": {
+          "added": 7,
+          "delta": -1,
+          "gained": 1,
+          "lost": 2,
+          "removed": 7
+        },
+        "agreement_vs_balanced": {
+          "added": 8,
+          "delta": 0,
+          "gained": 3,
+          "lost": 3,
+          "removed": 8
+        },
+        "agreement_vs_wide": {
+          "added": 7,
+          "delta": -2,
+          "gained": 1,
+          "lost": 3,
+          "removed": 7
+        },
+        "balanced_rescue_vs_balanced": {
+          "added": 0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "removed": 0
+        },
+        "flex_vs_agreement": {
+          "added": 7,
+          "delta": -1,
+          "gained": 2,
+          "lost": 3,
+          "removed": 7
+        },
+        "middle_vs_agreement": {
+          "added": 8,
+          "delta": -1,
+          "gained": 2,
+          "lost": 3,
+          "removed": 8
+        },
+        "minimum_vs_agreement": {
+          "added": 8,
+          "delta": -1,
+          "gained": 2,
+          "lost": 3,
+          "removed": 8
+        },
+        "trim_vs_agreement": {
+          "added": 4,
+          "delta": -1,
+          "gained": 0,
+          "lost": 1,
+          "removed": 4
+        },
+        "visual_agreement_vs_agreement": {
+          "added": 13,
+          "delta": 1,
+          "gained": 7,
+          "lost": 6,
+          "removed": 13
+        },
+        "visual_agreement_vs_visual": {
+          "added": 6,
+          "delta": 0,
+          "gained": 3,
+          "lost": 3,
+          "removed": 6
+        },
+        "visual_vs_wide": {
+          "added": 9,
+          "delta": -1,
+          "gained": 4,
+          "lost": 5,
+          "removed": 9
+        },
+        "wide_vs_balanced": {
+          "added": 9,
+          "delta": 2,
+          "gained": 5,
+          "lost": 3,
+          "removed": 9
+        }
+      },
+      "union": {
+        "disagreement": 10,
+        "individual": {
+          "a": 25,
+          "b": 34,
+          "c": 28
+        },
+        "intact": 53,
+        "match": 38,
+        "selected": 63,
+        "unanimous": 24,
+        "unknowns": 0,
+        "useful": 29,
+        "visible": 51
+      }
+    }
+  },
+  "overall": {
+    "arms": {
+      "ablation": {
+        "disagreement": 17,
+        "individual": {
+          "a": 40,
+          "b": 42,
+          "c": 33
+        },
+        "intact": 82,
+        "match": 54,
+        "selected": 92,
+        "slots": 96,
+        "unanimous": 30,
+        "unknowns": 0,
+        "useful": 38,
+        "visible": 67
+      },
+      "adaptive": {
+        "disagreement": 16,
+        "individual": {
+          "a": 40,
+          "b": 44,
+          "c": 39
+        },
+        "intact": 79,
+        "match": 58,
+        "selected": 90,
+        "slots": 96,
+        "unanimous": 33,
+        "unknowns": 0,
+        "useful": 41,
+        "visible": 71
+      },
+      "agreement": {
+        "disagreement": 17,
+        "individual": {
+          "a": 39,
+          "b": 42,
+          "c": 32
+        },
+        "intact": 81,
+        "match": 55,
+        "selected": 92,
+        "slots": 96,
+        "unanimous": 29,
+        "unknowns": 0,
+        "useful": 38,
+        "visible": 66
+      },
+      "agreement_rescue": {
+        "disagreement": 16,
+        "individual": {
+          "a": 38,
+          "b": 41,
+          "c": 32
+        },
+        "intact": 82,
+        "match": 56,
+        "selected": 93,
+        "slots": 96,
+        "unanimous": 29,
+        "unknowns": 0,
+        "useful": 37,
+        "visible": 65
+      },
+      "balanced": {
+        "disagreement": 16,
+        "individual": {
+          "a": 38,
+          "b": 41,
+          "c": 32
+        },
+        "intact": 79,
+        "match": 54,
+        "selected": 89,
+        "slots": 96,
+        "unanimous": 29,
+        "unknowns": 0,
+        "useful": 37,
+        "visible": 67
+      },
+      "balanced_rescue": {
+        "disagreement": 15,
+        "individual": {
+          "a": 37,
+          "b": 40,
+          "c": 32
+        },
+        "intact": 83,
+        "match": 57,
+        "selected": 93,
+        "slots": 96,
+        "unanimous": 29,
+        "unknowns": 0,
+        "useful": 36,
+        "visible": 65
+      },
+      "fixed": {
+        "disagreement": 19,
+        "individual": {
+          "a": 38,
+          "b": 43,
+          "c": 36
+        },
+        "intact": 80,
+        "match": 55,
+        "selected": 93,
+        "slots": 96,
+        "unanimous": 30,
+        "unknowns": 0,
+        "useful": 38,
+        "visible": 73
+      },
+      "flex": {
+        "disagreement": 16,
+        "individual": {
+          "a": 34,
+          "b": 40,
+          "c": 28
+        },
+        "intact": 80,
+        "match": 54,
+        "selected": 92,
+        "slots": 96,
+        "unanimous": 26,
+        "unknowns": 0,
+        "useful": 34,
+        "visible": 64
+      },
+      "middle": {
+        "disagreement": 15,
+        "individual": {
+          "a": 35,
+          "b": 39,
+          "c": 28
+        },
+        "intact": 79,
+        "match": 53,
+        "selected": 92,
+        "slots": 96,
+        "unanimous": 27,
+        "unknowns": 0,
+        "useful": 33,
+        "visible": 64
+      },
+      "minimum": {
+        "disagreement": 15,
+        "individual": {
+          "a": 36,
+          "b": 38,
+          "c": 30
+        },
+        "intact": 79,
+        "match": 55,
+        "selected": 92,
+        "slots": 96,
+        "unanimous": 27,
+        "unknowns": 0,
+        "useful": 35,
+        "visible": 63
+      },
+      "prefix": {
+        "disagreement": 18,
+        "individual": {
+          "a": 40,
+          "b": 47,
+          "c": 38
+        },
+        "intact": 81,
+        "match": 53,
+        "selected": 92,
+        "slots": 96,
+        "unanimous": 33,
+        "unknowns": 0,
+        "useful": 41,
+        "visible": 76
+      },
+      "retry": {
+        "disagreement": 18,
+        "individual": {
+          "a": 41,
+          "b": 43,
+          "c": 34
+        },
+        "intact": 82,
+        "match": 56,
+        "selected": 91,
+        "slots": 96,
+        "unanimous": 30,
+        "unknowns": 0,
+        "useful": 40,
+        "visible": 68
+      },
+      "scores": {
+        "disagreement": 17,
+        "individual": {
+          "a": 40,
+          "b": 42,
+          "c": 33
+        },
+        "intact": 82,
+        "match": 54,
+        "selected": 92,
+        "slots": 96,
+        "unanimous": 30,
+        "unknowns": 0,
+        "useful": 38,
+        "visible": 67
+      },
+      "sham": {
+        "disagreement": 17,
+        "individual": {
+          "a": 38,
+          "b": 42,
+          "c": 37
+        },
+        "intact": 80,
+        "match": 56,
+        "selected": 90,
+        "slots": 96,
+        "unanimous": 31,
+        "unknowns": 0,
+        "useful": 38,
+        "visible": 70
+      },
+      "suffix": {
+        "disagreement": 19,
+        "individual": {
+          "a": 43,
+          "b": 46,
+          "c": 38
+        },
+        "intact": 80,
+        "match": 60,
+        "selected": 91,
+        "slots": 96,
+        "unanimous": 33,
+        "unknowns": 0,
+        "useful": 42,
+        "visible": 71
+      },
+      "trim": {
+        "disagreement": 17,
+        "individual": {
+          "a": 36,
+          "b": 40,
+          "c": 29
+        },
+        "intact": 81,
+        "match": 54,
+        "selected": 92,
+        "slots": 96,
+        "unanimous": 27,
+        "unknowns": 0,
+        "useful": 34,
+        "visible": 66
+      },
+      "visual": {
+        "disagreement": 17,
+        "individual": {
+          "a": 40,
+          "b": 43,
+          "c": 33
+        },
+        "intact": 85,
+        "match": 54,
+        "selected": 96,
+        "slots": 96,
+        "unanimous": 31,
+        "unknowns": 0,
+        "useful": 37,
+        "visible": 76
+      },
+      "visual_agreement": {
+        "disagreement": 17,
+        "individual": {
+          "a": 38,
+          "b": 44,
+          "c": 35
+        },
+        "intact": 86,
+        "match": 58,
+        "selected": 96,
+        "slots": 96,
+        "unanimous": 31,
+        "unknowns": 0,
+        "useful": 38,
+        "visible": 71
+      },
+      "wide": {
+        "disagreement": 14,
+        "individual": {
+          "a": 43,
+          "b": 43,
+          "c": 35
+        },
+        "intact": 82,
+        "match": 57,
+        "selected": 92,
+        "slots": 96,
+        "unanimous": 33,
+        "unknowns": 0,
+        "useful": 41,
+        "visible": 69
+      }
+    },
+    "comparisons": {
+      "adaptive_vs_fixed": {
+        "added": 43,
+        "delta": 3,
+        "gained": 18,
+        "lost": 15,
+        "removed": 46
+      },
+      "agreement_rescue_vs_agreement": {
+        "added": 3,
+        "delta": -1,
+        "gained": 0,
+        "lost": 1,
+        "removed": 2
+      },
+      "agreement_vs_ablation": {
+        "added": 21,
+        "delta": 0,
+        "gained": 8,
+        "lost": 8,
+        "removed": 21
+      },
+      "agreement_vs_balanced": {
+        "added": 42,
+        "delta": 1,
+        "gained": 17,
+        "lost": 16,
+        "removed": 39
+      },
+      "agreement_vs_wide": {
+        "added": 25,
+        "delta": -3,
+        "gained": 9,
+        "lost": 12,
+        "removed": 25
+      },
+      "balanced_rescue_vs_balanced": {
+        "added": 10,
+        "delta": -1,
+        "gained": 3,
+        "lost": 4,
+        "removed": 6
+      },
+      "flex_vs_agreement": {
+        "added": 25,
+        "delta": -4,
+        "gained": 9,
+        "lost": 13,
+        "removed": 25
+      },
+      "middle_vs_agreement": {
+        "added": 37,
+        "delta": -5,
+        "gained": 14,
+        "lost": 19,
+        "removed": 37
+      },
+      "minimum_vs_agreement": {
+        "added": 38,
+        "delta": -3,
+        "gained": 15,
+        "lost": 18,
+        "removed": 38
+      },
+      "trim_vs_agreement": {
+        "added": 20,
+        "delta": -4,
+        "gained": 7,
+        "lost": 11,
+        "removed": 20
+      },
+      "visual_agreement_vs_agreement": {
+        "added": 79,
+        "delta": 0,
+        "gained": 33,
+        "lost": 33,
+        "removed": 75
+      },
+      "visual_agreement_vs_visual": {
+        "added": 36,
+        "delta": 1,
+        "gained": 13,
+        "lost": 12,
+        "removed": 36
+      },
+      "visual_vs_wide": {
+        "added": 71,
+        "delta": -4,
+        "gained": 25,
+        "lost": 29,
+        "removed": 67
+      },
+      "wide_vs_balanced": {
+        "added": 37,
+        "delta": 4,
+        "gained": 16,
+        "lost": 12,
+        "removed": 34
+      }
+    },
+    "union": {
+      "disagreement": 64,
+      "individual": {
+        "a": 141,
+        "b": 162,
+        "c": 133
+      },
+      "intact": 306,
+      "match": 214,
+      "selected": 350,
+      "unanimous": 114,
+      "unknowns": 0,
+      "useful": 144,
+      "visible": 259
+    }
+  },
+  "renders": {
+    "first/cyan/ablation": 96,
+    "first/cyan/adaptive": 96,
+    "first/cyan/agreement": 96,
+    "first/cyan/agreement_rescue": 96,
+    "first/cyan/balanced": 96,
+    "first/cyan/balanced_rescue": 96,
+    "first/cyan/fixed": 96,
+    "first/cyan/flex": 95,
+    "first/cyan/middle": 88,
+    "first/cyan/minimum": 88,
+    "first/cyan/prefix": 96,
+    "first/cyan/retry": 96,
+    "first/cyan/scores": 96,
+    "first/cyan/sham": 96,
+    "first/cyan/suffix": 96,
+    "first/cyan/trim": 88,
+    "first/cyan/visual": 96,
+    "first/cyan/visual_agreement": 96,
+    "first/cyan/wide": 96,
+    "first/sepia/ablation": 96,
+    "first/sepia/adaptive": 96,
+    "first/sepia/agreement": 96,
+    "first/sepia/agreement_rescue": 96,
+    "first/sepia/balanced": 96,
+    "first/sepia/balanced_rescue": 96,
+    "first/sepia/fixed": 96,
+    "first/sepia/flex": 80,
+    "first/sepia/middle": 74,
+    "first/sepia/minimum": 64,
+    "first/sepia/prefix": 96,
+    "first/sepia/retry": 96,
+    "first/sepia/scores": 96,
+    "first/sepia/sham": 96,
+    "first/sepia/suffix": 96,
+    "first/sepia/trim": 86,
+    "first/sepia/visual": 96,
+    "first/sepia/visual_agreement": 96,
+    "first/sepia/wide": 96,
+    "first/silver/ablation": 96,
+    "first/silver/adaptive": 96,
+    "first/silver/agreement": 96,
+    "first/silver/agreement_rescue": 96,
+    "first/silver/balanced": 96,
+    "first/silver/balanced_rescue": 96,
+    "first/silver/fixed": 96,
+    "first/silver/flex": 78,
+    "first/silver/middle": 74,
+    "first/silver/minimum": 64,
+    "first/silver/prefix": 96,
+    "first/silver/retry": 96,
+    "first/silver/scores": 96,
+    "first/silver/sham": 96,
+    "first/silver/suffix": 96,
+    "first/silver/trim": 86,
+    "first/silver/visual": 96,
+    "first/silver/visual_agreement": 96,
+    "first/silver/wide": 96,
+    "second/cyan/ablation": 96,
+    "second/cyan/adaptive": 96,
+    "second/cyan/agreement": 96,
+    "second/cyan/agreement_rescue": 96,
+    "second/cyan/balanced": 96,
+    "second/cyan/balanced_rescue": 96,
+    "second/cyan/fixed": 96,
+    "second/cyan/flex": 91,
+    "second/cyan/middle": 84,
+    "second/cyan/minimum": 84,
+    "second/cyan/prefix": 96,
+    "second/cyan/retry": 96,
+    "second/cyan/scores": 96,
+    "second/cyan/sham": 96,
+    "second/cyan/suffix": 96,
+    "second/cyan/trim": 86,
+    "second/cyan/visual": 96,
+    "second/cyan/visual_agreement": 96,
+    "second/cyan/wide": 96,
+    "second/sepia/ablation": 96,
+    "second/sepia/adaptive": 96,
+    "second/sepia/agreement": 96,
+    "second/sepia/agreement_rescue": 96,
+    "second/sepia/balanced": 96,
+    "second/sepia/balanced_rescue": 96,
+    "second/sepia/fixed": 96,
+    "second/sepia/flex": 84,
+    "second/sepia/middle": 74,
+    "second/sepia/minimum": 74,
+    "second/sepia/prefix": 96,
+    "second/sepia/retry": 96,
+    "second/sepia/scores": 96,
+    "second/sepia/sham": 96,
+    "second/sepia/suffix": 96,
+    "second/sepia/trim": 86,
+    "second/sepia/visual": 96,
+    "second/sepia/visual_agreement": 96,
+    "second/sepia/wide": 96,
+    "second/silver/ablation": 96,
+    "second/silver/adaptive": 96,
+    "second/silver/agreement": 96,
+    "second/silver/agreement_rescue": 96,
+    "second/silver/balanced": 96,
+    "second/silver/balanced_rescue": 96,
+    "second/silver/fixed": 96,
+    "second/silver/flex": 76,
+    "second/silver/middle": 74,
+    "second/silver/minimum": 64,
+    "second/silver/prefix": 96,
+    "second/silver/retry": 96,
+    "second/silver/scores": 96,
+    "second/silver/sham": 96,
+    "second/silver/suffix": 96,
+    "second/silver/trim": 86,
+    "second/silver/visual": 96,
+    "second/silver/visual_agreement": 96,
+    "second/silver/wide": 96
+  },
+  "screens": {
+    "adaptive_vs_fixed": {
+      "by_style": {
+        "cyan": -2,
+        "sepia": 3,
+        "silver": 2
+      },
+      "delta": 3,
+      "passes": false
+    },
+    "agreement_vs_balanced": {
+      "by_style": {
+        "cyan": 0,
+        "sepia": 0,
+        "silver": 1
+      },
+      "delta": 1,
+      "passes": false
+    }
+  },
+  "styles": {
+    "cyan": {
+      "arms": {
+        "ablation": {
+          "disagreement": 2,
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 5
+          },
+          "intact": 25,
+          "match": 18,
+          "selected": 28,
+          "slots": 32,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 11
+        },
+        "adaptive": {
+          "disagreement": 3,
+          "individual": {
+            "a": 9,
+            "b": 9,
+            "c": 8
+          },
+          "intact": 23,
+          "match": 17,
+          "selected": 27,
+          "slots": 32,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 9,
+          "visible": 17
+        },
+        "agreement": {
+          "disagreement": 2,
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 5
+          },
+          "intact": 24,
+          "match": 17,
+          "selected": 28,
+          "slots": 32,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 11
+        },
+        "agreement_rescue": {
+          "disagreement": 1,
+          "individual": {
+            "a": 6,
+            "b": 6,
+            "c": 5
+          },
+          "intact": 25,
+          "match": 18,
+          "selected": 29,
+          "slots": 32,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 10
+        },
+        "balanced": {
+          "disagreement": 2,
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 5
+          },
+          "intact": 21,
+          "match": 16,
+          "selected": 25,
+          "slots": 32,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 12
+        },
+        "balanced_rescue": {
+          "disagreement": 1,
+          "individual": {
+            "a": 6,
+            "b": 6,
+            "c": 5
+          },
+          "intact": 25,
+          "match": 19,
+          "selected": 29,
+          "slots": 32,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 10
+        },
+        "fixed": {
+          "disagreement": 5,
+          "individual": {
+            "a": 12,
+            "b": 11,
+            "c": 9
+          },
+          "intact": 27,
+          "match": 19,
+          "selected": 30,
+          "slots": 32,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 11,
+          "visible": 18
+        },
+        "flex": {
+          "disagreement": 2,
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 5
+          },
+          "intact": 24,
+          "match": 17,
+          "selected": 28,
+          "slots": 32,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 11
+        },
+        "middle": {
+          "disagreement": 1,
+          "individual": {
+            "a": 6,
+            "b": 6,
+            "c": 5
+          },
+          "intact": 23,
+          "match": 17,
+          "selected": 28,
+          "slots": 32,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 10
+        },
+        "minimum": {
+          "disagreement": 1,
+          "individual": {
+            "a": 6,
+            "b": 6,
+            "c": 5
+          },
+          "intact": 23,
+          "match": 17,
+          "selected": 28,
+          "slots": 32,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 10
+        },
+        "prefix": {
+          "disagreement": 2,
+          "individual": {
+            "a": 10,
+            "b": 11,
+            "c": 9
+          },
+          "intact": 24,
+          "match": 16,
+          "selected": 28,
+          "slots": 32,
+          "unanimous": 9,
+          "unknowns": 0,
+          "useful": 10,
+          "visible": 17
+        },
+        "retry": {
+          "disagreement": 3,
+          "individual": {
+            "a": 8,
+            "b": 7,
+            "c": 5
+          },
+          "intact": 24,
+          "match": 18,
+          "selected": 27,
+          "slots": 32,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 11
+        },
+        "scores": {
+          "disagreement": 2,
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 5
+          },
+          "intact": 25,
+          "match": 18,
+          "selected": 28,
+          "slots": 32,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 11
+        },
+        "sham": {
+          "disagreement": 3,
+          "individual": {
+            "a": 9,
+            "b": 8,
+            "c": 8
+          },
+          "intact": 24,
+          "match": 17,
+          "selected": 27,
+          "slots": 32,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 8,
+          "visible": 15
+        },
+        "suffix": {
+          "disagreement": 6,
+          "individual": {
+            "a": 13,
+            "b": 11,
+            "c": 10
+          },
+          "intact": 26,
+          "match": 21,
+          "selected": 29,
+          "slots": 32,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 12,
+          "visible": 17
+        },
+        "trim": {
+          "disagreement": 1,
+          "individual": {
+            "a": 6,
+            "b": 6,
+            "c": 5
+          },
+          "intact": 24,
+          "match": 17,
+          "selected": 28,
+          "slots": 32,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 10
+        },
+        "visual": {
+          "disagreement": 4,
+          "individual": {
+            "a": 11,
+            "b": 11,
+            "c": 9
+          },
+          "intact": 28,
+          "match": 22,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 11,
+          "visible": 18
+        },
+        "visual_agreement": {
+          "disagreement": 3,
+          "individual": {
+            "a": 10,
+            "b": 10,
+            "c": 9
+          },
+          "intact": 29,
+          "match": 21,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 10,
+          "visible": 17
+        },
+        "wide": {
+          "disagreement": 2,
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 5
+          },
+          "intact": 24,
+          "match": 19,
+          "selected": 28,
+          "slots": 32,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 11
+        }
+      },
+      "comparisons": {
+        "adaptive_vs_fixed": {
+          "added": 10,
+          "delta": -2,
+          "gained": 1,
+          "lost": 3,
+          "removed": 13
+        },
+        "agreement_rescue_vs_agreement": {
+          "added": 3,
+          "delta": -1,
+          "gained": 0,
+          "lost": 1,
+          "removed": 2
+        },
+        "agreement_vs_ablation": {
+          "added": 1,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "removed": 1
+        },
+        "agreement_vs_balanced": {
+          "added": 13,
+          "delta": 0,
+          "gained": 3,
+          "lost": 3,
+          "removed": 10
+        },
+        "agreement_vs_wide": {
+          "added": 2,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "removed": 2
+        },
+        "balanced_rescue_vs_balanced": {
+          "added": 10,
+          "delta": -1,
+          "gained": 3,
+          "lost": 4,
+          "removed": 6
+        },
+        "flex_vs_agreement": {
+          "added": 1,
+          "delta": 0,
+          "gained": 1,
+          "lost": 1,
+          "removed": 1
+        },
+        "middle_vs_agreement": {
+          "added": 5,
+          "delta": -1,
+          "gained": 1,
+          "lost": 2,
+          "removed": 5
+        },
+        "minimum_vs_agreement": {
+          "added": 5,
+          "delta": -1,
+          "gained": 1,
+          "lost": 2,
+          "removed": 5
+        },
+        "trim_vs_agreement": {
+          "added": 4,
+          "delta": -1,
+          "gained": 1,
+          "lost": 2,
+          "removed": 4
+        },
+        "visual_agreement_vs_agreement": {
+          "added": 26,
+          "delta": 3,
+          "gained": 8,
+          "lost": 5,
+          "removed": 22
+        },
+        "visual_agreement_vs_visual": {
+          "added": 13,
+          "delta": -1,
+          "gained": 2,
+          "lost": 3,
+          "removed": 13
+        },
+        "visual_vs_wide": {
+          "added": 25,
+          "delta": 4,
+          "gained": 7,
+          "lost": 3,
+          "removed": 21
+        },
+        "wide_vs_balanced": {
+          "added": 13,
+          "delta": 0,
+          "gained": 3,
+          "lost": 3,
+          "removed": 10
+        }
+      },
+      "union": {
+        "disagreement": 8,
+        "individual": {
+          "a": 28,
+          "b": 27,
+          "c": 24
+        },
+        "intact": 81,
+        "match": 62,
+        "selected": 94,
+        "unanimous": 22,
+        "unknowns": 0,
+        "useful": 27,
+        "visible": 41
+      }
+    },
+    "sepia": {
+      "arms": {
+        "ablation": {
+          "disagreement": 5,
+          "individual": {
+            "a": 21,
+            "b": 18,
+            "c": 16
+          },
+          "intact": 29,
+          "match": 20,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 16,
+          "unknowns": 0,
+          "useful": 18,
+          "visible": 29
+        },
+        "adaptive": {
+          "disagreement": 4,
+          "individual": {
+            "a": 19,
+            "b": 17,
+            "c": 15
+          },
+          "intact": 28,
+          "match": 22,
+          "selected": 31,
+          "slots": 32,
+          "unanimous": 15,
+          "unknowns": 0,
+          "useful": 17,
+          "visible": 27
+        },
+        "agreement": {
+          "disagreement": 5,
+          "individual": {
+            "a": 20,
+            "b": 18,
+            "c": 15
+          },
+          "intact": 29,
+          "match": 21,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 15,
+          "unknowns": 0,
+          "useful": 18,
+          "visible": 29
+        },
+        "agreement_rescue": {
+          "disagreement": 5,
+          "individual": {
+            "a": 20,
+            "b": 18,
+            "c": 15
+          },
+          "intact": 29,
+          "match": 21,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 15,
+          "unknowns": 0,
+          "useful": 18,
+          "visible": 29
+        },
+        "balanced": {
+          "disagreement": 5,
+          "individual": {
+            "a": 21,
+            "b": 18,
+            "c": 16
+          },
+          "intact": 30,
+          "match": 20,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 16,
+          "unknowns": 0,
+          "useful": 18,
+          "visible": 30
+        },
+        "balanced_rescue": {
+          "disagreement": 5,
+          "individual": {
+            "a": 21,
+            "b": 18,
+            "c": 16
+          },
+          "intact": 30,
+          "match": 20,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 16,
+          "unknowns": 0,
+          "useful": 18,
+          "visible": 30
+        },
+        "fixed": {
+          "disagreement": 6,
+          "individual": {
+            "a": 15,
+            "b": 14,
+            "c": 13
+          },
+          "intact": 26,
+          "match": 19,
+          "selected": 31,
+          "slots": 32,
+          "unanimous": 11,
+          "unknowns": 0,
+          "useful": 14,
+          "visible": 27
+        },
+        "flex": {
+          "disagreement": 4,
+          "individual": {
+            "a": 18,
+            "b": 17,
+            "c": 14
+          },
+          "intact": 28,
+          "match": 21,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 14,
+          "unknowns": 0,
+          "useful": 17,
+          "visible": 27
+        },
+        "middle": {
+          "disagreement": 5,
+          "individual": {
+            "a": 19,
+            "b": 17,
+            "c": 14
+          },
+          "intact": 28,
+          "match": 21,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 14,
+          "unknowns": 0,
+          "useful": 17,
+          "visible": 27
+        },
+        "minimum": {
+          "disagreement": 5,
+          "individual": {
+            "a": 18,
+            "b": 16,
+            "c": 13
+          },
+          "intact": 28,
+          "match": 20,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 13,
+          "unknowns": 0,
+          "useful": 16,
+          "visible": 27
+        },
+        "prefix": {
+          "disagreement": 6,
+          "individual": {
+            "a": 18,
+            "b": 18,
+            "c": 14
+          },
+          "intact": 28,
+          "match": 18,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 14,
+          "unknowns": 0,
+          "useful": 16,
+          "visible": 30
+        },
+        "retry": {
+          "disagreement": 6,
+          "individual": {
+            "a": 22,
+            "b": 19,
+            "c": 16
+          },
+          "intact": 30,
+          "match": 21,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 16,
+          "unknowns": 0,
+          "useful": 19,
+          "visible": 30
+        },
+        "scores": {
+          "disagreement": 5,
+          "individual": {
+            "a": 21,
+            "b": 18,
+            "c": 16
+          },
+          "intact": 29,
+          "match": 20,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 16,
+          "unknowns": 0,
+          "useful": 18,
+          "visible": 29
+        },
+        "sham": {
+          "disagreement": 4,
+          "individual": {
+            "a": 19,
+            "b": 17,
+            "c": 15
+          },
+          "intact": 28,
+          "match": 22,
+          "selected": 31,
+          "slots": 32,
+          "unanimous": 15,
+          "unknowns": 0,
+          "useful": 17,
+          "visible": 27
+        },
+        "suffix": {
+          "disagreement": 4,
+          "individual": {
+            "a": 18,
+            "b": 17,
+            "c": 15
+          },
+          "intact": 26,
+          "match": 21,
+          "selected": 30,
+          "slots": 32,
+          "unanimous": 15,
+          "unknowns": 0,
+          "useful": 16,
+          "visible": 27
+        },
+        "trim": {
+          "disagreement": 5,
+          "individual": {
+            "a": 19,
+            "b": 17,
+            "c": 14
+          },
+          "intact": 29,
+          "match": 21,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 14,
+          "unknowns": 0,
+          "useful": 17,
+          "visible": 28
+        },
+        "visual": {
+          "disagreement": 9,
+          "individual": {
+            "a": 17,
+            "b": 16,
+            "c": 12
+          },
+          "intact": 29,
+          "match": 17,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 11,
+          "unknowns": 0,
+          "useful": 14,
+          "visible": 28
+        },
+        "visual_agreement": {
+          "disagreement": 7,
+          "individual": {
+            "a": 17,
+            "b": 16,
+            "c": 13
+          },
+          "intact": 29,
+          "match": 20,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 12,
+          "unknowns": 0,
+          "useful": 15,
+          "visible": 25
+        },
+        "wide": {
+          "disagreement": 6,
+          "individual": {
+            "a": 22,
+            "b": 19,
+            "c": 16
+          },
+          "intact": 30,
+          "match": 20,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 16,
+          "unknowns": 0,
+          "useful": 19,
+          "visible": 31
+        }
+      },
+      "comparisons": {
+        "adaptive_vs_fixed": {
+          "added": 21,
+          "delta": 3,
+          "gained": 10,
+          "lost": 7,
+          "removed": 21
+        },
+        "agreement_rescue_vs_agreement": {
+          "added": 0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "removed": 0
+        },
+        "agreement_vs_ablation": {
+          "added": 10,
+          "delta": 0,
+          "gained": 6,
+          "lost": 6,
+          "removed": 10
+        },
+        "agreement_vs_balanced": {
+          "added": 15,
+          "delta": 0,
+          "gained": 8,
+          "lost": 8,
+          "removed": 15
+        },
+        "agreement_vs_wide": {
+          "added": 11,
+          "delta": -1,
+          "gained": 6,
+          "lost": 7,
+          "removed": 11
+        },
+        "balanced_rescue_vs_balanced": {
+          "added": 0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "removed": 0
+        },
+        "flex_vs_agreement": {
+          "added": 7,
+          "delta": -1,
+          "gained": 4,
+          "lost": 5,
+          "removed": 7
+        },
+        "middle_vs_agreement": {
+          "added": 14,
+          "delta": -1,
+          "gained": 9,
+          "lost": 10,
+          "removed": 14
+        },
+        "minimum_vs_agreement": {
+          "added": 13,
+          "delta": -2,
+          "gained": 7,
+          "lost": 9,
+          "removed": 13
+        },
+        "trim_vs_agreement": {
+          "added": 5,
+          "delta": -1,
+          "gained": 4,
+          "lost": 5,
+          "removed": 5
+        },
+        "visual_agreement_vs_agreement": {
+          "added": 26,
+          "delta": -3,
+          "gained": 13,
+          "lost": 16,
+          "removed": 26
+        },
+        "visual_agreement_vs_visual": {
+          "added": 11,
+          "delta": 1,
+          "gained": 5,
+          "lost": 4,
+          "removed": 11
+        },
+        "visual_vs_wide": {
+          "added": 24,
+          "delta": -5,
+          "gained": 10,
+          "lost": 15,
+          "removed": 24
+        },
+        "wide_vs_balanced": {
+          "added": 10,
+          "delta": 1,
+          "gained": 6,
+          "lost": 5,
+          "removed": 10
+        }
+      },
+      "union": {
+        "disagreement": 21,
+        "individual": {
+          "a": 67,
+          "b": 66,
+          "c": 56
+        },
+        "intact": 112,
+        "match": 78,
+        "selected": 125,
+        "unanimous": 53,
+        "unknowns": 0,
+        "useful": 62,
+        "visible": 108
+      }
+    },
+    "silver": {
+      "arms": {
+        "ablation": {
+          "disagreement": 10,
+          "individual": {
+            "a": 12,
+            "b": 17,
+            "c": 12
+          },
+          "intact": 28,
+          "match": 16,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 9,
+          "unknowns": 0,
+          "useful": 13,
+          "visible": 27
+        },
+        "adaptive": {
+          "disagreement": 9,
+          "individual": {
+            "a": 12,
+            "b": 18,
+            "c": 16
+          },
+          "intact": 28,
+          "match": 19,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 11,
+          "unknowns": 0,
+          "useful": 15,
+          "visible": 27
+        },
+        "agreement": {
+          "disagreement": 10,
+          "individual": {
+            "a": 12,
+            "b": 17,
+            "c": 12
+          },
+          "intact": 28,
+          "match": 17,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 9,
+          "unknowns": 0,
+          "useful": 13,
+          "visible": 26
+        },
+        "agreement_rescue": {
+          "disagreement": 10,
+          "individual": {
+            "a": 12,
+            "b": 17,
+            "c": 12
+          },
+          "intact": 28,
+          "match": 17,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 9,
+          "unknowns": 0,
+          "useful": 13,
+          "visible": 26
+        },
+        "balanced": {
+          "disagreement": 9,
+          "individual": {
+            "a": 10,
+            "b": 16,
+            "c": 11
+          },
+          "intact": 28,
+          "match": 18,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 12,
+          "visible": 25
+        },
+        "balanced_rescue": {
+          "disagreement": 9,
+          "individual": {
+            "a": 10,
+            "b": 16,
+            "c": 11
+          },
+          "intact": 28,
+          "match": 18,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 12,
+          "visible": 25
+        },
+        "fixed": {
+          "disagreement": 8,
+          "individual": {
+            "a": 11,
+            "b": 18,
+            "c": 14
+          },
+          "intact": 27,
+          "match": 17,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 11,
+          "unknowns": 0,
+          "useful": 13,
+          "visible": 28
+        },
+        "flex": {
+          "disagreement": 10,
+          "individual": {
+            "a": 9,
+            "b": 16,
+            "c": 9
+          },
+          "intact": 28,
+          "match": 16,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 10,
+          "visible": 26
+        },
+        "middle": {
+          "disagreement": 9,
+          "individual": {
+            "a": 10,
+            "b": 16,
+            "c": 9
+          },
+          "intact": 28,
+          "match": 15,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 10,
+          "visible": 27
+        },
+        "minimum": {
+          "disagreement": 9,
+          "individual": {
+            "a": 12,
+            "b": 16,
+            "c": 12
+          },
+          "intact": 28,
+          "match": 18,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 9,
+          "unknowns": 0,
+          "useful": 13,
+          "visible": 26
+        },
+        "prefix": {
+          "disagreement": 10,
+          "individual": {
+            "a": 12,
+            "b": 18,
+            "c": 15
+          },
+          "intact": 29,
+          "match": 19,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 10,
+          "unknowns": 0,
+          "useful": 15,
+          "visible": 29
+        },
+        "retry": {
+          "disagreement": 9,
+          "individual": {
+            "a": 11,
+            "b": 17,
+            "c": 13
+          },
+          "intact": 28,
+          "match": 17,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 9,
+          "unknowns": 0,
+          "useful": 14,
+          "visible": 27
+        },
+        "scores": {
+          "disagreement": 10,
+          "individual": {
+            "a": 12,
+            "b": 17,
+            "c": 12
+          },
+          "intact": 28,
+          "match": 16,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 9,
+          "unknowns": 0,
+          "useful": 13,
+          "visible": 27
+        },
+        "sham": {
+          "disagreement": 10,
+          "individual": {
+            "a": 10,
+            "b": 17,
+            "c": 14
+          },
+          "intact": 28,
+          "match": 17,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 9,
+          "unknowns": 0,
+          "useful": 13,
+          "visible": 28
+        },
+        "suffix": {
+          "disagreement": 9,
+          "individual": {
+            "a": 12,
+            "b": 18,
+            "c": 13
+          },
+          "intact": 28,
+          "match": 18,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 10,
+          "unknowns": 0,
+          "useful": 14,
+          "visible": 27
+        },
+        "trim": {
+          "disagreement": 11,
+          "individual": {
+            "a": 11,
+            "b": 17,
+            "c": 10
+          },
+          "intact": 28,
+          "match": 16,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 11,
+          "visible": 28
+        },
+        "visual": {
+          "disagreement": 4,
+          "individual": {
+            "a": 12,
+            "b": 16,
+            "c": 12
+          },
+          "intact": 28,
+          "match": 15,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 12,
+          "unknowns": 0,
+          "useful": 12,
+          "visible": 30
+        },
+        "visual_agreement": {
+          "disagreement": 7,
+          "individual": {
+            "a": 11,
+            "b": 18,
+            "c": 13
+          },
+          "intact": 28,
+          "match": 17,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 11,
+          "unknowns": 0,
+          "useful": 13,
+          "visible": 29
+        },
+        "wide": {
+          "disagreement": 6,
+          "individual": {
+            "a": 14,
+            "b": 17,
+            "c": 14
+          },
+          "intact": 28,
+          "match": 18,
+          "selected": 32,
+          "slots": 32,
+          "unanimous": 12,
+          "unknowns": 0,
+          "useful": 15,
+          "visible": 27
+        }
+      },
+      "comparisons": {
+        "adaptive_vs_fixed": {
+          "added": 12,
+          "delta": 2,
+          "gained": 7,
+          "lost": 5,
+          "removed": 12
+        },
+        "agreement_rescue_vs_agreement": {
+          "added": 0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "removed": 0
+        },
+        "agreement_vs_ablation": {
+          "added": 10,
+          "delta": 0,
+          "gained": 2,
+          "lost": 2,
+          "removed": 10
+        },
+        "agreement_vs_balanced": {
+          "added": 14,
+          "delta": 1,
+          "gained": 6,
+          "lost": 5,
+          "removed": 14
+        },
+        "agreement_vs_wide": {
+          "added": 12,
+          "delta": -2,
+          "gained": 3,
+          "lost": 5,
+          "removed": 12
+        },
+        "balanced_rescue_vs_balanced": {
+          "added": 0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "removed": 0
+        },
+        "flex_vs_agreement": {
+          "added": 17,
+          "delta": -3,
+          "gained": 4,
+          "lost": 7,
+          "removed": 17
+        },
+        "middle_vs_agreement": {
+          "added": 18,
+          "delta": -3,
+          "gained": 4,
+          "lost": 7,
+          "removed": 18
+        },
+        "minimum_vs_agreement": {
+          "added": 20,
+          "delta": 0,
+          "gained": 7,
+          "lost": 7,
+          "removed": 20
+        },
+        "trim_vs_agreement": {
+          "added": 11,
+          "delta": -2,
+          "gained": 2,
+          "lost": 4,
+          "removed": 11
+        },
+        "visual_agreement_vs_agreement": {
+          "added": 27,
+          "delta": 0,
+          "gained": 12,
+          "lost": 12,
+          "removed": 27
+        },
+        "visual_agreement_vs_visual": {
+          "added": 12,
+          "delta": 1,
+          "gained": 6,
+          "lost": 5,
+          "removed": 12
+        },
+        "visual_vs_wide": {
+          "added": 22,
+          "delta": -3,
+          "gained": 8,
+          "lost": 11,
+          "removed": 22
+        },
+        "wide_vs_balanced": {
+          "added": 14,
+          "delta": 3,
+          "gained": 7,
+          "lost": 4,
+          "removed": 14
+        }
+      },
+      "union": {
+        "disagreement": 35,
+        "individual": {
+          "a": 46,
+          "b": 69,
+          "c": 53
+        },
+        "intact": 113,
+        "match": 74,
+        "selected": 131,
+        "unanimous": 39,
+        "unknowns": 0,
+        "useful": 55,
+        "visible": 110
+      }
+    }
+  }
+}

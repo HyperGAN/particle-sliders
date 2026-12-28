@@ -1,0 +1,912 @@
+{
+  "cells": {
+    "null/cyanotype": {
+      "balanced": {
+        "cal_passing": 7151,
+        "calibrated": 110,
+        "incomplete": 15,
+        "passing": 6925,
+        "passing_pairs": 1574,
+        "raw": 107,
+        "teachers": 2024
+      },
+      "breadth": {
+        "cal_passing": 7996,
+        "calibrated": 123,
+        "incomplete": 0,
+        "passing": 7833,
+        "passing_pairs": 1641,
+        "raw": 122,
+        "teachers": 2048
+      },
+      "clean": {
+        "cal_passing": 8192,
+        "calibrated": 128,
+        "incomplete": 0,
+        "passing": 8192,
+        "passing_pairs": 2048,
+        "raw": 128,
+        "teachers": 2048
+      },
+      "placebo": {
+        "cal_passing": 7996,
+        "calibrated": 123,
+        "incomplete": 0,
+        "passing": 7833,
+        "passing_pairs": 1641,
+        "raw": 122,
+        "teachers": 2048
+      },
+      "retry": {
+        "cal_passing": 7471,
+        "calibrated": 114,
+        "incomplete": 10,
+        "passing": 7146,
+        "passing_pairs": 1615,
+        "raw": 110,
+        "teachers": 2033
+      },
+      "two": {
+        "cal_passing": 7996,
+        "calibrated": 123,
+        "incomplete": 0,
+        "passing": 7833,
+        "passing_pairs": 1641,
+        "raw": 122,
+        "teachers": 2048
+      }
+    },
+    "null/prismatic": {
+      "balanced": {
+        "cal_passing": 6686,
+        "calibrated": 104,
+        "incomplete": 8,
+        "passing": 6255,
+        "passing_pairs": 1530,
+        "raw": 93,
+        "teachers": 2034
+      },
+      "breadth": {
+        "cal_passing": 7096,
+        "calibrated": 109,
+        "incomplete": 0,
+        "passing": 6715,
+        "passing_pairs": 1576,
+        "raw": 102,
+        "teachers": 2048
+      },
+      "clean": {
+        "cal_passing": 8192,
+        "calibrated": 128,
+        "incomplete": 0,
+        "passing": 8192,
+        "passing_pairs": 2048,
+        "raw": 128,
+        "teachers": 2048
+      },
+      "placebo": {
+        "cal_passing": 7096,
+        "calibrated": 109,
+        "incomplete": 0,
+        "passing": 6715,
+        "passing_pairs": 1576,
+        "raw": 102,
+        "teachers": 2048
+      },
+      "retry": {
+        "cal_passing": 6893,
+        "calibrated": 108,
+        "incomplete": 5,
+        "passing": 6543,
+        "passing_pairs": 1557,
+        "raw": 100,
+        "teachers": 2041
+      },
+      "two": {
+        "cal_passing": 7096,
+        "calibrated": 109,
+        "incomplete": 0,
+        "passing": 6715,
+        "passing_pairs": 1576,
+        "raw": 102,
+        "teachers": 2048
+      }
+    },
+    "reversal/cyanotype": {
+      "balanced": {
+        "cal_passing": 7615,
+        "calibrated": 119,
+        "incomplete": 9,
+        "passing": 7504,
+        "passing_pairs": 1596,
+        "raw": 115,
+        "teachers": 2030
+      },
+      "breadth": {
+        "cal_passing": 8029,
+        "calibrated": 123,
+        "incomplete": 0,
+        "passing": 7723,
+        "passing_pairs": 1647,
+        "raw": 117,
+        "teachers": 2048
+      },
+      "clean": {
+        "cal_passing": 8192,
+        "calibrated": 128,
+        "incomplete": 0,
+        "passing": 8192,
+        "passing_pairs": 2048,
+        "raw": 128,
+        "teachers": 2048
+      },
+      "placebo": {
+        "cal_passing": 8029,
+        "calibrated": 123,
+        "incomplete": 0,
+        "passing": 7723,
+        "passing_pairs": 1647,
+        "raw": 117,
+        "teachers": 2048
+      },
+      "retry": {
+        "cal_passing": 7784,
+        "calibrated": 121,
+        "incomplete": 6,
+        "passing": 7547,
+        "passing_pairs": 1641,
+        "raw": 114,
+        "teachers": 2039
+      },
+      "two": {
+        "cal_passing": 8029,
+        "calibrated": 123,
+        "incomplete": 0,
+        "passing": 7723,
+        "passing_pairs": 1647,
+        "raw": 117,
+        "teachers": 2048
+      }
+    },
+    "reversal/prismatic": {
+      "balanced": {
+        "cal_passing": 6365,
+        "calibrated": 99,
+        "incomplete": 12,
+        "passing": 5974,
+        "passing_pairs": 1522,
+        "raw": 92,
+        "teachers": 2031
+      },
+      "breadth": {
+        "cal_passing": 7115,
+        "calibrated": 110,
+        "incomplete": 0,
+        "passing": 6396,
+        "passing_pairs": 1550,
+        "raw": 96,
+        "teachers": 2048
+      },
+      "clean": {
+        "cal_passing": 8192,
+        "calibrated": 128,
+        "incomplete": 0,
+        "passing": 8192,
+        "passing_pairs": 2048,
+        "raw": 128,
+        "teachers": 2048
+      },
+      "placebo": {
+        "cal_passing": 7115,
+        "calibrated": 110,
+        "incomplete": 0,
+        "passing": 6396,
+        "passing_pairs": 1550,
+        "raw": 96,
+        "teachers": 2048
+      },
+      "retry": {
+        "cal_passing": 6598,
+        "calibrated": 101,
+        "incomplete": 7,
+        "passing": 6091,
+        "passing_pairs": 1534,
+        "raw": 93,
+        "teachers": 2040
+      },
+      "two": {
+        "cal_passing": 7115,
+        "calibrated": 110,
+        "incomplete": 0,
+        "passing": 6396,
+        "passing_pairs": 1550,
+        "raw": 96,
+        "teachers": 2048
+      }
+    },
+    "scarce/cyanotype": {
+      "balanced": {
+        "cal_passing": 7467,
+        "calibrated": 116,
+        "incomplete": 10,
+        "passing": 7195,
+        "passing_pairs": 1603,
+        "raw": 111,
+        "teachers": 2034
+      },
+      "breadth": {
+        "cal_passing": 8054,
+        "calibrated": 125,
+        "incomplete": 0,
+        "passing": 7747,
+        "passing_pairs": 1639,
+        "raw": 116,
+        "teachers": 2048
+      },
+      "clean": {
+        "cal_passing": 8192,
+        "calibrated": 128,
+        "incomplete": 0,
+        "passing": 8192,
+        "passing_pairs": 2048,
+        "raw": 128,
+        "teachers": 2048
+      },
+      "placebo": {
+        "cal_passing": 8054,
+        "calibrated": 125,
+        "incomplete": 0,
+        "passing": 7747,
+        "passing_pairs": 1639,
+        "raw": 116,
+        "teachers": 2048
+      },
+      "retry": {
+        "cal_passing": 7699,
+        "calibrated": 120,
+        "incomplete": 6,
+        "passing": 7554,
+        "passing_pairs": 1655,
+        "raw": 116,
+        "teachers": 2039
+      },
+      "two": {
+        "cal_passing": 8054,
+        "calibrated": 125,
+        "incomplete": 0,
+        "passing": 7747,
+        "passing_pairs": 1639,
+        "raw": 116,
+        "teachers": 2048
+      }
+    },
+    "scarce/prismatic": {
+      "balanced": {
+        "cal_passing": 6265,
+        "calibrated": 97,
+        "incomplete": 12,
+        "passing": 5831,
+        "passing_pairs": 1527,
+        "raw": 89,
+        "teachers": 2026
+      },
+      "breadth": {
+        "cal_passing": 7098,
+        "calibrated": 106,
+        "incomplete": 0,
+        "passing": 6418,
+        "passing_pairs": 1576,
+        "raw": 97,
+        "teachers": 2048
+      },
+      "clean": {
+        "cal_passing": 8192,
+        "calibrated": 128,
+        "incomplete": 0,
+        "passing": 8192,
+        "passing_pairs": 2048,
+        "raw": 128,
+        "teachers": 2048
+      },
+      "placebo": {
+        "cal_passing": 7098,
+        "calibrated": 106,
+        "incomplete": 0,
+        "passing": 6418,
+        "passing_pairs": 1576,
+        "raw": 97,
+        "teachers": 2048
+      },
+      "retry": {
+        "cal_passing": 6581,
+        "calibrated": 102,
+        "incomplete": 8,
+        "passing": 6228,
+        "passing_pairs": 1540,
+        "raw": 96,
+        "teachers": 2033
+      },
+      "two": {
+        "cal_passing": 7098,
+        "calibrated": 106,
+        "incomplete": 0,
+        "passing": 6418,
+        "passing_pairs": 1576,
+        "raw": 97,
+        "teachers": 2048
+      }
+    },
+    "unmasked/cyanotype": {
+      "balanced": {
+        "cal_passing": 8192,
+        "calibrated": 128,
+        "incomplete": 0,
+        "passing": 8192,
+        "passing_pairs": 1928,
+        "raw": 128,
+        "teachers": 2048
+      },
+      "breadth": {
+        "cal_passing": 8192,
+        "calibrated": 128,
+        "incomplete": 0,
+        "passing": 8192,
+        "passing_pairs": 1915,
+        "raw": 128,
+        "teachers": 2048
+      },
+      "clean": {
+        "cal_passing": 8192,
+        "calibrated": 128,
+        "incomplete": 0,
+        "passing": 8192,
+        "passing_pairs": 2048,
+        "raw": 128,
+        "teachers": 2048
+      },
+      "placebo": {
+        "cal_passing": 8192,
+        "calibrated": 128,
+        "incomplete": 0,
+        "passing": 8192,
+        "passing_pairs": 1915,
+        "raw": 128,
+        "teachers": 2048
+      },
+      "retry": {
+        "cal_passing": 8192,
+        "calibrated": 128,
+        "incomplete": 0,
+        "passing": 8192,
+        "passing_pairs": 1957,
+        "raw": 128,
+        "teachers": 2048
+      },
+      "two": {
+        "cal_passing": 8192,
+        "calibrated": 128,
+        "incomplete": 0,
+        "passing": 8192,
+        "passing_pairs": 1915,
+        "raw": 128,
+        "teachers": 2048
+      }
+    },
+    "unmasked/prismatic": {
+      "balanced": {
+        "cal_passing": 8161,
+        "calibrated": 128,
+        "incomplete": 0,
+        "passing": 7827,
+        "passing_pairs": 1789,
+        "raw": 121,
+        "teachers": 2048
+      },
+      "breadth": {
+        "cal_passing": 8114,
+        "calibrated": 127,
+        "incomplete": 0,
+        "passing": 7901,
+        "passing_pairs": 1768,
+        "raw": 122,
+        "teachers": 2048
+      },
+      "clean": {
+        "cal_passing": 8192,
+        "calibrated": 128,
+        "incomplete": 0,
+        "passing": 8192,
+        "passing_pairs": 2048,
+        "raw": 128,
+        "teachers": 2048
+      },
+      "placebo": {
+        "cal_passing": 8114,
+        "calibrated": 127,
+        "incomplete": 0,
+        "passing": 7901,
+        "passing_pairs": 1768,
+        "raw": 122,
+        "teachers": 2048
+      },
+      "retry": {
+        "cal_passing": 8114,
+        "calibrated": 127,
+        "incomplete": 0,
+        "passing": 7893,
+        "passing_pairs": 1804,
+        "raw": 122,
+        "teachers": 2048
+      },
+      "two": {
+        "cal_passing": 8114,
+        "calibrated": 127,
+        "incomplete": 0,
+        "passing": 7901,
+        "passing_pairs": 1768,
+        "raw": 122,
+        "teachers": 2048
+      }
+    },
+    "weak/cyanotype": {
+      "balanced": {
+        "cal_passing": 7133,
+        "calibrated": 109,
+        "incomplete": 13,
+        "passing": 6804,
+        "passing_pairs": 1552,
+        "raw": 103,
+        "teachers": 2030
+      },
+      "breadth": {
+        "cal_passing": 7985,
+        "calibrated": 121,
+        "incomplete": 0,
+        "passing": 7534,
+        "passing_pairs": 1639,
+        "raw": 115,
+        "teachers": 2048
+      },
+      "clean": {
+        "cal_passing": 8192,
+        "calibrated": 128,
+        "incomplete": 0,
+        "passing": 8192,
+        "passing_pairs": 2048,
+        "raw": 128,
+        "teachers": 2048
+      },
+      "placebo": {
+        "cal_passing": 7985,
+        "calibrated": 121,
+        "incomplete": 0,
+        "passing": 7534,
+        "passing_pairs": 1639,
+        "raw": 115,
+        "teachers": 2048
+      },
+      "retry": {
+        "cal_passing": 7521,
+        "calibrated": 116,
+        "incomplete": 8,
+        "passing": 7179,
+        "passing_pairs": 1604,
+        "raw": 109,
+        "teachers": 2038
+      },
+      "two": {
+        "cal_passing": 7985,
+        "calibrated": 121,
+        "incomplete": 0,
+        "passing": 7534,
+        "passing_pairs": 1639,
+        "raw": 115,
+        "teachers": 2048
+      }
+    },
+    "weak/prismatic": {
+      "balanced": {
+        "cal_passing": 6270,
+        "calibrated": 95,
+        "incomplete": 11,
+        "passing": 5619,
+        "passing_pairs": 1522,
+        "raw": 85,
+        "teachers": 2031
+      },
+      "breadth": {
+        "cal_passing": 6892,
+        "calibrated": 106,
+        "incomplete": 0,
+        "passing": 6061,
+        "passing_pairs": 1541,
+        "raw": 94,
+        "teachers": 2048
+      },
+      "clean": {
+        "cal_passing": 8192,
+        "calibrated": 128,
+        "incomplete": 0,
+        "passing": 8192,
+        "passing_pairs": 2048,
+        "raw": 128,
+        "teachers": 2048
+      },
+      "placebo": {
+        "cal_passing": 6892,
+        "calibrated": 106,
+        "incomplete": 0,
+        "passing": 6061,
+        "passing_pairs": 1541,
+        "raw": 94,
+        "teachers": 2048
+      },
+      "retry": {
+        "cal_passing": 6766,
+        "calibrated": 103,
+        "incomplete": 7,
+        "passing": 6093,
+        "passing_pairs": 1550,
+        "raw": 92,
+        "teachers": 2037
+      },
+      "two": {
+        "cal_passing": 6892,
+        "calibrated": 106,
+        "incomplete": 0,
+        "passing": 6061,
+        "passing_pairs": 1541,
+        "raw": 94,
+        "teachers": 2048
+      }
+    }
+  },
+  "gate": true,
+  "per_cell": 128,
+  "tests": {
+    "null": {
+      "calibrated": {
+        "balanced": {
+          "difference_pp": 7.031,
+          "interval_pp": [
+            2.734,
+            11.328
+          ],
+          "losses": 8,
+          "ties": 222,
+          "wins": 26
+        },
+        "placebo": {
+          "difference_pp": 0.0,
+          "interval_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "ties": 256,
+          "wins": 0
+        },
+        "retry": {
+          "difference_pp": 3.906,
+          "interval_pp": [
+            0.0,
+            7.812
+          ],
+          "losses": 9,
+          "ties": 228,
+          "wins": 19
+        },
+        "two": {
+          "difference_pp": 0.0,
+          "interval_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "ties": 256,
+          "wins": 0
+        }
+      },
+      "raw": {
+        "balanced": {
+          "difference_pp": 9.375,
+          "interval_pp": [
+            4.297,
+            14.453
+          ],
+          "losses": 12,
+          "ties": 208,
+          "wins": 36
+        },
+        "placebo": {
+          "difference_pp": 0.0,
+          "interval_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "ties": 256,
+          "wins": 0
+        },
+        "retry": {
+          "difference_pp": 5.469,
+          "interval_pp": [
+            0.781,
+            10.156
+          ],
+          "losses": 14,
+          "ties": 214,
+          "wins": 28
+        },
+        "two": {
+          "difference_pp": 0.0,
+          "interval_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "ties": 256,
+          "wins": 0
+        }
+      }
+    },
+    "primary": {
+      "calibrated": {
+        "balanced": {
+          "difference_pp": 5.703,
+          "interval_pp": [
+            3.75,
+            7.656
+          ],
+          "losses": 44,
+          "ties": 1119,
+          "wins": 117
+        },
+        "placebo": {
+          "difference_pp": 0.0,
+          "interval_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "ties": 1280,
+          "wins": 0
+        },
+        "retry": {
+          "difference_pp": 2.969,
+          "interval_pp": [
+            1.328,
+            4.609
+          ],
+          "losses": 42,
+          "ties": 1158,
+          "wins": 80
+        },
+        "two": {
+          "difference_pp": 0.0,
+          "interval_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "ties": 1280,
+          "wins": 0
+        }
+      },
+      "raw": {
+        "balanced": {
+          "difference_pp": 5.078,
+          "interval_pp": [
+            2.969,
+            7.187
+          ],
+          "losses": 65,
+          "ties": 1085,
+          "wins": 130
+        },
+        "placebo": {
+          "difference_pp": 0.0,
+          "interval_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "ties": 1280,
+          "wins": 0
+        },
+        "retry": {
+          "difference_pp": 2.266,
+          "interval_pp": [
+            0.312,
+            4.297
+          ],
+          "losses": 69,
+          "ties": 1113,
+          "wins": 98
+        },
+        "two": {
+          "difference_pp": 0.0,
+          "interval_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "ties": 1280,
+          "wins": 0
+        }
+      }
+    },
+    "reversal": {
+      "calibrated": {
+        "balanced": {
+          "difference_pp": 5.859,
+          "interval_pp": [
+            1.172,
+            10.547
+          ],
+          "losses": 12,
+          "ties": 217,
+          "wins": 27
+        },
+        "placebo": {
+          "difference_pp": 0.0,
+          "interval_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "ties": 256,
+          "wins": 0
+        },
+        "retry": {
+          "difference_pp": 4.297,
+          "interval_pp": [
+            0.0,
+            8.594
+          ],
+          "losses": 11,
+          "ties": 223,
+          "wins": 22
+        },
+        "two": {
+          "difference_pp": 0.0,
+          "interval_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "ties": 256,
+          "wins": 0
+        }
+      },
+      "raw": {
+        "balanced": {
+          "difference_pp": 2.344,
+          "interval_pp": [
+            -3.125,
+            7.812
+          ],
+          "losses": 22,
+          "ties": 206,
+          "wins": 28
+        },
+        "placebo": {
+          "difference_pp": 0.0,
+          "interval_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "ties": 256,
+          "wins": 0
+        },
+        "retry": {
+          "difference_pp": 2.344,
+          "interval_pp": [
+            -2.734,
+            7.422
+          ],
+          "losses": 19,
+          "ties": 212,
+          "wins": 25
+        },
+        "two": {
+          "difference_pp": 0.0,
+          "interval_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "ties": 256,
+          "wins": 0
+        }
+      }
+    },
+    "stable": {
+      "calibrated": {
+        "balanced": {
+          "difference_pp": 5.208,
+          "interval_pp": [
+            2.865,
+            7.552
+          ],
+          "losses": 24,
+          "ties": 680,
+          "wins": 64
+        },
+        "placebo": {
+          "difference_pp": 0.0,
+          "interval_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "ties": 768,
+          "wins": 0
+        },
+        "retry": {
+          "difference_pp": 2.214,
+          "interval_pp": [
+            0.26,
+            4.167
+          ],
+          "losses": 22,
+          "ties": 707,
+          "wins": 39
+        },
+        "two": {
+          "difference_pp": 0.0,
+          "interval_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "ties": 768,
+          "wins": 0
+        }
+      },
+      "raw": {
+        "balanced": {
+          "difference_pp": 4.557,
+          "interval_pp": [
+            2.083,
+            7.031
+          ],
+          "losses": 31,
+          "ties": 671,
+          "wins": 66
+        },
+        "placebo": {
+          "difference_pp": 0.0,
+          "interval_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "ties": 768,
+          "wins": 0
+        },
+        "retry": {
+          "difference_pp": 1.172,
+          "interval_pp": [
+            -1.172,
+            3.516
+          ],
+          "losses": 36,
+          "ties": 687,
+          "wins": 45
+        },
+        "two": {
+          "difference_pp": 0.0,
+          "interval_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "ties": 768,
+          "wins": 0
+        }
+      }
+    }
+  }
+}

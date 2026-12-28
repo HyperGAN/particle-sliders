@@ -1,0 +1,685 @@
+{
+  "clean": true,
+  "estimates": {
+    "1/80": {
+      "direct": {
+        "five": {
+          "beyond_five": 0.0,
+          "joint": 0.7899999999999998,
+          "reviews": 3.0,
+          "wrong": 0.19937499999999994
+        },
+        "nine": {
+          "beyond_five": 0.0,
+          "joint": 0.7899999999999998,
+          "reviews": 3.0,
+          "wrong": 0.19937499999999994
+        }
+      },
+      "game": {
+        "five": {
+          "beyond_five": 0.0,
+          "joint": 0.7625,
+          "reviews": 3.0,
+          "wrong": 0.19749999999999995
+        },
+        "nine": {
+          "beyond_five": 0.0,
+          "joint": 0.7625,
+          "reviews": 3.0,
+          "wrong": 0.19749999999999995
+        }
+      }
+    },
+    "1/85": {
+      "direct": {
+        "five": {
+          "beyond_five": 0.0,
+          "joint": 0.8393749999999998,
+          "reviews": 3.0,
+          "wrong": 0.14953125
+        },
+        "nine": {
+          "beyond_five": 0.0,
+          "joint": 0.8393749999999998,
+          "reviews": 3.0,
+          "wrong": 0.14953125
+        }
+      },
+      "game": {
+        "five": {
+          "beyond_five": 0.0,
+          "joint": 0.8101562499999998,
+          "reviews": 3.0,
+          "wrong": 0.148125
+        },
+        "nine": {
+          "beyond_five": 0.0,
+          "joint": 0.8101562499999998,
+          "reviews": 3.0,
+          "wrong": 0.148125
+        }
+      }
+    },
+    "1/90": {
+      "direct": {
+        "five": {
+          "beyond_five": 0.0,
+          "joint": 0.8887500000000003,
+          "reviews": 3.0,
+          "wrong": 0.09968749999999997
+        },
+        "nine": {
+          "beyond_five": 0.0,
+          "joint": 0.8887500000000003,
+          "reviews": 3.0,
+          "wrong": 0.09968749999999997
+        }
+      },
+      "game": {
+        "five": {
+          "beyond_five": 0.0,
+          "joint": 0.8578125,
+          "reviews": 3.0,
+          "wrong": 0.09874999999999998
+        },
+        "nine": {
+          "beyond_five": 0.0,
+          "joint": 0.8578125,
+          "reviews": 3.0,
+          "wrong": 0.09874999999999998
+        }
+      }
+    },
+    "1/95": {
+      "direct": {
+        "five": {
+          "beyond_five": 0.0,
+          "joint": 0.938125,
+          "reviews": 3.0,
+          "wrong": 0.04984375000000004
+        },
+        "nine": {
+          "beyond_five": 0.0,
+          "joint": 0.938125,
+          "reviews": 3.0,
+          "wrong": 0.04984375000000004
+        }
+      },
+      "game": {
+        "five": {
+          "beyond_five": 0.0,
+          "joint": 0.90546875,
+          "reviews": 3.0,
+          "wrong": 0.049375000000000044
+        },
+        "nine": {
+          "beyond_five": 0.0,
+          "joint": 0.90546875,
+          "reviews": 3.0,
+          "wrong": 0.049375000000000044
+        }
+      }
+    },
+    "3/80": {
+      "direct": {
+        "five": {
+          "beyond_five": 0.0,
+          "joint": 0.8848,
+          "reviews": 3.6399999999999997,
+          "wrong": 0.10367499999999996
+        },
+        "nine": {
+          "beyond_five": 0.3199999999999999,
+          "joint": 0.8848,
+          "reviews": 4.76,
+          "wrong": 0.10367499999999996
+        }
+      },
+      "game": {
+        "five": {
+          "beyond_five": 0.0,
+          "joint": 0.8539999999999999,
+          "reviews": 3.6399999999999997,
+          "wrong": 0.10269999999999997
+        },
+        "nine": {
+          "beyond_five": 0.3199999999999999,
+          "joint": 0.8539999999999999,
+          "reviews": 4.76,
+          "wrong": 0.10269999999999997
+        }
+      }
+    },
+    "3/85": {
+      "direct": {
+        "five": {
+          "beyond_five": 0.0,
+          "joint": 0.927509375,
+          "reviews": 3.509999999999999,
+          "wrong": 0.06056015625000002
+        },
+        "nine": {
+          "beyond_five": 0.25499999999999995,
+          "joint": 0.927509375,
+          "reviews": 4.402500000000001,
+          "wrong": 0.06056015625000002
+        }
+      },
+      "game": {
+        "five": {
+          "beyond_five": 0.0,
+          "joint": 0.8952226562500002,
+          "reviews": 3.509999999999999,
+          "wrong": 0.059990625000000006
+        },
+        "nine": {
+          "beyond_five": 0.25499999999999995,
+          "joint": 0.8952226562500002,
+          "reviews": 4.402500000000001,
+          "wrong": 0.059990625000000006
+        }
+      }
+    },
+    "3/90": {
+      "direct": {
+        "five": {
+          "beyond_five": 0.0,
+          "joint": 0.9598499999999998,
+          "reviews": 3.3600000000000003,
+          "wrong": 0.02791249999999999
+        },
+        "nine": {
+          "beyond_five": 0.17999999999999997,
+          "joint": 0.9598499999999998,
+          "reviews": 3.9899999999999998,
+          "wrong": 0.02791249999999999
+        }
+      },
+      "game": {
+        "five": {
+          "beyond_five": 0.0,
+          "joint": 0.9264374999999998,
+          "reviews": 3.3600000000000003,
+          "wrong": 0.027649999999999987
+        },
+        "nine": {
+          "beyond_five": 0.17999999999999997,
+          "joint": 0.9264374999999998,
+          "reviews": 3.9899999999999998,
+          "wrong": 0.027649999999999987
+        }
+      }
+    },
+    "3/95": {
+      "direct": {
+        "five": {
+          "beyond_five": 0.0,
+          "joint": 0.9803406250000002,
+          "reviews": 3.190000000000001,
+          "wrong": 0.007227343750000011
+        },
+        "nine": {
+          "beyond_five": 0.09500000000000008,
+          "joint": 0.9803406250000002,
+          "reviews": 3.5225,
+          "wrong": 0.007227343750000011
+        }
+      },
+      "game": {
+        "five": {
+          "beyond_five": 0.0,
+          "joint": 0.9462148437500002,
+          "reviews": 3.190000000000001,
+          "wrong": 0.007159375000000011
+        },
+        "nine": {
+          "beyond_five": 0.09500000000000008,
+          "joint": 0.9462148437500002,
+          "reviews": 3.5225,
+          "wrong": 0.007159375000000011
+        }
+      }
+    },
+    "9/80": {
+      "direct": {
+        "five": {
+          "beyond_five": 0.0,
+          "joint": 0.9303039999999999,
+          "reviews": 3.633600000000002,
+          "wrong": 0.057738999999999964
+        },
+        "nine": {
+          "beyond_five": 0.2303999999999998,
+          "joint": 0.9626300416000003,
+          "reviews": 4.566781439999987,
+          "wrong": 0.02510606559999995
+        }
+      },
+      "game": {
+        "five": {
+          "beyond_five": 0.0,
+          "joint": 0.8979199999999998,
+          "reviews": 3.633600000000002,
+          "wrong": 0.057195999999999955
+        },
+        "nine": {
+          "beyond_five": 0.2303999999999998,
+          "joint": 0.9291207680000003,
+          "reviews": 4.566781439999987,
+          "wrong": 0.024869958399999954
+        }
+      }
+    },
+    "9/85": {
+      "direct": {
+        "five": {
+          "beyond_five": 0.0,
+          "joint": 0.9612207734374998,
+          "reviews": 3.480037500000001,
+          "wrong": 0.026528712890624983
+        },
+        "nine": {
+          "beyond_five": 0.1463062500000001,
+          "joint": 0.9790475716274905,
+          "reviews": 4.127844986484376,
+          "wrong": 0.008532672945666493
+        }
+      },
+      "game": {
+        "five": {
+          "beyond_five": 0.0,
+          "joint": 0.9277605566406247,
+          "reviews": 3.480037500000001,
+          "wrong": 0.02627922656249998
+        },
+        "nine": {
+          "beyond_five": 0.1463062500000001,
+          "joint": 0.9449668017290651,
+          "reviews": 4.127844986484376,
+          "wrong": 0.008452428372509754
+        }
+      }
+    },
+    "9/90": {
+      "direct": {
+        "beyond_five_change": {
+          "difference_pp": 7.29,
+          "interval_pp": [
+            7.29,
+            7.29
+          ],
+          "worst_cell_pp": 7.28999999999998
+        },
+        "five": {
+          "beyond_five": 0.0,
+          "joint": 0.9790470000000001,
+          "reviews": 3.3185999999999956,
+          "wrong": 0.008533249999999989
+        },
+        "joint_change": {
+          "difference_pp": 0.658,
+          "interval_pp": [
+            0.65,
+            0.665
+          ],
+          "worst_cell_pp": 0.6332677199999903
+        },
+        "nine": {
+          "beyond_five": 0.07289999999999978,
+          "joint": 0.9856296513,
+          "reviews": 3.7090259399999956,
+          "wrong": 0.0018881051750000038
+        },
+        "reviews_change": {
+          "difference": 0.39042593999999964,
+          "interval": [
+            0.39043,
+            0.39043
+          ],
+          "worst_cell": 0.39042593999999964
+        },
+        "wrong_change": {
+          "difference_pp": -0.665,
+          "interval_pp": [
+            -0.667,
+            -0.66
+          ],
+          "worst_cell_pp": -0.6499326600000006
+        }
+      },
+      "game": {
+        "beyond_five_change": {
+          "difference_pp": 7.29,
+          "interval_pp": [
+            7.29,
+            7.29
+          ],
+          "worst_cell_pp": 7.28999999999998
+        },
+        "five": {
+          "beyond_five": 0.0,
+          "joint": 0.94496625,
+          "reviews": 3.3185999999999956,
+          "wrong": 0.00845299999999999
+        },
+        "joint_change": {
+          "difference_pp": 0.635,
+          "interval_pp": [
+            0.621,
+            0.65
+          ],
+          "worst_cell_pp": 0.533278079999997
+        },
+        "nine": {
+          "beyond_five": 0.07289999999999978,
+          "joint": 0.9513197583749999,
+          "reviews": 3.7090259399999956,
+          "wrong": 0.001870348700000004
+        },
+        "reviews_change": {
+          "difference": 0.39042593999999964,
+          "interval": [
+            0.39043,
+            0.39043
+          ],
+          "worst_cell": 0.39042593999999964
+        },
+        "wrong_change": {
+          "difference_pp": -0.658,
+          "interval_pp": [
+            -0.665,
+            -0.65
+          ],
+          "worst_cell_pp": -0.6332677199999944
+        }
+      }
+    },
+    "9/95": {
+      "direct": {
+        "five": {
+          "beyond_five": 0.0,
+          "joint": 0.9863563515625,
+          "reviews": 3.1560374999999965,
+          "wrong": 0.0011545058593749925
+        },
+        "nine": {
+          "beyond_five": 0.02030625,
+          "joint": 0.987335749445166,
+          "reviews": 3.3287810364843695,
+          "wrong": 0.0001658098955444537
+        }
+      },
+      "game": {
+        "five": {
+          "beyond_five": 0.0,
+          "joint": 0.952021162109375,
+          "reviews": 3.1560374999999965,
+          "wrong": 0.0011436484374999923
+        },
+        "nine": {
+          "beyond_five": 0.02030625,
+          "joint": 0.9529664670277711,
+          "reviews": 3.3287810364843695,
+          "wrong": 0.00016425055483400449
+        }
+      }
+    }
+  },
+  "exact_joint": [
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40
+  ],
+  "exact_wrong": 0,
+  "five_reviews": 1076,
+  "forecast": {
+    "difference_pp": -0.023,
+    "interval_pp": [
+      -0.035,
+      -0.01
+    ],
+    "losses": 11,
+    "ties": 309,
+    "wins": 0,
+    "within_five_points": true
+  },
+  "full_reviews": 6089,
+  "mixed_votes_without_errors": 0,
+  "neither": {
+    "direct": 4,
+    "game": 15
+  },
+  "nine_reviews": 1219,
+  "no_split": 0,
+  "observed": {
+    "direct": {
+      "change": {
+        "effects": {
+          "background": {
+            "difference_pp": 1.25,
+            "interval_pp": [
+              0.0,
+              3.75
+            ],
+            "losses": 0,
+            "ties": 79,
+            "wins": 1
+          },
+          "displaced": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 80,
+            "wins": 0
+          },
+          "interior": {
+            "difference_pp": 1.25,
+            "interval_pp": [
+              0.0,
+              3.75
+            ],
+            "losses": 0,
+            "ties": 79,
+            "wins": 1
+          },
+          "rim": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 80,
+            "wins": 0
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": 0.625,
+            "interval_pp": [
+              0.0,
+              1.562
+            ],
+            "loss_upper_pp": 0.9317979408884075,
+            "losses": 0,
+            "ties": 318,
+            "wins": 2,
+            "worst_cell_pp": 0.0
+          },
+          "joint": {
+            "difference_pp": 0.625,
+            "interval_pp": [
+              0.0,
+              1.562
+            ],
+            "loss_upper_pp": 0.9317979408884075,
+            "losses": 0,
+            "ties": 318,
+            "wins": 2,
+            "worst_cell_pp": 0.0
+          },
+          "photos": {
+            "difference_pp": 0.625,
+            "interval_pp": [
+              0.0,
+              1.562
+            ],
+            "loss_upper_pp": 0.9317979408884075,
+            "losses": 0,
+            "ties": 318,
+            "wins": 2,
+            "worst_cell_pp": 0.0
+          },
+          "wrong": {
+            "difference_pp": -0.625,
+            "interval_pp": [
+              -1.562,
+              0.0
+            ],
+            "losses": 2,
+            "ties": 318,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": true
+      },
+      "five": [
+        313,
+        315,
+        313,
+        3
+      ],
+      "nine": [
+        315,
+        317,
+        315,
+        1
+      ]
+    },
+    "game": {
+      "change": {
+        "effects": {
+          "background": {
+            "difference_pp": 1.25,
+            "interval_pp": [
+              0.0,
+              3.75
+            ],
+            "losses": 0,
+            "ties": 79,
+            "wins": 1
+          },
+          "displaced": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 80,
+            "wins": 0
+          },
+          "interior": {
+            "difference_pp": 1.25,
+            "interval_pp": [
+              0.0,
+              3.75
+            ],
+            "losses": 0,
+            "ties": 79,
+            "wins": 1
+          },
+          "rim": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 80,
+            "wins": 0
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": 0.625,
+            "interval_pp": [
+              0.0,
+              1.562
+            ],
+            "loss_upper_pp": 0.9317979408884075,
+            "losses": 0,
+            "ties": 318,
+            "wins": 2,
+            "worst_cell_pp": 0.0
+          },
+          "joint": {
+            "difference_pp": 0.625,
+            "interval_pp": [
+              0.0,
+              1.562
+            ],
+            "loss_upper_pp": 0.9317979408884075,
+            "losses": 0,
+            "ties": 318,
+            "wins": 2,
+            "worst_cell_pp": 0.0
+          },
+          "photos": {
+            "difference_pp": 0.625,
+            "interval_pp": [
+              0.0,
+              1.562
+            ],
+            "loss_upper_pp": 0.9317979408884075,
+            "losses": 0,
+            "ties": 318,
+            "wins": 2,
+            "worst_cell_pp": 0.0
+          },
+          "wrong": {
+            "difference_pp": -0.625,
+            "interval_pp": [
+              -1.562,
+              0.0
+            ],
+            "losses": 2,
+            "ties": 318,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": true
+      },
+      "five": [
+        302,
+        310,
+        302,
+        3
+      ],
+      "nine": [
+        304,
+        312,
+        304,
+        1
+      ]
+    }
+  },
+  "passes": {
+    "direct": true,
+    "game": true
+  },
+  "switched": 2
+}
