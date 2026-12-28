@@ -20,7 +20,7 @@ from . import (
 BANDS = "capped-bands.json"
 PLAN = "capped-plan.json"
 PARAMETERS = "capped-parameters.csv"
-FROZEN = ""
+FROZEN = "ff86d1c3fa60f71b96016bce2796a10a84d7fc86961d3930deea5b0c0dbb0873"
 BLOCKS = tuple(f"cap{i + 1}" for i in range(48))
 CELLS = tuple((b, "sepia") for b in BLOCKS)
 METHODS = ("short_median", "short_corrected")
