@@ -11,8 +11,7 @@ from ..study import dump
 from . import field_transfer as field
 from . import palette, render, simulate
 from .field_readout import load_menu, sha
-
-RECIPE = "silver-8bit-luma-vae-mode-v1"
+from .silver_readout import CONTROLS, RECIPE
 
 
 def gray(cache, i):
@@ -97,7 +96,7 @@ def main():
     require(torch.get_num_threads() == 1, "use one CPU thread")
     torch.use_deterministic_algorithms(True)
     render.verify_model(args.model)
-    for name in ("gray", "encoded"):
+    for name in CONTROLS:
         vae = field.decoder(args.model) if name == "encoded" else None
         run = Control(args.work / name, args.source, args.cache, vae)
         raw = {"sha256": sha([RECIPE, name])}
