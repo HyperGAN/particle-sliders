@@ -1,0 +1,258 @@
+{
+  "counts": {
+    "exact": {
+      "continuous_errors": 0,
+      "direct": {
+        "banks": {
+          "heldout": {
+            "failed_by_group": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "passed": 48,
+            "scenes": 3072,
+            "wrong": 0
+          },
+          "subjects": {
+            "failed_by_group": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "passed": 48,
+            "scenes": 3072,
+            "wrong": 0
+          }
+        },
+        "continuous": 48,
+        "fast_errors": 0,
+        "flips_on_display": 0,
+        "joint": 48,
+        "wrong": 0
+      },
+      "direct_errors": 0,
+      "fast": 48,
+      "missing": 0,
+      "renders": 0,
+      "stock": {
+        "banks": {
+          "heldout": {
+            "failed_by_group": [
+              4,
+              6,
+              1,
+              10
+            ],
+            "passed": 48,
+            "scenes": 3051,
+            "wrong": 0
+          },
+          "subjects": {
+            "failed_by_group": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "passed": 48,
+            "scenes": 3071,
+            "wrong": 0
+          }
+        },
+        "continuous": 48,
+        "fast_errors": 0,
+        "flips_on_display": 0,
+        "joint": 48,
+        "wrong": 0
+      }
+    },
+    "short_corrected": {
+      "continuous_errors": 3,
+      "direct": {
+        "banks": {
+          "heldout": {
+            "failed_by_group": [
+              77,
+              129,
+              31,
+              107
+            ],
+            "passed": 40,
+            "scenes": 2728,
+            "wrong": 0
+          },
+          "subjects": {
+            "failed_by_group": [
+              20,
+              43,
+              18,
+              17
+            ],
+            "passed": 47,
+            "scenes": 2974,
+            "wrong": 0
+          }
+        },
+        "continuous": 40,
+        "fast_errors": 5,
+        "flips_on_display": 0,
+        "joint": 40,
+        "wrong": 0
+      },
+      "direct_errors": 3,
+      "fast": 45,
+      "missing": 0,
+      "renders": 1152,
+      "stock": {
+        "banks": {
+          "heldout": {
+            "failed_by_group": [
+              94,
+              142,
+              34,
+              142
+            ],
+            "passed": 37,
+            "scenes": 2660,
+            "wrong": 0
+          },
+          "subjects": {
+            "failed_by_group": [
+              20,
+              47,
+              25,
+              20
+            ],
+            "passed": 47,
+            "scenes": 2960,
+            "wrong": 0
+          }
+        },
+        "continuous": 37,
+        "fast_errors": 8,
+        "flips_on_display": 0,
+        "joint": 37,
+        "wrong": 0
+      }
+    },
+    "short_median": {
+      "continuous_errors": 3,
+      "direct": {
+        "banks": {
+          "heldout": {
+            "failed_by_group": [
+              166,
+              198,
+              57,
+              165
+            ],
+            "passed": 28,
+            "scenes": 2486,
+            "wrong": 0
+          },
+          "subjects": {
+            "failed_by_group": [
+              68,
+              103,
+              45,
+              39
+            ],
+            "passed": 42,
+            "scenes": 2817,
+            "wrong": 0
+          }
+        },
+        "continuous": 29,
+        "fast_errors": 12,
+        "flips_on_display": 1,
+        "joint": 28,
+        "wrong": 0
+      },
+      "direct_errors": 4,
+      "fast": 40,
+      "missing": 0,
+      "renders": 1152,
+      "stock": {
+        "banks": {
+          "heldout": {
+            "failed_by_group": [
+              169,
+              205,
+              66,
+              185
+            ],
+            "passed": 28,
+            "scenes": 2447,
+            "wrong": 0
+          },
+          "subjects": {
+            "failed_by_group": [
+              66,
+              109,
+              51,
+              45
+            ],
+            "passed": 40,
+            "scenes": 2801,
+            "wrong": 0
+          }
+        },
+        "continuous": 29,
+        "fast_errors": 12,
+        "flips_on_display": 1,
+        "joint": 28,
+        "wrong": 0
+      }
+    }
+  },
+  "direct": {
+    "controls": true,
+    "difference_pp": 25.0,
+    "improved": true,
+    "interval_pp": [
+      10.417,
+      39.583
+    ],
+    "loss_upper_pp": 15.096606837962184,
+    "losses": 2,
+    "one_sided": 0.0020904541015625,
+    "qualified": true,
+    "screen": {
+      "correct": [
+        43,
+        36
+      ],
+      "gain": 5,
+      "matched": false
+    },
+    "ties": 32,
+    "wins": 14
+  },
+  "doses": true,
+  "stock": {
+    "controls": true,
+    "difference_pp": 18.75,
+    "improved": true,
+    "interval_pp": [
+      6.25,
+      33.333
+    ],
+    "loss_upper_pp": 15.096606837962184,
+    "losses": 2,
+    "one_sided": 0.01123046875,
+    "qualified": true,
+    "screen": {
+      "correct": [
+        40,
+        36
+      ],
+      "gain": 5,
+      "matched": false
+    },
+    "ties": 35,
+    "wins": 11
+  }
+}
