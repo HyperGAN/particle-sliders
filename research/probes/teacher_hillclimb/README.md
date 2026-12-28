@@ -2,7 +2,9 @@
 
 [Findings](../../../docs/research/teacher-construction.md) · [Frozen comparisons](PROTOCOL.md) · [Row data](results/) · [Checksums](SHA256SUMS)
 
-Which 16 matched examples should teach a slider? The score is how often a **single fit** expresses the requested edit on at least 52/64 new scenes, including 8/16 per framing group, with bounded unwanted change. The [protocol](PROTOCOL.md) fixes controls, splits and rejection criteria. This is a standalone research probe. It neither changes the image workflow nor promotes a product recipe.
+Which 16 matched examples should teach a slider? The score is how often a **single fit** expresses the requested edit on at least 52/64 new scenes, including 8/16 per framing group, with bounded unwanted change. The [protocol](PROTOCOL.md) fixes controls, splits and rejection criteria. This is the original standalone research probe. For the opt-in product feature see [Vibe 0.5.0 and its CPU replay](generation/RELEASE_REPLAY.md).
+
+The [collection follow-up](generation/) tests how to spend a fixed render budget, when to inspect alternatives and when the fast estimate predicts a change in released training.
 
 ## Start with the cheap experiments
 
@@ -16,7 +18,7 @@ m=research.probes.teacher_hillclimb
 out=$(mktemp -d)
 python -m pip install ./packages/particle-sliders-vibe numpy==2.4.6 pillow==13.0.0 pytest==9.2.0
 (cd "$p" && sha256sum -c SHA256SUMS)
-python -m pytest -q -p no:cacheprovider "$p" --ignore="$p/test_stock.py"
+python -m pytest -q -p no:cacheprovider "$p" --ignore="$p/test_stock.py" --ignore="$p/generation/test_fuse.py"
 ```
 
 For a new idea, use development requests only. Edit the candidate grid in [policy.py](policy.py) in a separate checkout or try a different selector on `study.seeds(i, "dev")`. Pass only a `Pool` to the score rule and optional observed grades to the reviewed variant. Never pass the whole synthetic request to a selector. Inspect `lock.json` for the winning path. Reserve new seeds before evaluating a new rule. The tests in this branch are public now.
@@ -59,10 +61,10 @@ Open [the self-contained explorer](results/explorer.html) in a browser after dow
 
 ## Repeat the released-game runs
 
-Follow the [core installation instructions](../../../docs/development.md#install-and-run-tests) in the same environment. Use packaged sources. The measured CPU stack used particle-sliders-core 0.20.0, HyperGAN 2.10.0, ParticleGAN 0.20.0, Unified v22, PyTorch 2.13.0 and no EMA. The engine verifies the release digest. GPU visibility stays off. With the fast results already in `$out`, run the following commands. The six shards can also run separately with a single CPU thread each.
+Follow the [core installation instructions](../../../docs/development.md#install-and-run-tests) in the same environment. Use packaged sources. The measured CPU stack used particle-sliders-core 0.20.0, HyperGAN 2.10.0, ParticleGAN 0.20.0, Unified v22, PyTorch 2.13.0 and no EMA. The engine verifies the release digest. GPU visibility stays off. Use the pinned core even on checkouts with a newer release. The [separate version comparison](generation/README.md#replay-the-version-comparison) covers the main drawing tests on 0.20.1. With the fast results already in `$out`, run the following commands. The six shards can also run separately with a single CPU thread each.
 
 ```sh
-python -m pip install './packages/particle-sliders-core[test,serialization]' particlegan==0.20.0 torch==2.13.0
+python -m pip install 'particle-sliders-core[test,serialization] @ git+https://github.com/HyperGAN/particle-sliders.git@c575c82f8df8d475bb0134f5f6a67eead574248a#subdirectory=packages/particle-sliders-core' particlegan==0.20.0 torch==2.13.0
 python -m pytest -q -p no:cacheprovider "$p"
 for i in 0 1 2 3 4 5; do
   python -m "$m.study" stock "$out" --families "$i"

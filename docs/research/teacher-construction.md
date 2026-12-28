@@ -2,7 +2,11 @@
 
 26 December 2026 · [Leaderboard roadmap](leaderboards.md) · [Protocol](../../research/probes/teacher_hillclimb/PROTOCOL.md) · [Run the experiment](../../research/probes/teacher_hillclimb/) · [Measurements](../../research/probes/teacher_hillclimb/results/)
 
-**Keep the current Anima defaults. Test a small change next.** Protect the existing examples that clearly show the requested effect. Only swap in an alternative that clearly shows the effect and passes the integrity checks. Keep one pair per scene.
+**[Follow-up on collection and training](teacher-generation.md).** At 96 renders, changing which scenes to try and how to rank the edits took raw 1× success from 147 to 202 of 240 on two synthetic effects. The follow-up also tests lower prices and new images. The comparisons below use the earlier pools and strength calibration.
+
+**[Try paired review](../../research/probes/teacher_hillclimb/generation/RELEASE_REPLAY.md#try-it-on-a-new-slider).** Vibe 0.5.0 now offers the limited change proposed here. The [SD-Turbo comparison](../../research/probes/teacher_hillclimb/generation/FIELD.md) found that readers often preferred the reviewed version even though the number of clear, intact edits barely changed.
+
+**Keep the Anima defaults.** Protect the existing examples that clearly show the requested effect. Only swap in an alternative that clearly shows the effect and passes the integrity checks. Keep one pair per scene.
 
 A teacher is a pair of images. The first shows the scene at OFF. The second shows how it should change at 1×. For stained-glass sunlight, a colorful window alone fails. We want colored panes of light falling across the existing scene.
 
